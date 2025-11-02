@@ -1,51 +1,45 @@
 <?php
 include '../../../../keamanan/koneksi.php';
 
-// Terima ID pengumuman yang akan dihapus dari formulir HTML
-$id_pengumuman = $_POST['id']; // Ubah menjadi $_GET jika menggunakan metode GET
+// Terima ID pengumuman dari POST (ubah ke $_GET jika diperlukan)
+$id_pengumuman = isset($_POST['id']) ? $_POST['id'] : '';
 
-// Lakukan validasi data
 if (empty($id_pengumuman)) {
     echo "data_tidak_lengkap";
     exit();
 }
 
-// Buat query SQL untuk mendapatkan path foto yang akan dihapus
-$query_get_foto = "SELECT foto FROM pengumuman WHERE id_pengumuman = ?";
-$stmt = mysqli_prepare($koneksi, $query_get_foto);
-mysqli_stmt_bind_param($stmt, 'i', $id_pengumuman);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
-$row = mysqli_fetch_assoc($result);
-$foto_to_delete = $row['foto'];
+// Ambil nama file foto lama terlebih dahulu
+$query_foto = "SELECT foto FROM pengumuman WHERE id_pengumuman = ?";
+$stmt_foto = $koneksi->prepare($query_foto);
+$stmt_foto->bind_param("s", $id_pengumuman);
+$stmt_foto->execute();
+$result = $stmt_foto->get_result();
 
-// Buat query SQL untuk memeriksa apakah ada data lain yang menggunakan file foto yang akan dihapus
-$query_check_foto = "SELECT COUNT(*) AS total FROM pengumuman WHERE foto = ?";
-$stmt_check = mysqli_prepare($koneksi, $query_check_foto);
-mysqli_stmt_bind_param($stmt_check, 's', $foto_to_delete);
-mysqli_stmt_execute($stmt_check);
-$result_check = mysqli_stmt_get_result($stmt_check);
-$row_check = mysqli_fetch_assoc($result_check);
-$total_pengguna_foto = $row_check['total'];
-
-// Jika tidak ada data lain yang menggunakan file foto, hapus foto
-if ($total_pengguna_foto <= 1 && file_exists($foto_to_delete)) {
-    // Hapus file foto dari folder
-    if (!unlink($foto_to_delete)) {
-        echo "error"; // Error saat menghapus file
-        exit();
-    }
+if ($result->num_rows === 0) {
+    echo "data_tidak_ditemukan";
+    exit();
 }
 
-// Buat query SQL untuk menghapus data pengumuman berdasarkan ID
-$query_delete_pengumuman = "DELETE FROM pengumuman WHERE id_pengumuman = ?";
-$stmt_delete = mysqli_prepare($koneksi, $query_delete_pengumuman);
-mysqli_stmt_bind_param($stmt_delete, 'i', $id_pengumuman);
-if (mysqli_stmt_execute($stmt_delete)) {
+$row = $result->fetch_assoc();
+$foto_lama = $row['foto'];
+$stmt_foto->close();
+
+// Hapus data dari database
+$query_delete = "DELETE FROM pengumuman WHERE id_pengumuman = ?";
+$stmt_delete = $koneksi->prepare($query_delete);
+$stmt_delete->bind_param("s", $id_pengumuman);
+
+if ($stmt_delete->execute()) {
+    // Hapus foto dari folder jika ada
+    $file_path = realpath(__DIR__ . '/../../../../assets/img/sd') . '/' . $foto_lama;
+    if (file_exists($file_path)) {
+        unlink($file_path);
+    }
     echo "success";
 } else {
     echo "error";
 }
 
-// Tutup koneksi ke database
-mysqli_close($koneksi);
+$stmt_delete->close();
+$koneksi->close();

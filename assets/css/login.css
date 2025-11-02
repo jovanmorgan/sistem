@@ -1,118 +1,135 @@
-/* Importing fonts from Google */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap");
 
-/* Reseting */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   font-family: "Poppins", sans-serif;
 }
-
 body {
-  background: #ecf0f3;
+  background-image: url("../img/smp/1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  animation: fade-in 1s ease-in-out;
 }
 
 .wrapper {
-  max-width: 350px;
-  /* min-height: 500px; */
-  margin: 80px auto;
-  padding: 40px 30px 30px 30px;
-  background-color: #ecf0f3;
-  border-radius: 15px;
-  box-shadow: 13px 13px 20px #cbced1, -13px -13px 20px #fff;
+  width: 360px;
+  padding: 40px;
+  background: #ffffff;
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  box-shadow: 10px 10px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: slide-in 1s ease-in-out;
 }
 
 .logo {
-  width: 80px;
-  margin: auto;
+  width: 120px;
+  margin: 0 auto 15px;
 }
 
 .logo img {
-  width: 100%;
-  height: 80px;
+  width: 110%;
+  height: 120px;
   object-fit: cover;
-  border-radius: 50%;
-  box-shadow: 0px 0px 3px #5f5f5f, 0px 0px 0px 5px #ecf0f3, 8px 8px 15px #a7aaa7,
-    -8px -8px 15px #fff;
+  filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.3));
 }
 
-.wrapper .name {
-  font-weight: 600;
-  font-size: 1.4rem;
-  letter-spacing: 1.3px;
+.name {
+  font-size: 1.6rem;
   font-weight: 700;
-  /* berikan saya font login yang cocok untuk kantor desa */
-  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
-  color: #555;
+  color: #000000;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
 }
 
-.wrapper .form-field input {
-  width: 100%;
-  display: block;
+.form-field {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 30px;
+  padding: 12px;
+  margin-bottom: 15px;
+  color: #000000;
+  position: relative;
+  box-shadow: inset 4px 4px 6px rgba(0, 0, 0, 0.15),
+    inset -4px -4px 6px rgba(255, 255, 255, 0.25);
+}
+
+.form-field input {
+  flex: 1;
+  background: none;
   border: none;
   outline: none;
-  background: none;
-  font-size: 1.2rem;
-  color: #666;
-  padding: 10px 15px 10px 10px;
-  /* border: 1px solid red; */
+  font-size: 1rem;
+  color: #000000;
+  padding-left: 12px;
 }
 
-.wrapper .form-field {
-  padding-left: 10px;
-  margin-bottom: 20px;
-  border-radius: 20px;
-  box-shadow: inset 8px 8px 8px #cbced1, inset -8px -8px 8px #fff;
+.form-field span {
+  font-size: 1.3rem;
 }
 
-.wrapper .form-field .fas {
-  color: #555;
+.toggle-password {
+  position: absolute;
+  right: 15px;
+  cursor: pointer;
+  color: #00000099;
+  transition: color 0.3s;
 }
 
-.wrapper .btn {
-  box-shadow: none;
+.toggle-password:hover {
+  color: #196ee6;
+}
+
+.btn {
   width: 100%;
-  height: 40px;
-  background-color: #03a9f4;
+  padding: 12px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #196ee6, #00c0f5); /* Merah & Kuning */
   color: #fff;
-  border-radius: 25px;
-  box-shadow: 3px 3px 3px #b1b1b1, -3px -3px 3px #fff;
-  letter-spacing: 1.3px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  transition: 0.3s;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.wrapper .btn:hover {
-  background-color: #039be5;
+.btn:hover {
+  background: linear-gradient(135deg, #196ee6, #00c0f5);
 }
 
-.wrapper a {
-  text-decoration: none;
-  font-size: 0.8rem;
-  color: #03a9f4;
-}
-
-.wrapper a:hover {
-  color: #039be5;
-}
-
-/* buat animasi agar saat direveres bagain login akan turun dari atas kebawa */
-.wrapper {
-  animation: slide-in 1s ease-in-out;
+/* Animasi */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes slide-in {
   from {
-    transform: translateY(-100px);
+    transform: translateY(-60px);
   }
-
   to {
     transform: translateY(0);
   }
 }
 
-@media (max-width: 380px) {
+/* Responsif */
+@media (max-width: 400px) {
   .wrapper {
-    margin: 30px 20px;
-    padding: 40px 15px 15px 15px;
+    width: 90%;
+    padding: 30px;
   }
 }

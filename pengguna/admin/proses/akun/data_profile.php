@@ -9,9 +9,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $nama_lengkap = $_POST['nama_lengkap'];
     $password = $_POST['password'];
     $username = $_POST['username'];
-    $jenis_kelamin = $_POST['jenis_kelamin'];
-    $no_telpon = $_POST['no_telpon'];
-    $jabatan = $_POST['jabatan'];
 
     // Lakukan validasi data
     if (empty($nama_lengkap) || empty($password)) {
@@ -26,24 +23,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
     }
 
-    // Cek apakah username sudah ada di database
-    $check_query_pimpinan = "SELECT * FROM pimpinan WHERE username = '$username'";
-    $result_pimpinan = mysqli_query($koneksi, $check_query_pimpinan);
-    if (mysqli_num_rows($result_pimpinan) > 0) {
-        echo "error_username_exists"; // Kirim respon "error_username_exists" jika email sudah terdaftar
-        exit();
-    }
-
-    // Cek apakah username sudah ada di database
-    $check_query_rt = "SELECT * FROM rt WHERE username = '$username'";
-    $result_rt = mysqli_query($koneksi, $check_query_rt);
-    if (mysqli_num_rows($result_rt) > 0) {
-        echo "error_username_exists"; // Kirim respon "error_username_exists" jika email sudah terdaftar
-        exit();
-    }
-
     // Query SQL untuk update data foto profile
-    $query = "UPDATE admin SET password='$password', nama_lengkap='$nama_lengkap', username='$username', jenis_kelamin='$jenis_kelamin', no_telpon='$no_telpon', jabatan='$jabatan' WHERE id_admin='$id_admin'";
+    $query = "UPDATE admin SET password='$password', nama_lengkap='$nama_lengkap', username='$username' WHERE id_admin='$id_admin'";
 
     // Lakukan proses update data foto profile di database
     $result = mysqli_query($koneksi, $query);

@@ -1,0 +1,202 @@
+.preview-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.preview-img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: none;
+}
+
+:root {
+  /* Warna bertema langit & awan */
+  --awan: #f4faff;
+  --langit-muda: #b5dcff;
+  --langit-cerah: #89c6ff;
+  --biru-hover: #cae4ff;
+  --biru-aktif: #4a94e8;
+  --biru-tulisan: #2e4964;
+
+  /* Warna tema langit dan awan */
+  --langit-cerah2: #cde8ff;
+  /* biru muda seperti langit */
+  --langit-lembut2: #b4dbff;
+  /* transisi langit */
+  --awan-putih2: #f9fcff;
+  /* putih lembut seperti awan */
+  --awan-bayang2: #d0e4f8;
+  /* sedikit bayangan awan */
+  --biru-tulisan2: #1c3e57;
+  /* biru gelap lembut untuk teks */
+  --biru-aktif2: #4b9fe1;
+  /* tombol aktif langit */
+  --biru-hover2: #e1f1ff;
+  /* efek hover lembut */
+}
+
+/* Ganti background langit lembut alami */
+.bg-perfect {
+  background: linear-gradient(
+    to bottom,
+    var(--langit-cerah) 0%,
+    var(--langit-muda) 60%,
+    var(--awan) 100%
+  );
+  position: absolute;
+}
+
+/* Sidebar dengan nuansa biru langit dan awan */
+#sidenav-main {
+  background: linear-gradient(
+    to bottom,
+    var(--awan) 0%,
+    var(--langit-muda) 100%
+  );
+  color: var(--biru-tulisan);
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.08);
+  border-radius: 15px;
+}
+
+#sidenav-main .sidenav-header {
+  background: var(--awan);
+  color: var(--biru-tulisan);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+#sidenav-main .navbar-brand span {
+  color: var(--biru-tulisan);
+  letter-spacing: 0.5px;
+}
+
+#sidenav-main .nav-link {
+  color: var(--biru-tulisan);
+  background-color: transparent;
+  transition: all 0.25s ease;
+  border-radius: 8px;
+}
+
+#sidenav-main .nav-link:hover {
+  background-color: var(--biru-hover);
+  color: var(--biru-tulisan);
+  transform: translateX(4px);
+}
+
+#sidenav-main .nav-link.active {
+  background-color: var(--biru-aktif);
+  color: white !important;
+  box-shadow: inset 3px 0 0 var(--awan);
+}
+
+#sidenav-main .icon i {
+  color: var(--biru-tulisan);
+  transition: color 0.25s ease;
+}
+
+#sidenav-main .nav-link.active .icon i {
+  color: white;
+}
+
+#sidenav-main .collapse ul.nav li a {
+  color: var(--biru-tulisan);
+  border-radius: 6px;
+}
+
+#sidenav-main .collapse ul.nav li a:hover {
+  background-color: var(--biru-hover);
+  color: var(--biru-tulisan);
+}
+
+#sidenav-main .collapse ul.nav li a.active {
+  background-color: var(--biru-aktif);
+  color: white;
+}
+
+#sidenav-main hr.horizontal {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* SIDEBAR UTAMA */
+#sidenav-main {
+  background-color: var(--langit-cerah2);
+  background-image: linear-gradient(
+    to bottom,
+    var(--awan-putih2) 0%,
+    var(--langit-lembut2) 100%
+  );
+  color: var(--biru-tulisan2);
+  border-right: 1px solid var(--awan-bayang2);
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.06);
+}
+
+/* HEADER LOGO */
+#sidenav-main .sidenav-header {
+  background-color: var(--awan-putih2);
+  border-bottom: 1px solid var(--awan-bayang2);
+  color: var(--biru-tulisan2);
+}
+
+#sidenav-main .navbar-brand span {
+  color: var(--biru-tulisan2);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+/* ITEM MENU */
+#sidenav-main .nav-link {
+  color: var(--biru-tulisan2);
+  border-radius: 8px;
+  margin: 3px 8px;
+  padding: 8px 12px;
+  transition: all 0.25s ease-in-out;
+}
+
+/* Hover */
+#sidenav-main .nav-link:hover {
+  background-color: var(--biru-hover2);
+  transform: translateX(3px);
+}
+
+/* Aktif */
+#sidenav-main .nav-link.active {
+  background-color: var(--biru-aktif2);
+  color: var(--awan-putih2) !important;
+  box-shadow: 0 0 8px rgba(75, 159, 225, 0.3);
+}
+
+/* Ikon */
+#sidenav-main .icon i {
+  color: var(--biru-tulisan2);
+  transition: color 0.25s ease;
+}
+
+#sidenav-main .nav-link.active .icon i {
+  color: var(--awan-putih2);
+}
+
+/* Submenu */
+#sidenav-main .collapse ul.nav li a {
+  color: var(--biru-tulisan2);
+  background-color: transparent;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+#sidenav-main .collapse ul.nav li a:hover {
+  background-color: var(--biru-hover2);
+  color: var(--biru-tulisan2);
+}
+
+#sidenav-main .collapse ul.nav li a.active {
+  background-color: var(--biru-aktif2);
+  color: var(--awan-putih2);
+}
+
+#sidenav-main hr.horizontal {
+  border-top: 1px solid rgba(28, 62, 87, 0.15);
+}

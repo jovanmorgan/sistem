@@ -6,10 +6,9 @@
 <?php include 'fitur/head.php'; ?>
 
 <?php include 'fitur/nama_halaman.php'; ?>
-<?php include 'fitur/nama_halaman_proses.php'; ?>
 
 <body class="g-sidenav-show   bg-gray-100">
-    <div class="min-height-300 bg-gradient-warning position-absolute w-100"></div>
+    <div class="min-height-300 bg-perfect position-absolute w-100"></div>
 
     <!-- sidebar -->
     <?php include 'fitur/sidebar.php'; ?>
@@ -58,7 +57,7 @@
                                         <a href="javascript:;" class="nav-link text-white font-weight-bold px-0"
                                             id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                                             <i
-                                                class="ni ni-single-02 text-white p-2 bg-gradient-warning border-radius-md border shadow"></i>
+                                                class="ni ni-single-02 text-white p-2 bg-gradient-primary border-radius-md border shadow"></i>
                                         </a>
                                         <ul class="dropdown-menu dropdown-menu-end px-2 py-3 me-sm-n4"
                                             aria-labelledby="profileDropdown">
@@ -68,7 +67,7 @@
                                                     <div class="d-flex py-1">
                                                         <div class="my-auto">
                                                             <?php if (!empty($admin['fp'])): ?>
-                                                                <img src="../../assets/img-umum/foto_profile/<?php echo $admin['fp']; ?>"
+                                                                <img src="../../assets/img/fp/<?php echo $admin['fp']; ?>"
                                                                     class="avatar avatar-sm me-3">
                                                             <?php else: ?>
                                                                 <img src="../../assets/img-umum/umum/no_image.jpg"
@@ -130,12 +129,10 @@
                                     <div class="row justify-content-center">
                                         <div class="col-4 col-lg-4 order-lg-2">
                                             <div class="mt-n4 mt-lg-n6 mb-4 mb-lg-0">
-                                                <a href="javascript:;"
-                                                    onclick="document.getElementById('editFotoProfile').click()"></a>
                                                 <a href="javascript:void(0)"
                                                     onclick="document.getElementById('editFotoProfile').click()">
                                                     <?php if (!empty($admin['fp'])): ?>
-                                                        <img src="../../assets/img-umum/foto_profile/<?php echo $admin['fp']; ?>"
+                                                        <img src="../../assets/img/fp/<?php echo $admin['fp']; ?>"
                                                             class="rounded-circle img-fluid border border-2 border-white">
                                                     <?php else: ?>
                                                         <img src="../../assets/img-umum/umum/no_image.jpg"
@@ -203,22 +200,6 @@
                                                     <tr>
                                                         <th class="text-muted"><i class="fa fa-lock"></i></th>
                                                         <td><?php echo $admin['password'] ? $admin['password'] : '<p class="text-danger">~Belum diisi~</p>'; ?>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <th class="text-muted"><i class="fa fa-male"></i>/<i
-                                                                class="fa fa-female"></i></th>
-                                                        <td><?php echo $admin['jenis_kelamin'] ? $admin['jenis_kelamin'] : '<p class="text-danger">~Belum diisi~</p>'; ?>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <th class="text-muted"><i class="fa fa-phone"></i></th>
-                                                        <td><?php echo $admin['no_telpon'] ? $admin['no_telpon'] : '<p class="text-danger">~Belum diisi~</p>'; ?>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <th class="text-muted"><i class="fa fa-briefcase"></i></th>
-                                                        <td><?php echo $admin['jabatan'] ? $admin['jabatan'] : '<p class="text-danger">~Belum diisi~</p>'; ?>
                                                         </td>
                                                     </tr>
                                                 </tbody>
@@ -314,27 +295,6 @@
                                                     </div>
                                                 </div>
 
-                                                <!-- Jenis Kelamin -->
-                                                <div class="mb-3">
-                                                    <label for="jenis_kelamin" class="form-label">Jenis Kelamin</label>
-                                                    <div class="input-group">
-                                                        <span class="input-group-text"><i class="fas fa-venus-mars"></i></span>
-                                                        <!-- select option nya jika sama dengan <?php echo $admin['jenis_kelamin']; ?>  -->
-                                                        <select class="form-select" name="jenis_kelamin" id="jenis_kelamin"
-                                                            required>
-                                                            <option value="" disabled selected>Pilih jenis kelamin</option>
-                                                            <option value="pria"
-                                                                <?php echo $admin['jenis_kelamin']  == 'pria' ? 'selected' : ''; ?>>
-                                                                Pria
-                                                            </option>
-                                                            <option value="wanita"
-                                                                <?php echo $admin['jenis_kelamin']  == 'wanita' ? 'selected' : ''; ?>>
-                                                                Wanita
-                                                            </option>
-                                                        </select>
-                                                    </div>
-                                                </div>
-
                                                 <!-- Username -->
                                                 <div class="mb-3">
                                                     <label for="username" class="form-label">Username</label>
@@ -357,33 +317,6 @@
                                                     </div>
                                                 </div>
 
-                                                <!-- nomor telpon -->
-                                                <div class="mb-3">
-                                                    <label for="no_telpon" class="form-label">Nomor Telpon</label>
-                                                    <div class="input-group">
-                                                        <span class="input-group-text"><i class="fas fa-phone"></i></span>
-                                                        <input type="number" min="0" id="no_telpon" name="no_telpon"
-                                                            class="form-control" placeholder="Masukkan nomor telpon"
-                                                            value="<?php echo $admin['no_telpon']; ?>" required>
-                                                    </div>
-                                                </div>
-
-                                                <!-- jabatan -->
-                                                <div class="mb-3">
-                                                    <label for="jabatan" class="form-label">Jabatan</label>
-                                                    <div class="input-group">
-                                                        <span class="input-group-text"><i class="fas fa-briefcase"></i></span>
-                                                        <select class="form-select" name="jabatan" id="jabatan" required>
-                                                            <option value="" disabled selected>Pilih Jabatan</option>
-                                                            <option value="Kepala Desa"
-                                                                <?php echo $admin['jabatan'] == 'Kepala Desa' ? 'selected' : ''; ?>>
-                                                                Kepala Desa</option>
-                                                            <option value="Sekertaris"
-                                                                <?php echo $admin['jabatan'] == 'Sekertaris' ? 'selected' : ''; ?>>
-                                                                Sekertaris</option>
-                                                        </select>
-                                                    </div>
-                                                </div>
                                             </div>
                                         </div>
                                         <hr class="horizontal dark">

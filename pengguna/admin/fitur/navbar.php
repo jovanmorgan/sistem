@@ -39,7 +39,7 @@
                         <a href="javascript:;" class="nav-link text-white font-weight-bold px-0" id="profileDropdown"
                             data-bs-toggle="dropdown" aria-expanded="false">
                             <i
-                                class="ni ni-single-02 text-white p-2 bg-gradient-warning border-radius-md border shadow"></i>
+                                class="ni ni-single-02 text-white p-2 bg-gradient-primary border-radius-md border shadow"></i>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end px-2 py-3 me-sm-n4"
                             aria-labelledby="profileDropdown">
@@ -49,7 +49,7 @@
                                     <div class="d-flex py-1">
                                         <div class="my-auto">
                                             <?php if (!empty($admin['fp'])): ?>
-                                            <img src="../../assets/img-umum/foto_profile/<?php echo $admin['fp']; ?>"
+                                            <img src="../../assets/img/fp/<?php echo $admin['fp']; ?>"
                                                 class="avatar avatar-sm me-3">
                                             <?php else: ?>
                                             <img src="../../assets/img-umum/umum/no_image.jpg"

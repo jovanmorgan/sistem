@@ -5,19 +5,27 @@ function checkpenggunahType($username)
 {
     global $koneksi;
     $query_admin = "SELECT * FROM admin WHERE username = '$username'";
-    $query_rt = "SELECT * FROM rt WHERE username = '$username'";
-    $query_pimpinan = "SELECT * FROM pimpinan WHERE username = '$username'";
+    $query_kepala_sekolah = "SELECT * FROM kepala_sekolah WHERE username = '$username'";
+    $query_guru = "SELECT * FROM guru WHERE username = '$username'";
+    $query_wali_kelas = "SELECT * FROM wali_kelas WHERE username = '$username'";
+    $query_siswa = "SELECT * FROM siswa WHERE username = '$username'";
 
     $result_admin = mysqli_query($koneksi, $query_admin);
-    $result_rt = mysqli_query($koneksi, $query_rt);
-    $result_pimpinan = mysqli_query($koneksi, $query_pimpinan);
+    $result_kepala_sekolah = mysqli_query($koneksi, $query_kepala_sekolah);
+    $result_guru = mysqli_query($koneksi, $query_guru);
+    $result_wali_kelas = mysqli_query($koneksi, $query_wali_kelas);
+    $result_siswa = mysqli_query($koneksi, $query_siswa);
 
     if (mysqli_num_rows($result_admin) > 0) {
         return "admin";
-    } elseif (mysqli_num_rows($result_rt) > 0) {
-        return "rt";
-    } elseif (mysqli_num_rows($result_pimpinan) > 0) {
-        return "pimpinan";
+    } elseif (mysqli_num_rows($result_kepala_sekolah) > 0) {
+        return "kepala_sekolah";
+    } elseif (mysqli_num_rows($result_guru) > 0) {
+        return "guru";
+    } elseif (mysqli_num_rows($result_wali_kelas) > 0) {
+        return "wali_kelas";
+    } elseif (mysqli_num_rows($result_siswa) > 0) {
+        return "siswa";
     } else {
         return "not_found";
     }
@@ -62,12 +70,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['username']) && isset($
                     case "admin":
                         $_SESSION['id_admin'] = $row['id_admin'];
                         break;
-                    case "rt":
-                        $_SESSION['id_rt'] = $row['id_rt'];
-                        $id_rt = $row['id_rt'];
+                    case "kepala_sekolah":
+                        $_SESSION['id_kepala_sekolah'] = $row['id_kepala_sekolah'];
                         break;
-                    case "pimpinan":
-                        $_SESSION['id_pimpinan'] = $row['id_pimpinan'];
+                    case "guru":
+                        $_SESSION['id_guru'] = $row['id_guru'];
+                        break;
+                    case "wali_kelas":
+                        $_SESSION['id_wali_kelas'] = $row['id_wali_kelas'];
+                        break;
+                    case "siswa":
+                        $_SESSION['id_siswa'] = $row['id_siswa'];
                         break;
                     default:
                         break;
@@ -78,11 +91,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['username']) && isset($
                     case "admin":
                         echo "success:" . $username . ":" . $penggunahType . ":" . "../pengguna/admin/";
                         break;
-                    case "rt":
-                        echo "success:" . $username . ":" . $penggunahType . ":" . "../pengguna/rt/";
+                    case "kepala_sekolah":
+                        echo "success:" . $username . ":" . $penggunahType . ":" . "../pengguna/kepala_sekolah/";
                         break;
-                    case "pimpinan":
-                        echo "success:" . $username . ":" . $penggunahType . ":" . "../pengguna/pimpinan/";
+                    case "guru":
+                        echo "success:" . $username . ":" . $penggunahType . ":" . "../pengguna/guru/";
+                        break;
+                    case "wali_kelas":
+                        echo "success:" . $username . ":" . $penggunahType . ":" . "../pengguna/wali_kelas/";
+                        break;
+                    case "siswa":
+                        echo "success:" . $username . ":" . $penggunahType . ":" . "../pengguna/siswa/";
                         break;
                     default:
                         echo "success:" . $username . ":" . $penggunahType . ":" . "../berlangganan/login";

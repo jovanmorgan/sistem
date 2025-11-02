@@ -1,61 +1,62 @@
 <?php
 include '../../../../keamanan/koneksi.php';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $id_pengumuman = $_POST['id_pengumuman'];
-    $judul = $_POST['judul'];
-    $waktu = $_POST['waktu'];
-    $isi_pengumuman = $_POST['isi_pengumuman'];
-    $jenis_pengumuman = $_POST['jenis_pengumuman'];
-    $pengumuman_lainnya = $_POST['pengumuman_lainnya'];
+// Ambil data dari form
+$id_pengumuman = isset($_POST['id_pengumuman']) ? $_POST['id_pengumuman'] : ''; // atau ganti id_pengumuman
+$judul         = isset($_POST['judul'])    ? trim($_POST['judul'])    : '';
+$deskripsi     = isset($_POST['deskripsi']) ? trim($_POST['deskripsi']) : '';
+$waktu         = isset($_POST['waktu'])    ? $_POST['waktu']          : '';
+$fotoBaru      = isset($_FILES['foto'])    ? $_FILES['foto']          : null;
 
-    // Cek apakah jenis_pengumuman = "Pengumuman Lainnya"
-    if ($jenis_pengumuman == 'Pengumuman Lainnya' && !empty($pengumuman_lainnya)) {
-        $jenis_pengumuman = $pengumuman_lainnya;
-    }
-
-    // Validasi input
-    if (empty($judul) || empty($waktu) || empty($isi_pengumuman) || empty($jenis_pengumuman)) {
-        echo 'data_tidak_lengkap';
-        exit;
-    }
-
-    // Handling file upload
-    if (isset($_FILES['foto']) && $_FILES['foto']['error'] === UPLOAD_ERR_OK) {
-        $file_name = $_FILES['foto']['name'];
-        $file_tmp = $_FILES['foto']['tmp_name'];
-        $file_ext = pathinfo($file_name, PATHINFO_EXTENSION);
-        $allowed_extensions = array('jpg', 'jpeg', 'png', 'gif');
-
-        // Memeriksa ekstensi file
-        if (in_array($file_ext, $allowed_extensions)) {
-            $new_file_name = uniqid() . '.' . $file_ext;
-            $upload_dir = '../../../../assets/img/pengumuman/'; // Direktori penyimpanan
-            $upload_path = $upload_dir . $new_file_name;
-
-            // Memindahkan file yang diunggah
-            if (move_uploaded_file($file_tmp, $upload_path)) {
-                // Update dengan file foto baru
-                $query = "UPDATE pengumuman SET judul='$judul', waktu='$waktu', isi_pengumuman='$isi_pengumuman', jenis_pengumuman='$jenis_pengumuman', foto='$new_file_name' WHERE id_pengumuman='$id_pengumuman'";
-            } else {
-                echo 'upload_failed';
-                exit;
-            }
-        } else {
-            echo 'invalid_file_type';
-            exit;
-        }
-    } else {
-        // Update tanpa mengganti file foto
-        $query = "UPDATE pengumuman SET judul='$judul', waktu='$waktu', isi_pengumuman='$isi_pengumuman', jenis_pengumuman='$jenis_pengumuman' WHERE id_pengumuman='$id_pengumuman'";
-    }
-
-    // Eksekusi query
-    if (mysqli_query($koneksi, $query)) {
-        echo 'success';
-    } else {
-        echo 'database_error';
-    }
-} else {
-    echo 'invalid_request';
+// Validasi data wajib
+if (empty($id_pengumuman) || empty($judul) || empty($deskripsi) || empty($waktu)) {
+    echo "data_tidak_lengkap";
+    exit();
 }
+
+$updateFotoSql = '';
+$newFileName = '';
+
+// Cek apakah ada foto baru yang diunggah
+if (!empty($fotoBaru['name'])) {
+    $uploadDir = realpath(__DIR__ . '/../../../../assets/img/sd') . '/';
+    $allowedExt = ['jpg', 'jpeg', 'png', 'gif'];
+    $ext = strtolower(pathinfo($fotoBaru['name'], PATHINFO_EXTENSION));
+
+    if (!in_array($ext, $allowedExt)) {
+        echo "format_foto_tidak_diperbolehkan";
+        exit();
+    }
+
+    $newFileName = time() . '_' . preg_replace('/[^a-zA-Z0-9_\-\.]/', '_', $fotoBaru['name']);
+    $targetPath  = $uploadDir . $newFileName;
+
+    if (!move_uploaded_file($fotoBaru['tmp_name'], $targetPath)) {
+        echo "gagal_upload_foto";
+        exit();
+    }
+
+    // Tambahkan bagian update foto jika file berhasil diupload
+    $updateFotoSql = ", foto = ?";
+}
+
+// Bangun query UPDATE dinamis
+$query = "UPDATE pengumuman SET judul = ?, deskripsi = ?, waktu = ?" . $updateFotoSql . " WHERE id_pengumuman = ?";
+$stmt = $koneksi->prepare($query);
+
+// Ikat parameter sesuai kondisi
+if ($updateFotoSql) {
+    $stmt->bind_param("sssss", $judul, $deskripsi, $waktu, $newFileName, $id_pengumuman);
+} else {
+    $stmt->bind_param("ssss", $judul, $deskripsi, $waktu, $id_pengumuman);
+}
+
+// Eksekusi query
+if ($stmt->execute()) {
+    echo "success";
+} else {
+    echo "error";
+}
+
+$stmt->close();
+$koneksi->close();

@@ -1,0 +1,44 @@
+<?php
+// Pastikan Font Awesome sudah dimuat di <head>
+
+// Ambil nama halaman saat ini
+$current_pages = basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), ".php");
+
+// Daftar menu sidebar
+$menu_items = [
+    'dashboard' => ['label' => 'Dashboard', 'icon' => 'fas fa-tachometer-alt', 'color' => 'text-primary'],
+    'nilai' => ['label' => 'Nilai', 'icon' => 'fas fa-award', 'color' => 'text-primary'],
+    'profile' => ['label' => 'Profile Saya', 'icon' => 'fas fa-user', 'color' => 'text-primary'],
+    'log_out' => ['label' => 'Log Out', 'icon' => 'fas fa-sign-out-alt', 'color' => 'text-primary']
+];
+?>
+
+<aside class="sidenav bg-white navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-4"
+    id="sidenav-main" data-color="primary" style="z-index: 99;">
+    <div class="sidenav-header text-center py-3">
+        <a class="navbar-brand m-0" href="dashboard">
+            <img src="../../assets/img/smp/lg1.png" class="navbar-brand-img h-100" style="position:relative; top:-3px;"
+                alt="main_logo">
+            <span class="ms-1"
+                style="font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-weight:700; font-size:20px; color:#1e4f91;">
+                SMP ANGKASA
+            </span>
+        </a>
+    </div>
+    <hr class="horizontal dark mt-0">
+    <div class="collapse navbar-collapse w-auto" id="sidenav-collapse-main" style="height: auto;">
+        <ul class="navbar-nav">
+            <?php foreach ($menu_items as $page => $item) : ?>
+                <li class="nav-item">
+                    <a class="nav-link <?= $current_pages == $page ? 'active' : ''; ?>" href="<?= $page ?>">
+                        <div
+                            class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+                            <i class="<?= $item['icon'] . ' ' . $item['color']; ?> text-sm"></i>
+                        </div>
+                        <span class="nav-link-text ms-1"><?= $item['label']; ?></span>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+</aside>

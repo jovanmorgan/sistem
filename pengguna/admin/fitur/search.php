@@ -2,13 +2,14 @@
 // Daftar halaman yang tersedia
 $pages = [
     '../dashboard' => 'Dashboard Home',
-    '../anggota_keluarga' => 'Anggota Keluarga',
-    '../kkm' => 'Keluarga Kurang Mampu',
-    '../validasi_kkm' => 'Validasi Keluarga Kurang Mampu',
-    '../kepala_keluarga' => 'Kepala Keluarga',
-    '../permohonan_bantuan' => 'Permohonan Bantuan',
-    '../pimpinan' => 'Pimpinan',
-    '../rt' => 'Rukun Warga',
+    '../kepala_sekolah' => 'Kepala Sekolah',
+    '../guru' => 'Guru',
+    '../wali_kelas' => 'Wali Kelas',
+    '../kelas' => 'Kelas',
+    '../siswa' => 'Siswa',
+    '../mapel' => 'Mata Pelajaran',
+    '../nilai' => 'Nilai',
+    '../tentang' => 'Tentang Kami',
     '../profile' => 'Profile',
     '../log_out' => 'Log Out'
 ];

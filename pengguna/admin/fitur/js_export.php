@@ -1,44 +1,54 @@
- <!-- Tautan ke file jQuery -->
- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
- <!-- Tautan ke file JavaScript DataTables -->
- <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js?v=<?= time(); ?>"></script>
- <script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap4.min.js?v=<?= time(); ?>"></script>
- <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js?v=<?= time(); ?>"></script>
- <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.bootstrap4.min.js?v=<?= time(); ?>"></script>
- <!-- Tautan ke file JavaScript untuk ekspor -->
- <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js?v=<?= time(); ?>"></script>
- <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js?v=<?= time(); ?>"></script>
- <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.print.min.js?v=<?= time(); ?>"></script>
- <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js?v=<?= time(); ?>"></script>
- <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js?v=<?= time(); ?>"></script>
+ <!-- Link html2pdf.js -->
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
  <script>
-     $(document).ready(function() {
-         $('#example').DataTable({
-             dom: 'Bfrtip',
-             buttons: [{
-                     extend: 'pdfHtml5',
-                     text: 'PDF A3',
-                     customize: function(doc) {
-                         doc.pageSize = 'A3';
-                         doc.content[1].table.headerRows = 1;
-                         doc.content[1].table.body[0].forEach(function(col) {
-                             col.fillColor = '#cccccc';
-                         });
-                     }
-                 },
-                 {
-                     extend: 'pdfHtml5',
-                     text: 'PDF A4',
-                     customize: function(doc) {
-                         doc.pageSize = 'A4';
-                         doc.content[1].table.headerRows = 1;
-                         doc.content[1].table.body[0].forEach(function(col) {
-                             col.fillColor = '#cccccc';
-                         });
-                     }
-                 },
-                 'copy', 'csv', 'excel', 'print'
-             ]
-         });
+     document.addEventListener("DOMContentLoaded", () => {
+         const dateElement = document.getElementById("date");
+         const today = new Date();
+         const day = today.getDate();
+         const month = today.getMonth() + 1; // Januari adalah 0
+         const year = today.getFullYear();
+
+         const months = [
+             "Januari",
+             "Februari",
+             "Maret",
+             "April",
+             "Mei",
+             "Juni",
+             "Juli",
+             "Agustus",
+             "September",
+             "Oktober",
+             "November",
+             "Desember",
+         ];
+         const formattedDate = `${day} ${months[month - 1]} ${year}`;
+
+         dateElement.textContent = `Kupang, ${formattedDate}`;
+     });
+
+     document.getElementById("downloadPDF").addEventListener("click", function() {
+         const element = document.getElementById("pdfContent"); // Ambil elemen konten PDF
+
+         // Opsi untuk PDF
+         const opt = {
+             margin: 1, // margin dalam cm
+             filename: "Laporan <?php echo $page_title; ?>.pdf", // Ganti dengan nama file yang diinginkan
+             image: {
+                 type: "jpeg",
+                 quality: 0.98,
+             },
+             html2canvas: {
+                 scale: 2,
+             },
+             jsPDF: {
+                 unit: "cm",
+                 format: "a4",
+                 orientation: "landscape",
+             }, // Format A4 dengan orientasi landscape
+         };
+
+         // Menghasilkan PDF dari elemen
+         html2pdf().from(element).set(opt).save();
      });
  </script>

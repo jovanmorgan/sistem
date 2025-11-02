@@ -86,7 +86,6 @@
   #sidenav-main {
     position: absolute;
     top: 0;
-    left: -250px;
     /* Menyembunyikan sidebar pada ukuran layar kecil */
     width: 250px;
     height: 100vh;

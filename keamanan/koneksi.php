@@ -3,7 +3,7 @@
 $host = "localhost";
 $user = "root";
 $pass = "";
-$db = "desa_noelbaki";
+$db = "si_smp_angkasa_eltari";
 
 $koneksi = mysqli_connect($host, $user, $pass, $db);
 

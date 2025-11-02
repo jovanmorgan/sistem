@@ -1,5 +1,5 @@
 RewriteEngine On
-RewriteBase /sistem_desa_noelbaki/pengguna/admin/export/
+RewriteBase /si_smp_angkasa_eltari/pengguna/admin/export/
 
 
 # Menghapus ekstensi .php dari URL

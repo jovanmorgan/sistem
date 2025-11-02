@@ -6,38 +6,66 @@ $current_page = basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), ".php
 switch ($current_page) {
     case 'dashboard':
         $page_title = 'Dashboard';
+        $icon = 'ni ni-tv-2';
         break;
-    case 'anggota_keluarga':
-        $page_title = 'Anggota Keluarga';
+    case 'kepala_sekolah':
+        $page_title = 'Kepala Sekolah';
+        $icon = 'ni ni-user-tie';
         break;
-    case 'kkm':
-        $page_title = 'Keluarga Kurang Mampu';
+    case 'guru':
+        $page_title = 'Guru';
+        $icon = 'ni ni-chalkboard-teacher';
         break;
-    case 'kepala_keluarga':
-        $page_title = 'Kepala Keluarga';
+    case 'wali_kelas':
+        $page_title = 'Wali Kelas';
+        $icon = 'ni ni-user-friends';
         break;
-    case 'permohonan_bantuan':
-        $page_title = 'Permohonan Bantuan';
+    case 'kelas':
+        $page_title = 'Kelas';
+        $icon = 'ni ni-school';
         break;
-    case 'pimpinan':
-        $page_title = 'Pimpinan';
+    case 'siswa':
+        $page_title = 'Siswa';
+        $icon = 'ni ni-user-graduate';
         break;
-    case 'rt':
-        $page_title = 'Rukun Warga';
+    case 'mapel':
+        $page_title = 'Mata Pelajaran';
+        $icon = 'ni ni-book-open';
         break;
-    case 'validasi_kkm':
-        $page_title = 'Validasi Keluarga Kurang Mampu';
+    case 'absensi':
+        $page_title = 'Absensi';
+        $icon = 'ni ni-calendar-grid-58';
         break;
-    case 'kontak':
-        $page_title = 'Kontak';
+    case 'jadwal_kbm':
+        $page_title = 'Jadwal';
+        $icon = 'ni ni-calendar-alternate';
+        break;
+    case 'pengumuman':
+        $page_title = 'Berita';
+        $icon = 'ni ni-bell-55';
+        break;
+    case 'nilai':
+        $page_title = 'Nilai';
+        $icon = 'ni ni-chart-bar-32';
+        break;
+    case 'data_nilai':
+        $page_title = 'Nilai';
+        $icon = 'ni ni-chart-bar-32';
+        break;
+    case 'tentang':
+        $page_title = 'Tentang Kami';
+        $icon = 'ni ni-email-83';
         break;
     case 'profile':
         $page_title = 'Profile Saya';
+        $icon = 'ni ni-single-02';
         break;
     case 'log_out':
         $page_title = 'Log Out';
+        $icon = 'ni ni-single-copy-04';
         break;
     default:
-        $page_title = 'Admin Gereja ';
+        $page_title = 'Admin Dashboard';
+        $icon = 'ni ni-tv-2';
         break;
 }

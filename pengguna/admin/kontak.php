@@ -6,10 +6,9 @@
 <?php include 'fitur/head.php'; ?>
 
 <?php include 'fitur/nama_halaman.php'; ?>
-<?php include 'fitur/nama_halaman_proses.php'; ?>
 
 <body class="g-sidenav-show   bg-gray-100">
-    <div class="min-height-300 bg-gradient-warning position-absolute w-100"></div>
+    <div class="min-height-300 bg-perfect position-absolute w-100"></div>
 
     <!-- sidebar -->
     <?php include 'fitur/sidebar.php'; ?>
@@ -153,7 +152,7 @@
                             aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <form id="tambahForm" method="POST" action="proses/<?= $page_title_proses ?>/tambah.php"
+                        <form id="tambahForm" method="POST" action="proses/<?= $current_page ?>/tambah.php"
                             enctype="multipart/form-data">
                             <!-- Nomor Telepon -->
                             <div class="mb-3">

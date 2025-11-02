@@ -10,7 +10,7 @@ if (!isset($_SESSION['id_admin'])) {
 include '../../../../keamanan/koneksi.php';
 
 // Folder tempat menyimpan gambar
-$target_dir = "../../../../assets/img-umum/foto_profile/";
+$target_dir = "../../../../assets/img/fp/";
 
 // Mendapatkan nama file gambar
 $image = $_POST['imageBase64'];
