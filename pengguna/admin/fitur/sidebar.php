@@ -14,7 +14,7 @@ $menu_items = [
     'absensi' => ['label' => 'Absensi', 'icon' => 'fas fa-calendar-check'],
     'jadwal_kbm' => ['label' => 'Jadwal', 'icon' => 'fas fa-calendar-alt'],
     'pengumuman' => ['label' => 'Berita', 'icon' => 'fas fa-bullhorn'],
-    'data_nilai' => ['label' => 'Nilai', 'icon' => 'fas fa-award'],
+    'nilai' => ['label' => 'Nilai', 'icon' => 'fas fa-award'],
     'profile' => ['label' => 'Profile Saya', 'icon' => 'fas fa-user'],
     'log_out' => ['label' => 'Log Out', 'icon' => 'fas fa-sign-out-alt']
 ];
@@ -31,7 +31,7 @@ if ($result_kelas && mysqli_num_rows($result_kelas) > 0) {
 }
 
 $is_siswa_open   = ($current_pages == 'siswa');
-$is_data_nilai_open   = ($current_pages == 'data_nilai');
+$is_nilai_open   = ($current_pages == 'nilai');
 $is_absensi_open = ($current_pages == 'absensi');
 ?>
 
@@ -87,7 +87,7 @@ $is_absensi_open = ($current_pages == 'absensi');
                         <?php foreach ($data_master_items as $page => $item): ?>
                             <?php
                             // Menu yang punya submenu kelas
-                            $has_kelas_dropdown = in_array($page, ['siswa', 'absensi', 'data_nilai']);
+                            $has_kelas_dropdown = in_array($page, ['siswa', 'absensi', 'nilai']);
                             $is_open = ($current_pages == $page);
                             ?>
 

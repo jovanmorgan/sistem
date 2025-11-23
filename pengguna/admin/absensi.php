@@ -24,26 +24,34 @@
 
                 <div class="col-12">
                     <div class="card mb-4">
-                        <!-- Konten Utama -->
                         <div class="card-body px-3 pt-3 pb-2">
-                            <!-- Header dengan kata sambutan -->
                             <div class="card-header pb-0 text-center">
-                                <h4>Selamat Datang!</h4>
-                                <p class="text-sm">Berikut adalah tabel <?= htmlspecialchars($page_title) ?> data yang
-                                    dapat Anda kelola. Gunakan fitur
-                                    pencarian untuk menemukan data dengan cepat, atau tambahkan data baru menggunakan
-                                    tombol di bawah.
+                                <h4>Selamat Datang, Admin!</h4>
+                                <p class="text-sm">
+                                    Berikut adalah tabel <?= htmlspecialchars($page_title) ?> data absensi yang dapat
+                                    Anda kelola.
+                                    Gunakan fitur pencarian atau filter kelas untuk melihat data lebih spesifik.
                                 </p>
                             </div>
 
+                            <!-- Form Pencarian -->
                             <form method="GET" action="">
-                                <div class="input-group">
-                                    <!-- Input pencarian -->
-                                    <input type="text" class="form-control"
-                                        placeholder="Cari Data <?= htmlspecialchars($page_title) ?>..." name="search"
-                                        value="<?php echo isset($_GET['search']) ? htmlspecialchars($_GET['search']) : ''; ?>"
+                                <div class="input-group mb-3">
+                                    <input type="text" class="form-control" placeholder="Cari Nama Siswa..."
+                                        name="search"
+                                        value="<?= isset($_GET['search']) ? htmlspecialchars($_GET['search']) : '' ?>"
                                         style="height: 50px;">
-                                    <!-- Tombol pencarian -->
+                                    <select name="id_kelas" class="form-select" style="height:50px; max-width:200px;">
+                                        <option value="0">Semua Kelas</option>
+                                        <?php
+                                        $kelas_query = $koneksi->query("SELECT * FROM kelas ORDER BY nama_kelas ASC");
+                                        while ($k = $kelas_query->fetch_assoc()):
+                                            $selected = (isset($_GET['id_kelas']) && $_GET['id_kelas'] == $k['id_kelas']) ? 'selected' : '';
+                                        ?>
+                                        <option value="<?= $k['id_kelas'] ?>" <?= $selected ?>>
+                                            <?= htmlspecialchars($k['nama_kelas']) ?></option>
+                                        <?php endwhile; ?>
+                                    </select>
                                     <button class="btn btn-outline-secondary" type="submit"
                                         style="height: 50px;">Cari</button>
                                 </div>
@@ -63,16 +71,20 @@
                 $limit = 100;
                 $offset = ($page - 1) * $limit;
 
-                // Hitung total data untuk pagination
+                // Hitung total data
                 $count_query = "
-SELECT COUNT(DISTINCT a.waktu) as total 
-FROM absensi a
-LEFT JOIN siswa s ON a.id_siswa = s.id_siswa
-WHERE s.nama_lengkap LIKE ? AND a.id_kelas = ?
-";
+                SELECT COUNT(DISTINCT a.waktu) AS total
+                FROM absensi a
+                LEFT JOIN siswa s ON a.id_siswa = s.id_siswa
+                LEFT JOIN kelas k ON a.id_kelas = k.id_kelas
+                WHERE s.nama_lengkap LIKE ? " . ($id_kelas > 0 ? "AND a.id_kelas = ?" : "");
                 $stmt_count = $koneksi->prepare($count_query);
                 $search_param = '%' . $search . '%';
-                $stmt_count->bind_param("si", $search_param, $id_kelas);
+                if ($id_kelas > 0) {
+                    $stmt_count->bind_param("si", $search_param, $id_kelas);
+                } else {
+                    $stmt_count->bind_param("s", $search_param);
+                }
                 $stmt_count->execute();
                 $count_result = $stmt_count->get_result()->fetch_assoc();
                 $total_records = $count_result['total'];
@@ -80,39 +92,39 @@ WHERE s.nama_lengkap LIKE ? AND a.id_kelas = ?
 
                 // Ambil data absensi
                 $query = "
-SELECT 
-    a.id_absensi,
-    a.waktu,
-    a.waktu_berakhir_mengajar,
-    a.tahun_ajaran,
-    a.keterangan,
-    s.nis AS nis_siswa,
-    s.nama_lengkap AS nama_siswa,
-    g.nip AS nip_guru,
-    g.nama_lengkap AS nama_guru,
-    k.nama_kelas
-FROM absensi a
-LEFT JOIN siswa s ON a.id_siswa = s.id_siswa
-LEFT JOIN guru g ON a.id_guru = g.id_guru
-LEFT JOIN kelas k ON a.id_kelas = k.id_kelas
-WHERE s.nama_lengkap LIKE ? AND a.id_kelas = ?
-ORDER BY a.waktu DESC
-LIMIT ?, ?
-";
+                SELECT 
+                    a.id_absensi,
+                    a.waktu,
+                    a.waktu_berakhir_mengajar,
+                    a.tahun_ajaran,
+                    a.keterangan,
+                    s.nis AS nis_siswa,
+                    s.nama_lengkap AS nama_siswa,
+                    g.nama_lengkap AS nama_guru,
+                    g.nip AS nip_guru,
+                    k.nama_kelas
+                FROM absensi a
+                LEFT JOIN siswa s ON a.id_siswa = s.id_siswa
+                LEFT JOIN guru g ON a.id_guru = g.id_guru
+                LEFT JOIN kelas k ON a.id_kelas = k.id_kelas
+                WHERE s.nama_lengkap LIKE ? " . ($id_kelas > 0 ? "AND a.id_kelas = ?" : "") . "
+                ORDER BY a.waktu DESC
+                LIMIT ?, ?";
                 $stmt = $koneksi->prepare($query);
-                $stmt->bind_param("siii", $search_param, $id_kelas, $offset, $limit);
+                if ($id_kelas > 0) {
+                    $stmt->bind_param("siii", $search_param, $id_kelas, $offset, $limit);
+                } else {
+                    $stmt->bind_param("sii", $search_param, $offset, $limit);
+                }
                 $stmt->execute();
                 $result = $stmt->get_result();
 
-                // Grouping absensi
+                // Grouping
                 $absensi_grouped = [];
                 while ($row = $result->fetch_assoc()) {
                     $key = $row['waktu'] . '|' . $row['waktu_berakhir_mengajar'];
                     if (!isset($absensi_grouped[$key])) {
-                        $absensi_grouped[$key] = [
-                            'info' => $row,
-                            'siswa' => []
-                        ];
+                        $absensi_grouped[$key] = ['info' => $row, 'siswa' => []];
                     }
                     $absensi_grouped[$key]['siswa'][] = [
                         'nis' => $row['nis_siswa'],
@@ -121,7 +133,7 @@ LIMIT ?, ?
                     ];
                 }
 
-                // Hari dan bulan dalam Bahasa Indonesia
+                // Hari dan bulan Indonesia
                 $hari = [
                     'Monday' => 'Senin',
                     'Tuesday' => 'Selasa',
@@ -154,7 +166,6 @@ LIMIT ?, ?
                         $info = $group['info'];
                         $siswa_list = $group['siswa'];
 
-                        // Hitung jumlah siswa berdasarkan keterangan
                         $count = ['Hadir' => 0, 'Sakit' => 0, 'Izin' => 0, 'Alpha' => 0];
                         foreach ($siswa_list as $s) {
                             if (isset($count[$s['keterangan']])) {
@@ -165,136 +176,144 @@ LIMIT ?, ?
                         $date = new DateTime($info['waktu']);
                         $formatted_waktu = strtr($date->format('l, j F Y H:i'), $hari);
                         $formatted_waktu = strtr($formatted_waktu, $bulan);
-
                         $date_akhir = new DateTime($info['waktu_berakhir_mengajar']);
                         $formatted_waktu_akhir = strtr($date_akhir->format('l, j F Y H:i'), $hari);
                         $formatted_waktu_akhir = strtr($formatted_waktu_akhir, $bulan);
 
-                        $list_id = 'list_' . md5($key);
+                        $detail_id = 'detail_' . md5($key);
                     ?>
-                        <div class="col-md-6 col-lg-6 mb-4">
-                            <div class="card shadow border-primary border-start border-1 h-100">
-                                <div
-                                    class="card-header bg-gradient-primary text-white d-flex justify-content-between align-items-center">
-                                    <div>
-                                        <h6 class="mb-0">#<?= $nomor++ ?></h6>
-                                        <small><?= htmlspecialchars($info['nama_guru']) ?>
-                                            (<?= htmlspecialchars($info['nip_guru']) ?>)</small>
-                                    </div>
-                                    <span
-                                        class="badge bg-light text-dark"><?= htmlspecialchars($info['nama_kelas']) ?></span>
+                    <div class="col-md-6 col-lg-6 mb-4">
+                        <div class="card border border-primary shadow h-100">
+                            <div
+                                class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-0 text-white">#<?= $nomor++ ?></h6>
+                                    <small>Guru: <?= htmlspecialchars($info['nama_guru']) ?>
+                                        (<?= htmlspecialchars($info['nip_guru']) ?>)</small>
                                 </div>
-                                <div class="card-body">
-                                    <p><strong>🕒 Waktu Mulai:</strong> <?= $formatted_waktu ?> WIB</p>
-                                    <p><strong>⏰ Waktu Selesai:</strong> <?= $formatted_waktu_akhir ?> WIB</p>
-                                    <hr>
-                                    <strong>📊 Rekap Absensi:</strong>
-                                    <div class="mt-2 mb-3">
-                                        <span class="badge bg-success pointer"
-                                            onclick="filterList('<?= $list_id ?>','Hadir')">Hadir:
-                                            <?= $count['Hadir'] ?></span>
-                                        <span class="badge bg-warning text-dark pointer"
-                                            onclick="filterList('<?= $list_id ?>','Izin')">Izin:
-                                            <?= $count['Izin'] ?></span>
-                                        <span class="badge bg-info text-dark pointer"
-                                            onclick="filterList('<?= $list_id ?>','Sakit')">Sakit:
-                                            <?= $count['Sakit'] ?></span>
-                                        <span class="badge bg-danger pointer"
-                                            onclick="filterList('<?= $list_id ?>','Alpha')">Alpha:
-                                            <?= $count['Alpha'] ?></span>
-                                        <span class="badge bg-secondary pointer"
-                                            onclick="filterList('<?= $list_id ?>','Semua')">Tampilkan Semua</span>
-                                    </div>
-
-                                    <strong>📋 Daftar Siswa:</strong>
-                                    <ul id="<?= $list_id ?>" class="mb-3 ps-3">
-                                        <?php foreach ($siswa_list as $siswa): ?>
-                                            <li data-keterangan="<?= htmlspecialchars($siswa['keterangan']) ?>">
-                                                <?= htmlspecialchars($siswa['nis']) ?> - <?= htmlspecialchars($siswa['nama']) ?>
-                                                <span class="text-muted">(<?= htmlspecialchars($siswa['keterangan']) ?>)</span>
-                                            </li>
-                                        <?php endforeach; ?>
-                                    </ul>
-
-                                    <div class="d-flex justify-content-end gap-2">
-                                        <button class="btn btn-sm btn-warning"
-                                            onclick="openEditModal('<?= $info['waktu'] ?>', '<?= $info['waktu_berakhir_mengajar'] ?>', '<?= $id_kelas ?>', '<?= $info['id_absensi'] ?>')">
-                                            <i class="fas fa-edit"></i> Edit
-                                        </button>
-                                        <button class="btn btn-sm btn-danger" onclick="hapus('<?= $info['id_absensi'] ?>')">
-                                            <i class="fas fa-trash-alt"></i> Hapus
-                                        </button>
-                                    </div>
-                                </div>
+                                <span
+                                    class="badge bg-light text-dark"><?= htmlspecialchars($info['nama_kelas']) ?></span>
                             </div>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
 
-                <!-- Pagination -->
-                <?php if ($total_pages > 1): ?>
-                    <nav>
-                        <ul class="pagination justify-content-center">
-                            <?php for ($i = 1; $i <= $total_pages; $i++): ?>
-                                <li class="page-item <?= ($i == $page) ? 'active' : '' ?>">
-                                    <a class="page-link"
-                                        href="?page=<?= $i ?>&search=<?= urlencode($search) ?>&id_kelas=<?= $id_kelas ?>">
-                                        <?= $i ?>
-                                    </a>
-                                </li>
-                            <?php endfor; ?>
-                        </ul>
-                    </nav>
-                <?php endif; ?>
+                            <div class="card-body">
+                                <p><strong>Waktu Mulai:</strong> <?= $formatted_waktu ?> WIB</p>
+                                <p><strong>Waktu Selesai:</strong> <?= $formatted_waktu_akhir ?> WIB</p>
+                                <hr>
 
-                <!-- Tambahan Script -->
-                <script>
-                    function filterList(listId, status) {
-                        const list = document.getElementById(listId);
-                        const items = list.querySelectorAll("li");
+                                <strong>Rekap Absensi:</strong>
+                                <div class="mt-2 mb-3">
+                                    <span class="badge bg-success pointer"
+                                        onclick="filterDetail('<?= $detail_id ?>','Hadir')">Hadir:
+                                        <?= $count['Hadir'] ?></span>
+                                    <span class="badge bg-warning text-dark pointer"
+                                        onclick="filterDetail('<?= $detail_id ?>','Izin')">Izin:
+                                        <?= $count['Izin'] ?></span>
+                                    <span class="badge bg-info text-dark pointer"
+                                        onclick="filterDetail('<?= $detail_id ?>','Sakit')">Sakit:
+                                        <?= $count['Sakit'] ?></span>
+                                    <span class="badge bg-danger pointer"
+                                        onclick="filterDetail('<?= $detail_id ?>','Alpha')">Alpha:
+                                        <?= $count['Alpha'] ?></span>
+                                    <span class="badge bg-secondary pointer"
+                                        onclick="filterDetail('<?= $detail_id ?>','Semua')">Semua</span>
+                                </div>
 
-                        items.forEach(item => {
-                            const ket = item.getAttribute("data-keterangan");
-                            if (status === "Semua" || ket === status) {
-                                item.style.display = "";
-                            } else {
-                                item.style.display = "none";
-                            }
-                        });
-                    }
-                </script>
+                                <button class="btn btn-outline-primary btn-sm mb-3" type="button"
+                                    onclick="toggleDetail('<?= $detail_id ?>')">
+                                    <i class="fas fa-eye"></i> Lihat Detail
+                                </button>
 
-                <style>
-                    .pointer {
-                        cursor: pointer;
-                    }
-                </style>
+                                <div id="<?= $detail_id ?>" class="table-responsive mt-2" style="display: none;">
+                                    <table class="table table-bordered table-sm">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>NIS</th>
+                                                <th>Nama</th>
+                                                <th>Keterangan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php foreach ($siswa_list as $siswa): ?>
+                                            <tr data-keterangan="<?= htmlspecialchars($siswa['keterangan']) ?>">
+                                                <td><?= htmlspecialchars($siswa['nis']) ?></td>
+                                                <td><?= htmlspecialchars($siswa['nama']) ?></td>
+                                                <td>
+                                                    <?php
+                                                            $badge = match ($siswa['keterangan']) {
+                                                                'Hadir' => 'success',
+                                                                'Sakit' => 'info',
+                                                                'Izin' => 'warning',
+                                                                'Alpha' => 'danger',
+                                                                default => 'secondary',
+                                                            };
+                                                            ?>
+                                                    <span class="badge bg-<?= $badge ?>">
+                                                        <?= htmlspecialchars($siswa['keterangan']) ?>
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            <?php endforeach; ?>
+                                        </tbody>
+                                    </table>
+                                </div>
 
-
-                <div class="col-12">
-                    <div class="card mb-4">
-                        <!-- Konten Utama -->
-                        <div class="card-body px-3 pt-3 pb-2">
-                            <!-- Pagination -->
-                            <div>
-                                <nav>
-                                    <ul class="pagination justify-content-center ">
-                                        <?php for ($i = 1; $i <= $total_pages; $i++): ?>
-                                            <li class="page-item <?php echo ($i == $page) ? 'active' : ''; ?>">
-                                                <a class="page-link text-white"
-                                                    href="?page=<?php echo $i; ?>&search=<?php echo $search; ?>"><?php echo $i; ?></a>
-                                            </li>
-                                        <?php endfor; ?>
-                                    </ul>
-                                </nav>
+                                <div class="d-flex justify-content-end gap-2">
+                                    <button class="btn btn-sm btn-warning"
+                                        onclick="openEditModal('<?= $info['waktu'] ?>', '<?= $info['waktu_berakhir_mengajar'] ?>', '<?= $info['id_absensi'] ?>')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-sm btn-danger" onclick="hapus('<?= $info['id_absensi'] ?>')">
+                                        <i class="fas fa-trash"></i> Hapus
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
+                    <?php endforeach; ?>
                 </div>
-                <!-- footer -->
+
+                <script>
+                function toggleDetail(id) {
+                    const el = document.getElementById(id);
+                    el.style.display = el.style.display === "none" ? "block" : "none";
+                }
+
+                function filterDetail(detailId, status) {
+                    const table = document.getElementById(detailId);
+                    if (!table) return;
+                    const rows = table.querySelectorAll("tbody tr");
+                    rows.forEach(row => {
+                        const ket = row.getAttribute("data-keterangan");
+                        row.style.display = (status === "Semua" || ket === status) ? "" : "none";
+                    });
+                    table.style.display = "block";
+                }
+                </script>
+
+                <style>
+                .pointer {
+                    cursor: pointer;
+                }
+                </style>
+
+                <?php if ($total_pages > 1): ?>
+                <nav>
+                    <ul class="pagination justify-content-center">
+                        <?php for ($i = 1; $i <= $total_pages; $i++): ?>
+                        <li class="page-item <?= ($i == $page) ? 'active' : '' ?>">
+                            <a class="page-link"
+                                href="?page=<?= $i ?>&search=<?= urlencode($search) ?>&id_kelas=<?= $id_kelas ?>"><?= $i ?></a>
+                        </li>
+                        <?php endfor; ?>
+                    </ul>
+                </nav>
+                <?php endif; ?>
+
                 <?php include_once 'fitur/footer.php'; ?>
             </div>
+        </div>
     </main>
+
 
     <!-- awal pop Up -->
 
@@ -464,41 +483,41 @@ LIMIT ?, ?
         </div>
 
         <script>
-            function openEditModal(id, nis_siswa, nama_siswa, nip_guru, nama_guru, nama_kelas, waktu, tahun_ajaran,
-                keterangan) {
-                let editModal = new bootstrap.Modal(document.getElementById('editModal'));
+        function openEditModal(id, nis_siswa, nama_siswa, nip_guru, nama_guru, nama_kelas, waktu, tahun_ajaran,
+            keterangan) {
+            let editModal = new bootstrap.Modal(document.getElementById('editModal'));
 
-                // Set nilai ke input tersembunyi
-                document.getElementById('edit_id').value = id;
+            // Set nilai ke input tersembunyi
+            document.getElementById('edit_id').value = id;
 
-                // Temukan dan pilih id_siswa berdasarkan kombinasi nis + nama
-                const siswaOptions = document.getElementById('edit_id_siswa').options;
-                for (let i = 0; i < siswaOptions.length; i++) {
-                    if (siswaOptions[i].text === `${nis_siswa} - ${nama_siswa}`) {
-                        siswaOptions[i].selected = true;
-                        break;
-                    }
+            // Temukan dan pilih id_siswa berdasarkan kombinasi nis + nama
+            const siswaOptions = document.getElementById('edit_id_siswa').options;
+            for (let i = 0; i < siswaOptions.length; i++) {
+                if (siswaOptions[i].text === `${nis_siswa} - ${nama_siswa}`) {
+                    siswaOptions[i].selected = true;
+                    break;
                 }
-
-                // Temukan dan pilih id_guru berdasarkan kombinasi nip + nama
-                const guruOptions = document.getElementById('edit_id_guru').options;
-                for (let i = 0; i < guruOptions.length; i++) {
-                    if (guruOptions[i].text === `${nip_guru} - ${nama_guru}`) {
-                        guruOptions[i].selected = true;
-                        break;
-                    }
-                }
-
-                // Set nilai waktu (konversi ke datetime-local format)
-                const datetimeValue = waktu.replace(" ", "T");
-                document.getElementById('edit_waktu').value = datetimeValue;
-
-                document.getElementById('edit_tahun_ajaran').value = tahun_ajaran;
-                document.getElementById('edit_keterangan').value = keterangan;
-
-                // Tampilkan modal
-                editModal.show();
             }
+
+            // Temukan dan pilih id_guru berdasarkan kombinasi nip + nama
+            const guruOptions = document.getElementById('edit_id_guru').options;
+            for (let i = 0; i < guruOptions.length; i++) {
+                if (guruOptions[i].text === `${nip_guru} - ${nama_guru}`) {
+                    guruOptions[i].selected = true;
+                    break;
+                }
+            }
+
+            // Set nilai waktu (konversi ke datetime-local format)
+            const datetimeValue = waktu.replace(" ", "T");
+            document.getElementById('edit_waktu').value = datetimeValue;
+
+            document.getElementById('edit_tahun_ajaran').value = tahun_ajaran;
+            document.getElementById('edit_keterangan').value = keterangan;
+
+            // Tampilkan modal
+            editModal.show();
+        }
         </script>
 
 

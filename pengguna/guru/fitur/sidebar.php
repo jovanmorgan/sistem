@@ -93,12 +93,12 @@ $menu_items = [
                             <div class="collapse" id="siswaSubmenu">
                                 <ul class="nav ms-3 ps-2">
                                     <?php foreach ($kelas_list as $kelas): ?>
-                                    <li class="nav-item">
-                                        <a class="nav-link <?= ($id_kelas_aktif == $kelas['id_kelas'] && $current_pages == 'siswa') ? 'active' : ''; ?>"
-                                            href="siswa?id_kelas=<?= $kelas['id_kelas']; ?>">
-                                            <?= htmlspecialchars($kelas['nama_kelas']); ?>
-                                        </a>
-                                    </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link <?= ($id_kelas_aktif == $kelas['id_kelas'] && $current_pages == 'siswa') ? 'active' : ''; ?>"
+                                                href="siswa?id_kelas=<?= $kelas['id_kelas']; ?>">
+                                                <?= htmlspecialchars($kelas['nama_kelas']); ?>
+                                            </a>
+                                        </li>
                                     <?php endforeach; ?>
                                 </ul>
                             </div>
@@ -113,19 +113,19 @@ $menu_items = [
                             <div class="collapse" id="absensiSubmenu">
                                 <ul class="nav ms-3 ps-2">
                                     <?php foreach ($kelas_list as $kelas): ?>
-                                    <li class="nav-item">
-                                        <a class="nav-link <?= ($id_kelas_aktif == $kelas['id_kelas'] && $current_pages == 'absensi') ? 'active' : ''; ?>"
-                                            href="absensi?id_kelas=<?= $kelas['id_kelas']; ?>">
-                                            <?= htmlspecialchars($kelas['nama_kelas']); ?>
-                                        </a>
-                                    </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link <?= ($id_kelas_aktif == $kelas['id_kelas'] && $current_pages == 'absensi') ? 'active' : ''; ?>"
+                                                href="absensi?id_kelas=<?= $kelas['id_kelas']; ?>">
+                                                <?= htmlspecialchars($kelas['nama_kelas']); ?>
+                                            </a>
+                                        </li>
                                     <?php endforeach; ?>
                                 </ul>
                             </div>
                         </li>
 
                         <!-- Submenu Data Nilai -->
-                        <!-- <li class="nav-item">
+                        <li class="nav-item">
                             <a class="nav-link collapsed" data-bs-toggle="collapse" href="#nilaiSubmenu" role="button"
                                 aria-expanded="false" aria-controls="nilaiSubmenu" style="color:#1e4f91;">
                                 <i class="fas fa-award me-2"></i>Data Nilai
@@ -135,14 +135,14 @@ $menu_items = [
                                     <?php foreach ($kelas_list as $kelas): ?>
                                         <li class="nav-item">
                                             <a class="nav-link <?= ($id_kelas_aktif == $kelas['id_kelas'] && $current_pages == 'data_nilai') ? 'active' : ''; ?>"
-                                                href="data_nilai?id_kelas=<?= $kelas['id_kelas']; ?>">
+                                                href="nilai?id_kelas=<?= $kelas['id_kelas']; ?>">
                                                 <?= htmlspecialchars($kelas['nama_kelas']); ?>
                                             </a>
                                         </li>
                                     <?php endforeach; ?>
                                 </ul>
                             </div>
-                        </li> -->
+                        </li>
 
                     </ul>
                 </div>

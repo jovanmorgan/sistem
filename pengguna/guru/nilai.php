@@ -60,7 +60,7 @@
 
                     // Ambil id_kelas dan id_mapel dari URL
                     $id_kelas = isset($_GET['id_kelas']) ? intval($_GET['id_kelas']) : 0;
-                    $id_mapel = isset($_GET['id_mapel']) ? intval($_GET['id_mapel']) : 0;
+                    // $id_mapel = isset($_GET['id_mapel']) ? intval($_GET['id_mapel']) : 0;
 
                     $search = isset($_GET['search']) ? $_GET['search'] : '';
                     $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;

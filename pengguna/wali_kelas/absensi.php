@@ -64,11 +64,11 @@
 
                 // Cek total data untuk pagination
                 $count_query = "
-SELECT COUNT(DISTINCT a.waktu) as total 
-FROM absensi a
-LEFT JOIN siswa s ON a.id_siswa = s.id_siswa
-WHERE a.id_guru = ? AND s.nama_lengkap LIKE ? AND a.id_kelas = ?
-";
+                                SELECT COUNT(DISTINCT a.waktu) as total 
+                                FROM absensi a
+                                LEFT JOIN siswa s ON a.id_siswa = s.id_siswa
+                                WHERE a.id_guru = ? AND s.nama_lengkap LIKE ? AND a.id_kelas = ?
+                                ";
                 $stmt_count = $koneksi->prepare($count_query);
                 $search_param = '%' . $search . '%';
                 $stmt_count->bind_param("isi", $id_guru, $search_param, $id_kelas);
@@ -79,25 +79,25 @@ WHERE a.id_guru = ? AND s.nama_lengkap LIKE ? AND a.id_kelas = ?
 
                 // Ambil data absensi berdasarkan guru dan kelas
                 $query = "
-SELECT 
-    a.id_absensi,
-    a.waktu,
-    a.waktu_berakhir_mengajar,
-    a.tahun_ajaran,
-    a.keterangan,
-    s.nis AS nis_siswa,
-    s.nama_lengkap AS nama_siswa,
-    g.nip AS nip_guru,
-    g.nama_lengkap AS nama_guru,
-    k.nama_kelas
-FROM absensi a
-LEFT JOIN siswa s ON a.id_siswa = s.id_siswa
-LEFT JOIN guru g ON a.id_guru = g.id_guru
-LEFT JOIN kelas k ON a.id_kelas = k.id_kelas
-WHERE a.id_guru = ? AND s.nama_lengkap LIKE ? AND a.id_kelas = ?
-ORDER BY a.waktu DESC
-LIMIT ?, ?
-";
+                                SELECT 
+                                    a.id_absensi,
+                                    a.waktu,
+                                    a.waktu_berakhir_mengajar,
+                                    a.tahun_ajaran,
+                                    a.keterangan,
+                                    s.nis AS nis_siswa,
+                                    s.nama_lengkap AS nama_siswa,
+                                    g.nip AS nip_guru,
+                                    g.nama_lengkap AS nama_guru,
+                                    k.nama_kelas
+                                FROM absensi a
+                                LEFT JOIN siswa s ON a.id_siswa = s.id_siswa
+                                LEFT JOIN guru g ON a.id_guru = g.id_guru
+                                LEFT JOIN kelas k ON a.id_kelas = k.id_kelas
+                                WHERE a.id_guru = ? AND s.nama_lengkap LIKE ? AND a.id_kelas = ?
+                                ORDER BY a.waktu DESC
+                                LIMIT ?, ?
+                                ";
 
                 $stmt = $koneksi->prepare($query);
                 $stmt->bind_param("isiii", $id_guru, $search_param, $id_kelas, $offset, $limit);
@@ -335,6 +335,7 @@ LIMIT ?, ?
                 <!-- footer -->
                 <?php include_once 'fitur/footer.php'; ?>
             </div>
+        </div>
     </main>
 
     <!-- awal pop Up -->

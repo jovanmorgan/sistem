@@ -59,49 +59,56 @@
                     <?php
                     include '../../keamanan/koneksi.php';
 
-                    // Ambil id_kelas dan id_mapel dari URL
+                    // Ambil id_kelas dari URL
                     $id_kelas = isset($_GET['id_kelas']) ? intval($_GET['id_kelas']) : 0;
-                    $id_mapel = isset($_GET['id_mapel']) ? intval($_GET['id_mapel']) : 0;
 
+                    // id_mapel TIDAK DIPAKAI UNTUK FILTER, jadi tidak perlu dibind
                     $search = isset($_GET['search']) ? $_GET['search'] : '';
                     $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+
                     $limit = 10;
                     $offset = ($page - 1) * $limit;
 
-                    // Ambil data nilai dengan filter kelas dan mapel
+                    // =============================
+                    // QUERY UTAMA TANPA FILTER id_mapel
+                    // =============================
                     $query = "
     SELECT n.id_nilai, s.id_siswa, s.nama_lengkap, s.nis, k.nama_kelas,
-        m.id_mapel, m.nama_mapel, 
-        n.nilai_harian, n.nilai_tugas, n.nilai_uts, n.nilai_akhir, n.nilai_rata_rata, n.grade
+           m.id_mapel, m.nama_mapel, 
+           n.nilai_harian, n.nilai_tugas, n.nilai_uts, 
+           n.nilai_akhir, n.nilai_rata_rata, n.grade
     FROM nilai n
     JOIN siswa s ON n.id_siswa = s.id_siswa
     JOIN kelas k ON s.id_kelas = k.id_kelas
     JOIN mapel m ON n.id_mapel = m.id_mapel
-    WHERE s.id_kelas = ? AND n.id_mapel = ? 
-        AND (s.nama_lengkap LIKE ? OR s.nis LIKE ? OR m.nama_mapel LIKE ?)
+    WHERE s.id_kelas = ?
+      AND (s.nama_lengkap LIKE ? OR s.nis LIKE ? OR m.nama_mapel LIKE ?)
     LIMIT ?, ?
 ";
 
                     $stmt = $koneksi->prepare($query);
                     $search_param = '%' . $search . '%';
-                    $stmt->bind_param("iisssii", $id_kelas, $id_mapel, $search_param, $search_param, $search_param, $offset, $limit);
+                    $stmt->bind_param("isssii", $id_kelas, $search_param, $search_param, $search_param, $offset, $limit);
                     $stmt->execute();
                     $result = $stmt->get_result();
 
-                    // Hitung total data untuk pagination
+                    // =============================
+                    // HITUNG TOTAL DATA TANPA FILTER id_mapel
+                    // =============================
                     $total_query = "
-    SELECT COUNT(*) as total 
+    SELECT COUNT(*) as total
     FROM nilai n
     JOIN siswa s ON n.id_siswa = s.id_siswa
     JOIN mapel m ON n.id_mapel = m.id_mapel
-    WHERE s.id_kelas = ? AND n.id_mapel = ? 
-        AND (s.nama_lengkap LIKE ? OR s.nis LIKE ? OR m.nama_mapel LIKE ?)
+    WHERE s.id_kelas = ?
+      AND (s.nama_lengkap LIKE ? OR s.nis LIKE ? OR m.nama_mapel LIKE ?)
 ";
 
                     $stmt_total = $koneksi->prepare($total_query);
-                    $stmt_total->bind_param("iisss", $id_kelas, $id_mapel, $search_param, $search_param, $search_param);
+                    $stmt_total->bind_param("isss", $id_kelas, $search_param, $search_param, $search_param);
                     $stmt_total->execute();
                     $total_result = $stmt_total->get_result();
+
                     $total_row = $total_result->fetch_assoc();
                     $total_pages = ceil($total_row['total'] / $limit);
                     ?>

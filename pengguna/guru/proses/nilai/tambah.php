@@ -12,15 +12,15 @@ $nilai_rata_rata = $_POST['nilai_rata_rata'];
 $grade = $_POST['grade'];
 
 // Lakukan validasi data
-if (
-    empty($id_siswa) || empty($id_mapel) ||
-    empty($nilai_harian) || empty($nilai_tugas) ||
-    empty($nilai_uts) || empty($nilai_akhir) ||
-    empty($nilai_rata_rata) || empty($grade)
-) {
-    echo "data_tidak_lengkap";
-    exit();
-}
+// if (
+//     empty($id_siswa) || empty($id_mapel) ||
+//     empty($nilai_harian) || empty($nilai_tugas) ||
+//     empty($nilai_uts) || empty($nilai_akhir) ||
+//     empty($nilai_rata_rata) || empty($grade)
+// ) {
+//     echo "data_tidak_lengkap";
+//     exit();
+// }
 
 // Buat query SQL untuk menambahkan data nilai ke dalam database
 $query = "INSERT INTO nilai (id_siswa, id_mapel, nilai_harian, nilai_tugas, nilai_uts, nilai_akhir, nilai_rata_rata, grade) 

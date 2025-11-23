@@ -1,9 +1,9 @@
 <!-- Tombol Tambah dan Ekspor -->
 <div class="d-flex justify-content-center mt-3">
-    <?php if ($current_page == 'absensi' || $current_page == 'siswa') : ?>
-        <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#tambahDataModal">
-            <i class="fas fa-plus"></i> Proses <?= $page_title ?>
-        </button>
+    <?php if ($current_page == 'absensi' || $current_page == 'siswa' || $current_page == 'nilai') : ?>
+    <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#tambahDataModal">
+        <i class="fas fa-plus"></i> Proses <?= $page_title ?>
+    </button>
     <?php endif; ?>
 
     <!-- <?php if ($current_page !== 'kepala_sekolah' && $current_page !== 'guru' && $current_page !== 'wali_kelas' && $current_page !== 'kelas' && $current_page !== 'mapel') : ?>

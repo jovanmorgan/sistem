@@ -1,5 +1,5 @@
 <!-- Tombol Tambah dan Ekspor -->
-<?php if ($current_page !== 'kepala_sekolah' && $current_page !== 'pengumuman') : ?>
+<?php if ($current_page !== 'kepala_sekolah' && $current_page !== 'nilai' && $current_page !== 'pengumuman') : ?>
     <div class="d-flex justify-content-center mt-3">
         <button class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#tambahDataModal">
             <i class="fas fa-plus"></i> Tambah Data

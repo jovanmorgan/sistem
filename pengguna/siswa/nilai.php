@@ -249,6 +249,7 @@
                 <!-- footer -->
                 <?php include_once 'fitur/footer.php'; ?>
             </div>
+        </div>
     </main>
 
     <!-- awal pop Up -->
