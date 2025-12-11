@@ -7,7 +7,7 @@ $menu_items = [
     'dashboard' => ['label' => 'Dashboard', 'icon' => 'fas fa-tv'],
     'kelas' => ['label' => 'Kelas', 'icon' => 'fas fa-school'],
     'siswa' => ['label' => 'Siswa', 'icon' => 'fas fa-user-graduate'],
-    'absensi' => ['label' => 'Absensi', 'icon' => 'fas fa-calendar-check'],
+    // 'absensi' => ['label' => 'Absensi', 'icon' => 'fas fa-calendar-check'],
     'jadwal_kbm' => ['label' => 'Jadwal KBM', 'icon' => 'fas fa-calendar-alt'],
     'nilai' => ['label' => 'Nilai', 'icon' => 'fas fa-award'],
     'profile' => ['label' => 'Profile Saya', 'icon' => 'fas fa-user'],
@@ -49,7 +49,7 @@ $menu_items = [
             <!-- Dropdown Data Master -->
             <li class="nav-item">
                 <a class="nav-link collapsed" data-bs-toggle="collapse" href="#dataMasterMenu" role="button"
-                    aria-expanded="<?= in_array($current_pages, ['kelas', 'siswa', 'absensi', 'jadwal_kbm', 'nilai']) ? 'true' : 'false'; ?>"
+                    aria-expanded="<?= in_array($current_pages, ['kelas', 'siswa', 'jadwal_kbm', 'nilai']) ? 'true' : 'false'; ?>"
                     aria-controls="dataMasterMenu">
                     <div
                         class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
@@ -58,18 +58,18 @@ $menu_items = [
                     <span class="nav-link-text ms-1">Data Master</span>
                 </a>
 
-                <div class="collapse <?= in_array($current_pages, ['kelas', 'siswa', 'absensi', 'jadwal_kbm', 'nilai']) ? 'show' : ''; ?>"
+                <div class="collapse <?= in_array($current_pages, ['kelas', 'siswa', 'jadwal_kbm', 'nilai']) ? 'show' : ''; ?>"
                     id="dataMasterMenu">
                     <ul class="nav ms-4 ps-3">
                         <?php foreach ($menu_items as $page => $item): ?>
-                        <?php if (!in_array($page, ['dashboard', 'profile', 'log_out'])): ?>
-                        <li class="nav-item">
-                            <a class="nav-link <?= $current_pages == $page ? 'active' : ''; ?>" href="<?= $page ?>">
-                                <i class="<?= $item['icon']; ?> text-sidebar me-2"></i>
-                                <?= $item['label']; ?>
-                            </a>
-                        </li>
-                        <?php endif; ?>
+                            <?php if (!in_array($page, ['dashboard', 'profile', 'log_out'])): ?>
+                                <li class="nav-item">
+                                    <a class="nav-link <?= $current_pages == $page ? 'active' : ''; ?>" href="<?= $page ?>">
+                                        <i class="<?= $item['icon']; ?> text-sidebar me-2"></i>
+                                        <?= $item['label']; ?>
+                                    </a>
+                                </li>
+                            <?php endif; ?>
                         <?php endforeach; ?>
                     </ul>
                 </div>

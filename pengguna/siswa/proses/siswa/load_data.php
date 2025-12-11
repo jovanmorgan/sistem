@@ -45,43 +45,43 @@
                           <thead>
                               <tr>
                                   <th
-                                      class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                      class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                       Nomor</th>
                                   <th
-                                      class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                      class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                       Foto</th>
                                   <th
-                                      class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                      class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                       NIS</th>
                                   <th
-                                      class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                      class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                       Nama Lengkap</th>
                                   <th
-                                      class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                      class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                       Username</th>
                                   <th
-                                      class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                      class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                       Password</th>
                                   <th
-                                      class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                      class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                       Kelas</th>
                                   <th
-                                      class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                      class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                       Tempat Lahir</th>
                                   <th
-                                      class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                      class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                       Tanggal Lahir</th>
                                   <th
-                                      class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                      class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                       Agama</th>
                                   <th
-                                      class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                      class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                       Jenis Kelamin</th>
                                   <th
-                                      class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                      class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                       Alamat</th>
                                   <th
-                                      class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                      class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                       Aksi</th>
                               </tr>
                           </thead>
@@ -92,12 +92,12 @@
                                 ?>
                                   <tr>
                                       <td class="align-middle text-center">
-                                          <span class="text-secondary text-xs font-weight-bold"><?php echo $nomor++; ?></span>
+                                          <span class="text-secondary text-xl font-weight-bold"><?php echo $nomor++; ?></span>
                                       </td>
                                       <td class="align-middle text-center">
                                           <?php if (!empty($row['fp'])): ?>
                                               <a href="../../assets/img/fp/<?php echo $row['fp']; ?>"
-                                                  class="text-secondary text-xs decoration-none" target="_blank"><img
+                                                  class="text-secondary text-xl decoration-none" target="_blank"><img
                                                       src="../../assets/img/fp/<?php echo $row['fp']; ?>" alt="Foto Profil"
                                                       class="rounded-circle" width="50" height="50"></a>
                                           <?php else: ?>
@@ -107,43 +107,43 @@
                                       </td>
                                       <td class="align-middle text-center">
                                           <span
-                                              class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['nis']); ?></span>
+                                              class="text-secondary text-xl font-weight-bold"><?php echo htmlspecialchars($row['nis']); ?></span>
                                       </td>
                                       <td class="align-middle text-center">
                                           <span
-                                              class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['nama_lengkap']); ?></span>
+                                              class="text-secondary text-xl font-weight-bold"><?php echo htmlspecialchars($row['nama_lengkap']); ?></span>
                                       </td>
                                       <td class="align-middle text-center">
                                           <span
-                                              class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['username']); ?></span>
+                                              class="text-secondary text-xl font-weight-bold"><?php echo htmlspecialchars($row['username']); ?></span>
                                       </td>
                                       <td class="align-middle text-center">
                                           <span
-                                              class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['password']); ?></span>
+                                              class="text-secondary text-xl font-weight-bold"><?php echo htmlspecialchars($row['password']); ?></span>
                                       </td>
                                       <td class="align-middle text-center">
                                           <span
-                                              class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['nama_kelas']); ?></span>
+                                              class="text-secondary text-xl font-weight-bold"><?php echo htmlspecialchars($row['nama_kelas']); ?></span>
                                       </td>
                                       <td class="align-middle text-center">
                                           <span
-                                              class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['tempat_lahir']); ?></span>
+                                              class="text-secondary text-xl font-weight-bold"><?php echo htmlspecialchars($row['tempat_lahir']); ?></span>
                                       </td>
                                       <td class="align-middle text-center">
                                           <span
-                                              class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['tanggal_lahir']); ?></span>
+                                              class="text-secondary text-xl font-weight-bold"><?php echo htmlspecialchars($row['tanggal_lahir']); ?></span>
                                       </td>
                                       <td class="align-middle text-center">
                                           <span
-                                              class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['agama']); ?></span>
+                                              class="text-secondary text-xl font-weight-bold"><?php echo htmlspecialchars($row['agama']); ?></span>
                                       </td>
                                       <td class="align-middle text-center">
                                           <span
-                                              class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['jenis_kelamin']); ?></span>
+                                              class="text-secondary text-xl font-weight-bold"><?php echo htmlspecialchars($row['jenis_kelamin']); ?></span>
                                       </td>
                                       <td class="align-middle text-center">
                                           <span
-                                              class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['alamat_siswa']); ?></span>
+                                              class="text-secondary text-xl font-weight-bold"><?php echo htmlspecialchars($row['alamat_siswa']); ?></span>
                                       </td>
                                       <td class="align-middle text-center">
                                           <button class="btn btn-primary btn-sm mt-3" onclick="openEditModal(

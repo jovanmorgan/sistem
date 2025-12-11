@@ -7,7 +7,7 @@
 
 <?php include 'fitur/nama_halaman.php'; ?>
 
-<body class="g-sidenav-show   bg-gray-100">
+<body translate="no" class="g-sidenav-show   bg-gray-100">
     <div class="min-height-300 bg-perfect position-absolute w-100"></div>
 
     <!-- sidebar -->
@@ -68,11 +68,11 @@
 
                     // Query untuk mendapatkan data kelas dengan filter id_kelas
                     $query = "
-        SELECT id_kelas, nama_kelas 
-        FROM kelas 
-        WHERE id_kelas = ? AND nama_kelas LIKE ? 
-        LIMIT ?, ?
-    ";
+                            SELECT id_kelas, nama_kelas 
+                            FROM kelas 
+                            WHERE id_kelas = ? AND nama_kelas LIKE ? 
+                            LIMIT ?, ?
+                        ";
 
                     $stmt = $koneksi->prepare($query);
                     $search_param = '%' . $search . '%';
@@ -82,10 +82,10 @@
 
                     // Hitung total halaman dengan filter id_kelas
                     $total_query = "
-        SELECT COUNT(*) as total 
-        FROM kelas 
-        WHERE id_kelas = ? AND nama_kelas LIKE ?
-    ";
+                            SELECT COUNT(*) as total 
+                            FROM kelas 
+                            WHERE id_kelas = ? AND nama_kelas LIKE ?
+                        ";
 
                     $stmt_total = $koneksi->prepare($total_query);
                     $stmt_total->bind_param("is", $id_kelas, $search_param);
@@ -103,13 +103,13 @@
                                         <thead>
                                             <tr>
                                                 <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                                    class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                                     Nomor</th>
                                                 <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                                    class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                                     ID Kelas</th>
                                                 <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                                    class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                                     Nama Kelas</th>
                                             </tr>
                                         </thead>
@@ -121,15 +121,15 @@
                                                 <tr>
                                                     <td class="align-middle text-center">
                                                         <span
-                                                            class="text-secondary text-xs font-weight-bold"><?php echo $nomor++; ?></span>
+                                                            class="text-secondary text-xl font-weight-bold"><?php echo $nomor++; ?></span>
                                                     </td>
                                                     <td class="align-middle text-center">
                                                         <span
-                                                            class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['id_kelas']); ?></span>
+                                                            class="text-secondary text-xl font-weight-bold"><?php echo htmlspecialchars($row['id_kelas']); ?></span>
                                                     </td>
                                                     <td class="align-middle text-center">
                                                         <span
-                                                            class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['nama_kelas']); ?></span>
+                                                            class="text-secondary text-xl font-weight-bold"><?php echo htmlspecialchars($row['nama_kelas']); ?></span>
                                                     </td>
                                                 </tr>
                                             <?php endwhile; ?>
@@ -142,9 +142,6 @@
                         </div>
                     </div>
                 </div>
-
-
-
 
                 <div class="col-12">
                     <div class="card mb-4">

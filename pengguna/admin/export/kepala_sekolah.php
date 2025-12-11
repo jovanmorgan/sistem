@@ -103,11 +103,11 @@ $nama_kepala_sekolah = $data_kepala_sekolah['nama_lengkap'] ?? 'kepala_sekolah T
                                 <td class="align-middle text-center">
                                     <?php if (!empty($row['fp'])): ?>
                                         <a href="../../../assets/img/fp/<?php echo $row['fp']; ?>" target="_blank"
-                                            class="text-secondary text-xs"><img
+                                            class="text-secondary text-xl"><img
                                                 src="../../../assets/img/fp/<?php echo htmlspecialchars($row['fp']); ?>"
                                                 alt="Foto Profil" width="50" height="50" class="rounded-circle"></a>
                                     <?php else: ?>
-                                        <span class="text-secondary text-xs">Tidak ada foto</span>
+                                        <span class="text-secondary text-xl">Tidak ada foto</span>
                                     <?php endif; ?>
                                 </td>
                             </tr>

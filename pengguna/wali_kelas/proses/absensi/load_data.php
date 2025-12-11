@@ -80,27 +80,27 @@
                     <table class="table align-items-center mb-0">
                         <thead>
                             <tr>
-                                <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                                     No</th>
-                                <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                                     NIS</th>
-                                <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                                     Nama Siswa</th>
-                                <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                                     Nama Guru</th>
-                                <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                                     NIP</th>
-                                <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                                     Kelas</th>
-                                <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                                     Waktu Mulai Pengajaran</th>
-                                <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                                     Waktu Berakhir Pengajaran</th>
-                                <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                                     Tahun Ajaran</th>
-                                <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                                     Keterangan</th>
-                                <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                                     Aksi</th>
                             </tr>
                         </thead>
@@ -110,22 +110,22 @@
                             while ($row = $result->fetch_assoc()) :
                             ?>
                                 <tr>
-                                    <td class="text-center"><span class="text-xs"><?php echo $nomor++; ?></span>
+                                    <td class="text-center"><span class="text-xl"><?php echo $nomor++; ?></span>
                                     </td>
                                     <td class="text-center"><span
-                                            class="text-xs"><?php echo htmlspecialchars($row['nis_siswa']); ?></span>
+                                            class="text-xl"><?php echo htmlspecialchars($row['nis_siswa']); ?></span>
                                     </td>
                                     <td class="text-center"><span
-                                            class="text-xs"><?php echo htmlspecialchars($row['nama_siswa']); ?></span>
+                                            class="text-xl"><?php echo htmlspecialchars($row['nama_siswa']); ?></span>
                                     </td>
                                     <td class="text-center"><span
-                                            class="text-xs"><?php echo htmlspecialchars($row['nama_guru']); ?></span>
+                                            class="text-xl"><?php echo htmlspecialchars($row['nama_guru']); ?></span>
                                     </td>
                                     <td class="text-center"><span
-                                            class="text-xs"><?php echo htmlspecialchars($row['nip_guru']); ?></span>
+                                            class="text-xl"><?php echo htmlspecialchars($row['nip_guru']); ?></span>
                                     </td>
                                     <td class="text-center"><span
-                                            class="text-xs"><?php echo htmlspecialchars($row['nama_kelas']); ?></span>
+                                            class="text-xl"><?php echo htmlspecialchars($row['nama_kelas']); ?></span>
                                     </td>
                                     <?php
                                     $date = new DateTime($row['waktu']);
@@ -194,10 +194,10 @@
                                     ?>
                                     <td class="text-center"><?= $formatted_waktu_berakhir_mengajar ?> WIB</td>
                                     <td class="text-center"><span
-                                            class="text-xs"><?php echo htmlspecialchars($row['tahun_ajaran']); ?></span>
+                                            class="text-xl"><?php echo htmlspecialchars($row['tahun_ajaran']); ?></span>
                                     </td>
                                     <td class="text-center"><span
-                                            class="text-xs"><?php echo htmlspecialchars($row['keterangan']); ?></span>
+                                            class="text-xl"><?php echo htmlspecialchars($row['keterangan']); ?></span>
                                     </td>
                                     <td class="text-center">
                                         <?php

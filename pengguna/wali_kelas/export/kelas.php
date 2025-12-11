@@ -34,11 +34,11 @@ $nama_kepala_sekolah = $data_kepala_sekolah['nama_lengkap'] ?? 'kepala_sekolah T
                 <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                     <thead>
                         <tr>
-                            <th class="text-center text-uppercase text-xxs font-weight-bolder opacity-7">
+                            <th class="text-center text-uppercase text-xl font-weight-bolder opacity-7">
                                 Nomor</th>
-                            <th class="text-center text-uppercase text-xxs font-weight-bolder opacity-7">
+                            <th class="text-center text-uppercase text-xl font-weight-bolder opacity-7">
                                 ID Kelas</th>
-                            <th class="text-center text-uppercase text-xxs font-weight-bolder opacity-7">
+                            <th class="text-center text-uppercase text-xl font-weight-bolder opacity-7">
                                 Nama Kelas</th>
                         </tr>
                     </thead>

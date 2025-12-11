@@ -2,12 +2,14 @@
 // Pastikan Font Awesome sudah dimuat di <head>
 
 // Ambil nama halaman saat ini
-$current_pages = basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), ".php");
+$current_page = basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), ".php");
 
 // Daftar menu sidebar
 $menu_items = [
     'dashboard' => ['label' => 'Dashboard', 'icon' => 'fas fa-tachometer-alt', 'color' => 'text-primary'],
+    'absensi' => ['label' => 'Absensi', 'icon' => 'fas fa-calendar-check'],
     'nilai' => ['label' => 'Nilai', 'icon' => 'fas fa-award', 'color' => 'text-primary'],
+    'jadwal_kbm' => ['label' => 'Jadwal', 'icon' => 'fas fa-calendar-alt'],
     'profile' => ['label' => 'Profile Saya', 'icon' => 'fas fa-user', 'color' => 'text-primary'],
     'log_out' => ['label' => 'Log Out', 'icon' => 'fas fa-sign-out-alt', 'color' => 'text-primary']
 ];
@@ -29,15 +31,18 @@ $menu_items = [
     <div class="collapse navbar-collapse w-auto" id="sidenav-collapse-main" style="height: auto;">
         <ul class="navbar-nav">
             <?php foreach ($menu_items as $page => $item) : ?>
-                <li class="nav-item">
-                    <a class="nav-link <?= $current_pages == $page ? 'active' : ''; ?>" href="<?= $page ?>">
-                        <div
-                            class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
-                            <i class="<?= $item['icon'] . ' ' . $item['color']; ?> text-sm"></i>
-                        </div>
-                        <span class="nav-link-text ms-1"><?= $item['label']; ?></span>
-                    </a>
-                </li>
+            <li class="nav-item">
+                <a class="nav-link <?= ($current_page === $page) ? 'active' : ''; ?>" href="<?= $page ?>">
+                    <div
+                        class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
+
+                        <!-- Cegah error jika 'color' tidak ada -->
+                        <i class="<?= $item['icon'] . ' ' . ($item['color'] ?? '') ?> text-sm"></i>
+
+                    </div>
+                    <span class="nav-link-text ms-1"><?= $item['label']; ?></span>
+                </a>
+            </li>
             <?php endforeach; ?>
         </ul>
     </div>

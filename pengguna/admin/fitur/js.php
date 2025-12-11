@@ -5,116 +5,116 @@
 <script src="../../assets/js/plugins/smooth-scrollbar.min.js"></script>
 <script src="../../assets/js/plugins/chartjs.min.js"></script>
 <script>
-    var win = navigator.platform.indexOf('Win') > -1;
-    if (win && document.querySelector('#sidenav-scrollbar')) {
-        var options = {
-            damping: '0.5'
-        }
-        Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+var win = navigator.platform.indexOf('Win') > -1;
+if (win && document.querySelector('#sidenav-scrollbar')) {
+    var options = {
+        damping: '0.5'
     }
+    Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+}
 </script>
 <!-- Github buttons -->
 <script async defer src="https://buttons.github.io/buttons.js"></script>
 <!-- Control Center for Soft Dashboard: parallax effects, scripts for the example pages etc -->
 <script src="../../assets/js/argon-dashboard.min.js?v=2.0.4"></script><!-- JavaScript -->
 <script>
-    function previewEditImage(event) {
-        let input = event.target;
-        let reader = new FileReader();
+function previewEditImage(event) {
+    let input = event.target;
+    let reader = new FileReader();
 
-        reader.onload = function(e) {
-            let img = new Image();
-            img.src = e.target.result;
+    reader.onload = function(e) {
+        let img = new Image();
+        img.src = e.target.result;
 
-            img.onload = function() {
-                let canvas = document.createElement("canvas");
-                let ctx = canvas.getContext("2d");
+        img.onload = function() {
+            let canvas = document.createElement("canvas");
+            let ctx = canvas.getContext("2d");
 
-                // Menentukan ukuran crop (ambil bagian tengah)
-                let size = Math.min(img.width, img.height);
-                let startX = (img.width - size) / 2;
-                let startY = (img.height - size) / 2;
+            // Menentukan ukuran crop (ambil bagian tengah)
+            let size = Math.min(img.width, img.height);
+            let startX = (img.width - size) / 2;
+            let startY = (img.height - size) / 2;
 
-                // Atur ukuran canvas agar sesuai dengan ukuran tampilan
-                canvas.width = 150;
-                canvas.height = 150;
+            // Atur ukuran canvas agar sesuai dengan ukuran tampilan
+            canvas.width = 150;
+            canvas.height = 150;
 
-                // Crop bagian tengah dengan rasio 1:1
-                ctx.drawImage(img, startX, startY, size, size, 0, 0, 150, 150);
+            // Crop bagian tengah dengan rasio 1:1
+            ctx.drawImage(img, startX, startY, size, size, 0, 0, 150, 150);
 
-                // Set hasil cropping ke dalam preview
-                let preview = document.getElementById("edit_preview");
-                preview.src = canvas.toDataURL("image/png");
-                preview.style.display = "block";
-            };
+            // Set hasil cropping ke dalam preview
+            let preview = document.getElementById("edit_preview");
+            preview.src = canvas.toDataURL("image/png");
+            preview.style.display = "block";
         };
+    };
 
-        reader.readAsDataURL(input.files[0]);
-    }
+    reader.readAsDataURL(input.files[0]);
+}
 
-    function previewImage(event) {
-        let input = event.target;
-        let reader = new FileReader();
+function previewImage(event) {
+    let input = event.target;
+    let reader = new FileReader();
 
-        reader.onload = function(e) {
-            let img = new Image();
-            img.src = e.target.result;
+    reader.onload = function(e) {
+        let img = new Image();
+        img.src = e.target.result;
 
-            img.onload = function() {
-                let canvas = document.createElement("canvas");
-                let ctx = canvas.getContext("2d");
+        img.onload = function() {
+            let canvas = document.createElement("canvas");
+            let ctx = canvas.getContext("2d");
 
-                // Menentukan ukuran crop (ambil bagian tengah)
-                let size = Math.min(img.width, img.height);
-                let startX = (img.width - size) / 2;
-                let startY = (img.height - size) / 2;
+            // Menentukan ukuran crop (ambil bagian tengah)
+            let size = Math.min(img.width, img.height);
+            let startX = (img.width - size) / 2;
+            let startY = (img.height - size) / 2;
 
-                // Atur ukuran canvas agar sesuai dengan ukuran tampilan
-                canvas.width = 150;
-                canvas.height = 150;
+            // Atur ukuran canvas agar sesuai dengan ukuran tampilan
+            canvas.width = 150;
+            canvas.height = 150;
 
-                // Crop bagian tengah dengan rasio 1:1
-                ctx.drawImage(img, startX, startY, size, size, 0, 0, 150, 150);
+            // Crop bagian tengah dengan rasio 1:1
+            ctx.drawImage(img, startX, startY, size, size, 0, 0, 150, 150);
 
-                // Set hasil cropping ke dalam preview
-                let preview = document.getElementById("preview");
-                preview.src = canvas.toDataURL("image/png");
-                preview.style.display = "block";
-            };
+            // Set hasil cropping ke dalam preview
+            let preview = document.getElementById("preview");
+            preview.src = canvas.toDataURL("image/png");
+            preview.style.display = "block";
         };
+    };
 
-        reader.readAsDataURL(input.files[0]);
-    }
+    reader.readAsDataURL(input.files[0]);
+}
 
 
 
-    // Inisialisasi tooltip Bootstrap
-    const tooltipTriggerList = document.querySelectorAll(
-        '[data-bs-toggle="tooltip"]');
-    const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl =>
-        new bootstrap.Tooltip(tooltipTriggerEl));
+// Inisialisasi tooltip Bootstrap
+const tooltipTriggerList = document.querySelectorAll(
+    '[data-bs-toggle="tooltip"]');
+const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl =>
+    new bootstrap.Tooltip(tooltipTriggerEl));
 
-    function copyToClipboard(text, element) {
-        navigator.clipboard.writeText(text).then(() => {
-            // Ubah title sementara
-            const tooltipInstance = bootstrap.Tooltip.getInstance(
-                element);
-            tooltipInstance.setContent({
-                '.tooltip-inner': 'Tersalin!'
-            });
-            tooltipInstance.show();
-
-            // Kembalikan title setelah 2 detik
-            setTimeout(() => {
-                tooltipInstance.setContent({
-                    '.tooltip-inner': 'Klik untuk menyalin'
-                });
-                tooltipInstance.hide();
-            }, 4000);
-        }).catch(err => {
-            console.error('Gagal menyalin teks: ', err);
+function copyToClipboard(text, element) {
+    navigator.clipboard.writeText(text).then(() => {
+        // Ubah title sementara
+        const tooltipInstance = bootstrap.Tooltip.getInstance(
+            element);
+        tooltipInstance.setContent({
+            '.tooltip-inner': 'Tersalin!'
         });
-    }
+        tooltipInstance.show();
+
+        // Kembalikan title setelah 2 detik
+        setTimeout(() => {
+            tooltipInstance.setContent({
+                '.tooltip-inner': 'Klik untuk menyalin'
+            });
+            tooltipInstance.hide();
+        }, 4000);
+    }).catch(err => {
+        console.error('Gagal menyalin teks: ', err);
+    });
+}
 </script>
 
 <!--   Core JS Files   -->
@@ -125,13 +125,13 @@
 <script src="../../assets/js/plugins/chartjs.min.js"></script>
 
 <script>
-    var win = navigator.platform.indexOf('Win') > -1;
-    if (win && document.querySelector('#sidenav-scrollbar')) {
-        var options = {
-            damping: '0.5'
-        }
-        Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+var win = navigator.platform.indexOf('Win') > -1;
+if (win && document.querySelector('#sidenav-scrollbar')) {
+    var options = {
+        damping: '0.5'
     }
+    Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+}
 </script>
 <!-- Github buttons -->
 <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -140,452 +140,573 @@
 <script src="../../assets/js/sweetalert2.all.min.js"></script>
 <!-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> -->
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        document.getElementById('tambahForm').addEventListener('submit', function(event) {
-            event.preventDefault(); // Menghentikan aksi default form submit
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('tambahForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Menghentikan aksi default form submit
 
-            var form = this;
-            var formData = new FormData(form);
+        var form = this;
+        var formData = new FormData(form);
 
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', 'proses/<?= $current_page ?>/tambah.php', true);
+        xhr.onload = function() {
+            if (xhr.status === 200) {
+                var response = xhr.responseText.trim();
+                console.log(response); // Debugging
+
+                if (response === 'success') {
+                    form.reset();
+                    document.getElementById('closeTambahModal').click();
+
+                    Swal.fire({
+                        title: "Berhasil!",
+                        text: "Data berhasil ditambahkan",
+                        icon: "success",
+                        timer: 1200, // 1,2 detik
+                        showConfirmButton: false, // Tidak menampilkan tombol OK
+                    }).then(function() {
+                        window.location.reload();
+                    });
+                } else if (response === 'data_diperbarui') {
+                    form.reset();
+                    document.getElementById('closeTambahModal').click();
+                    loadTable(); // reload table data
+
+                    Swal.fire({
+                        title: "Berhasil!",
+                        text: "Data berhasil Perbaruhi",
+                        icon: "success",
+                        timer: 1200, // 1,2 detik
+                        showConfirmButton: false, // Tidak menampilkan tombol OK
+                    });
+                } else if (response === 'data_ditambahkan') {
+                    form.reset();
+                    document.getElementById('closeTambahModal').click();
+                    loadTable(); // reload table data
+
+                    Swal.fire({
+                        title: "Berhasil!",
+                        text: "Data berhasil ditambahkan",
+                        icon: "success",
+                        timer: 1200, // 1,2 detik
+                        showConfirmButton: false, // Tidak menampilkan tombol OK
+                    });
+                } else if (response === 'data_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Data data sudah ada, silakan pilih data lainnya",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'data_nama_rt_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Nama RT Sudah Ada, silakan pilih nama RT lainnya",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'error_password_length') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Password minimal 8 karakter",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'error_password_strength') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Password harus mengandung angka, huruf kecil dan huruf besar",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'nama_kelas_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Nama Kelas Yang anda masukan sudah ada!",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'no_kk_harus_16') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Nomor Kartu Keluarga tidak boleh lebih kurang atau lebih dari 16",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'no_kk_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Data Nomor Kartu Keluarga Sudah ada silakan gunakan Nomor Kartu Keluarga Lainnya",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'nik_harus_16') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Nomor Kartu Keluarga tidak boleh lebih kurang atau lebih dari 16",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'nik_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Data Nomor Kartu Keluarga Sudah ada silakan gunakan Nomor Kartu Keluarga Lainnya",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'data_tidak_lengkap') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Data yang anda masukan belum lengkap",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Gagal menambahkan data",
+                        icon: "error",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                }
+            } else {
+                Swal.fire({
+                    title: "Error",
+                    text: "Terjadi kesalahan saat mengirim data",
+                    icon: "error",
+                    timer: 4000, // 2 detik
+                    showConfirmButton: false,
+                });
+            }
+        };
+        xhr.send(formData);
+    });
+});
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('editForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Menghentikan aksi default form submit
+
+        var form = this;
+        var formData = new FormData(form);
+
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', 'proses/<?= $current_page ?>/edit.php', true);
+        xhr.onload = function() {
+
+            if (xhr.status === 200) {
+                var response = xhr.responseText.trim();
+                console.log(response); // Debugging
+
+                if (response === 'success') {
+                    form.reset();
+                    document.getElementById('closeEditModal').click();
+
+                    Swal.fire({
+                        title: "Berhasil!",
+                        text: "Data berhasil diperbarui",
+                        icon: "success",
+                        timer: 1200, // 1,2 detik
+                        showConfirmButton: false, // Tidak menampilkan tombol OK
+                    }).then(function() {
+                        window.location.reload();
+                    });
+                } else if (response === 'data_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Data data sudah dipromosikan, silakan pilih data data lainnya",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'data_nama_rt_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Nama RT Sudah Ada, silakan pilih nama RT lainnya",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'error_password_length') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Password minimal 8 karakter",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'error_password_strength') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Password harus mengandung angka, huruf kecil dan huruf besar",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'nama_kelas_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Nama Kelas Yang anda masukan sudah ada!",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'no_kk_harus_16') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Nomor Kartu Keluarga tidak boleh lebih kurang atau lebih dari 16",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'no_kk_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Data Nomor Kartu Keluarga Sudah ada silakan gunakan Nomor Kartu Keluarga Lainnya",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'nik_harus_16') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Nomor Kartu Keluarga tidak boleh lebih kurang atau lebih dari 16",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'nik_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Data Nomor Kartu Keluarga Sudah ada silakan gunakan Nomor Kartu Keluarga Lainnya",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'data_tidak_lengkap') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Data yang anda masukan belum lengkap",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Gagal memperbarui data",
+                        icon: "error",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                }
+            } else {
+                Swal.fire({
+                    title: "Error",
+                    text: "Terjadi kesalahan saat mengirim data",
+                    icon: "error",
+                    timer: 4000, // 2 detik
+                    showConfirmButton: false,
+                });
+            }
+        };
+        xhr.send(formData);
+    });
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('updateKelasForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Menghentikan aksi default form submit
+
+        var form = this;
+        var formData = new FormData(form);
+
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', 'proses/<?= $current_page ?>/update_kelas.php', true);
+        xhr.onload = function() {
+
+            if (xhr.status === 200) {
+                var response = xhr.responseText.trim();
+                console.log(response); // Debugging
+
+                if (response === 'success') {
+                    form.reset();
+                    document.getElementById('closeUpdateKelasModal').click();
+
+                    Swal.fire({
+                        title: "Berhasil!",
+                        text: "Data berhasil diperbarui",
+                        icon: "success",
+                        timer: 1200, // 1,2 detik
+                        showConfirmButton: false, // Tidak menampilkan tombol OK
+                    }).then(function() {
+                        window.location.reload();
+                    });
+                } else if (response === 'data_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Data data sudah dipromosikan, silakan pilih data data lainnya",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'data_nama_rt_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Nama RT Sudah Ada, silakan pilih nama RT lainnya",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'error_password_length') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Password minimal 8 karakter",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'error_password_strength') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Password harus mengandung angka, huruf kecil dan huruf besar",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'nama_kelas_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Nama Kelas Yang anda masukan sudah ada!",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'no_kk_harus_16') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Nomor Kartu Keluarga tidak boleh lebih kurang atau lebih dari 16",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'no_kk_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Data Nomor Kartu Keluarga Sudah ada silakan gunakan Nomor Kartu Keluarga Lainnya",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'nik_harus_16') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Nomor Kartu Keluarga tidak boleh lebih kurang atau lebih dari 16",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'nik_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Data Nomor Kartu Keluarga Sudah ada silakan gunakan Nomor Kartu Keluarga Lainnya",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'data_tidak_lengkap') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Data yang anda masukan belum lengkap",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Gagal memperbarui data",
+                        icon: "error",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                }
+            } else {
+                Swal.fire({
+                    title: "Error",
+                    text: "Terjadi kesalahan saat mengirim data",
+                    icon: "error",
+                    timer: 4000, // 2 detik
+                    showConfirmButton: false,
+                });
+            }
+        };
+        xhr.send(formData);
+    });
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('validasiDataEdit').addEventListener('submit', function(event) {
+        event.preventDefault(); // Menghentikan aksi default form submit
+
+        var form = this;
+        var formData = new FormData(form);
+
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', 'proses/<?= $current_page ?>/validasi.php', true);
+        xhr.onload = function() {
+
+            if (xhr.status === 200) {
+                var response = xhr.responseText.trim();
+                console.log(response); // Debugging
+
+                if (response === 'success') {
+                    form.reset();
+                    document.getElementById('closeValidasi').click();
+                    loadTable(); // reload table data
+
+                    Swal.fire({
+                        title: "Berhasil!",
+                        text: "Data berhasil diperbarui",
+                        icon: "success",
+                        timer: 1200, // 1,2 detik
+                        showConfirmButton: false, // Tidak menampilkan tombol OK
+                    });
+                } else if (response === 'data_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Data data sudah dipromosikan, silakan pilih data data lainnya",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'error_password_length') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Password minimal 8 karakter",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'error_password_strength') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Password harus mengandung angka, huruf kecil dan huruf besar",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'no_kk_harus_16') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Nomor Kartu Keluarga tidak boleh lebih kurang atau lebih dari 16",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'no_kk_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Data Nomor Kartu Keluarga Sudah ada silakan gunakan Nomor Kartu Keluarga Lainnya",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'nik_harus_16') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Nomor Kartu Keluarga tidak boleh lebih kurang atau lebih dari 16",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'nik_sudah_ada') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Data Nomor Kartu Keluarga Sudah ada silakan gunakan Nomor Kartu Keluarga Lainnya",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else if (response === 'data_tidak_lengkap') {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Data yang anda masukan belum lengkap",
+                        icon: "info",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                } else {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Gagal memperbarui data",
+                        icon: "error",
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false,
+                    });
+                }
+            } else {
+                Swal.fire({
+                    title: "Error",
+                    text: "Terjadi kesalahan saat mengirim data",
+                    icon: "error",
+                    timer: 4000, // 2 detik
+                    showConfirmButton: false,
+                });
+            }
+        };
+        xhr.send(formData);
+    });
+});
+
+function hapus(id) {
+    Swal.fire({
+        title: "Apakah Anda yakin?",
+        text: "Setelah dihapus, Anda tidak akan dapat memulihkan data ini!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Ya, hapus!",
+        cancelButtonText: "Batal",
+        dangerMode: true,
+    }).then((result) => {
+        if (result.isConfirmed) {
+            // Jika pengguna mengonfirmasi untuk menghapus
             var xhr = new XMLHttpRequest();
-            xhr.open('POST', 'proses/<?= $current_page ?>/tambah.php', true);
+
+            xhr.open('POST', 'proses/<?= $current_page ?>/hapus.php', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
             xhr.onload = function() {
+
                 if (xhr.status === 200) {
                     var response = xhr.responseText.trim();
-                    console.log(response); // Debugging
-
                     if (response === 'success') {
-                        form.reset();
-                        document.getElementById('closeTambahModal').click();
-
                         Swal.fire({
-                            title: "Berhasil!",
-                            text: "Data berhasil ditambahkan",
-                            icon: "success",
+                            title: 'Sukses!',
+                            text: 'Data berhasil dihapus.',
+                            icon: 'success',
                             timer: 1200, // 1,2 detik
-                            showConfirmButton: false, // Tidak menampilkan tombol OK
+                            showConfirmButton: false // Menghilangkan tombol OK
                         }).then(function() {
                             window.location.reload();
                         });
-                    } else if (response === 'data_diperbarui') {
-                        form.reset();
-                        document.getElementById('closeTambahModal').click();
-                        loadTable(); // reload table data
-
+                    } else if (response === 'error') {
                         Swal.fire({
-                            title: "Berhasil!",
-                            text: "Data berhasil Perbaruhi",
-                            icon: "success",
-                            timer: 1200, // 1,2 detik
-                            showConfirmButton: false, // Tidak menampilkan tombol OK
-                        });
-                    } else if (response === 'data_ditambahkan') {
-                        form.reset();
-                        document.getElementById('closeTambahModal').click();
-                        loadTable(); // reload table data
-
-                        Swal.fire({
-                            title: "Berhasil!",
-                            text: "Data berhasil ditambahkan",
-                            icon: "success",
-                            timer: 1200, // 1,2 detik
-                            showConfirmButton: false, // Tidak menampilkan tombol OK
-                        });
-                    } else if (response === 'data_sudah_ada') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Data data sudah ada, silakan pilih data lainnya",
-                            icon: "info",
+                            title: 'Error',
+                            text: 'Gagal menghapus Data.',
+                            icon: 'error',
                             timer: 4000, // 2 detik
-                            showConfirmButton: false,
+                            showConfirmButton: false // Menghilangkan tombol OK
                         });
-                    } else if (response === 'data_nama_rt_sudah_ada') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Nama RT Sudah Ada, silakan pilih nama RT lainnya",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'error_password_length') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Password minimal 8 karakter",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'error_password_strength') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Password harus mengandung angka, huruf kecil dan huruf besar",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'nama_kelas_sudah_ada') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Nama Kelas Yang anda masukan sudah ada!",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'no_kk_harus_16') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Nomor Kartu Keluarga tidak boleh lebih kurang atau lebih dari 16",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'no_kk_sudah_ada') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Data Nomor Kartu Keluarga Sudah ada silakan gunakan Nomor Kartu Keluarga Lainnya",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'nik_harus_16') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Nomor Kartu Keluarga tidak boleh lebih kurang atau lebih dari 16",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'nik_sudah_ada') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Data Nomor Kartu Keluarga Sudah ada silakan gunakan Nomor Kartu Keluarga Lainnya",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'data_tidak_lengkap') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Data yang anda masukan belum lengkap",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Gagal menambahkan data",
-                            icon: "error",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    }
-                } else {
-                    Swal.fire({
-                        title: "Error",
-                        text: "Terjadi kesalahan saat mengirim data",
-                        icon: "error",
-                        timer: 4000, // 2 detik
-                        showConfirmButton: false,
-                    });
-                }
-            };
-            xhr.send(formData);
-        });
-    });
-
-    document.addEventListener('DOMContentLoaded', function() {
-        document.getElementById('editForm').addEventListener('submit', function(event) {
-            event.preventDefault(); // Menghentikan aksi default form submit
-
-            var form = this;
-            var formData = new FormData(form);
-
-            var xhr = new XMLHttpRequest();
-            xhr.open('POST', 'proses/<?= $current_page ?>/edit.php', true);
-            xhr.onload = function() {
-
-                if (xhr.status === 200) {
-                    var response = xhr.responseText.trim();
-                    console.log(response); // Debugging
-
-                    if (response === 'success') {
-                        form.reset();
-                        document.getElementById('closeEditModal').click();
-
-                        Swal.fire({
-                            title: "Berhasil!",
-                            text: "Data berhasil diperbarui",
-                            icon: "success",
-                            timer: 1200, // 1,2 detik
-                            showConfirmButton: false, // Tidak menampilkan tombol OK
-                        }).then(function() {
-                            window.location.reload();
-                        });
-                    } else if (response === 'data_sudah_ada') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Data data sudah dipromosikan, silakan pilih data data lainnya",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'data_nama_rt_sudah_ada') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Nama RT Sudah Ada, silakan pilih nama RT lainnya",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'error_password_length') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Password minimal 8 karakter",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'error_password_strength') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Password harus mengandung angka, huruf kecil dan huruf besar",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'nama_kelas_sudah_ada') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Nama Kelas Yang anda masukan sudah ada!",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'no_kk_harus_16') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Nomor Kartu Keluarga tidak boleh lebih kurang atau lebih dari 16",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'no_kk_sudah_ada') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Data Nomor Kartu Keluarga Sudah ada silakan gunakan Nomor Kartu Keluarga Lainnya",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'nik_harus_16') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Nomor Kartu Keluarga tidak boleh lebih kurang atau lebih dari 16",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'nik_sudah_ada') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Data Nomor Kartu Keluarga Sudah ada silakan gunakan Nomor Kartu Keluarga Lainnya",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'data_tidak_lengkap') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Data yang anda masukan belum lengkap",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Gagal memperbarui data",
-                            icon: "error",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    }
-                } else {
-                    Swal.fire({
-                        title: "Error",
-                        text: "Terjadi kesalahan saat mengirim data",
-                        icon: "error",
-                        timer: 4000, // 2 detik
-                        showConfirmButton: false,
-                    });
-                }
-            };
-            xhr.send(formData);
-        });
-    });
-
-    document.addEventListener('DOMContentLoaded', function() {
-        document.getElementById('validasiDataEdit').addEventListener('submit', function(event) {
-            event.preventDefault(); // Menghentikan aksi default form submit
-
-            var form = this;
-            var formData = new FormData(form);
-
-            var xhr = new XMLHttpRequest();
-            xhr.open('POST', 'proses/<?= $current_page ?>/validasi.php', true);
-            xhr.onload = function() {
-
-                if (xhr.status === 200) {
-                    var response = xhr.responseText.trim();
-                    console.log(response); // Debugging
-
-                    if (response === 'success') {
-                        form.reset();
-                        document.getElementById('closeValidasi').click();
-                        loadTable(); // reload table data
-
-                        Swal.fire({
-                            title: "Berhasil!",
-                            text: "Data berhasil diperbarui",
-                            icon: "success",
-                            timer: 1200, // 1,2 detik
-                            showConfirmButton: false, // Tidak menampilkan tombol OK
-                        });
-                    } else if (response === 'data_sudah_ada') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Data data sudah dipromosikan, silakan pilih data data lainnya",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'error_password_length') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Password minimal 8 karakter",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'error_password_strength') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Password harus mengandung angka, huruf kecil dan huruf besar",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'no_kk_harus_16') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Nomor Kartu Keluarga tidak boleh lebih kurang atau lebih dari 16",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'no_kk_sudah_ada') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Data Nomor Kartu Keluarga Sudah ada silakan gunakan Nomor Kartu Keluarga Lainnya",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'nik_harus_16') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Nomor Kartu Keluarga tidak boleh lebih kurang atau lebih dari 16",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'nik_sudah_ada') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Data Nomor Kartu Keluarga Sudah ada silakan gunakan Nomor Kartu Keluarga Lainnya",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else if (response === 'data_tidak_lengkap') {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Data yang anda masukan belum lengkap",
-                            icon: "info",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    } else {
-                        Swal.fire({
-                            title: "Error",
-                            text: "Gagal memperbarui data",
-                            icon: "error",
-                            timer: 4000, // 2 detik
-                            showConfirmButton: false,
-                        });
-                    }
-                } else {
-                    Swal.fire({
-                        title: "Error",
-                        text: "Terjadi kesalahan saat mengirim data",
-                        icon: "error",
-                        timer: 4000, // 2 detik
-                        showConfirmButton: false,
-                    });
-                }
-            };
-            xhr.send(formData);
-        });
-    });
-
-    function hapus(id) {
-        Swal.fire({
-            title: "Apakah Anda yakin?",
-            text: "Setelah dihapus, Anda tidak akan dapat memulihkan data ini!",
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonText: "Ya, hapus!",
-            cancelButtonText: "Batal",
-            dangerMode: true,
-        }).then((result) => {
-            if (result.isConfirmed) {
-                // Jika pengguna mengonfirmasi untuk menghapus
-                var xhr = new XMLHttpRequest();
-
-                xhr.open('POST', 'proses/<?= $current_page ?>/hapus.php', true);
-                xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-                xhr.onload = function() {
-
-                    if (xhr.status === 200) {
-                        var response = xhr.responseText.trim();
-                        if (response === 'success') {
-                            Swal.fire({
-                                title: 'Sukses!',
-                                text: 'Data berhasil dihapus.',
-                                icon: 'success',
-                                timer: 1200, // 1,2 detik
-                                showConfirmButton: false // Menghilangkan tombol OK
-                            }).then(function() {
-                                window.location.reload();
-                            });
-                        } else if (response === 'error') {
-                            Swal.fire({
-                                title: 'Error',
-                                text: 'Gagal menghapus Data.',
-                                icon: 'error',
-                                timer: 4000, // 2 detik
-                                showConfirmButton: false // Menghilangkan tombol OK
-                            });
-                        } else {
-                            Swal.fire({
-                                title: 'Error',
-                                text: 'Terjadi kesalahan saat mengirim data.',
-                                icon: 'error',
-                                timer: 4000, // 2 detik
-                                showConfirmButton: false // Menghilangkan tombol OK
-                            });
-                        }
                     } else {
                         Swal.fire({
                             title: 'Error',
@@ -595,38 +716,47 @@
                             showConfirmButton: false // Menghilangkan tombol OK
                         });
                     }
-                };
-                xhr.send("id=" + id);
-            } else {
-                // Jika pengguna membatalkan penghapusan
-                Swal.fire({
-                    title: 'Penghapusan dibatalkan',
-                    icon: 'info',
-                    timer: 1500, // 1,5 detik
-                    showConfirmButton: false // Menghilangkan tombol OK
-                });
-            }
-        });
-    }
+                } else {
+                    Swal.fire({
+                        title: 'Error',
+                        text: 'Terjadi kesalahan saat mengirim data.',
+                        icon: 'error',
+                        timer: 4000, // 2 detik
+                        showConfirmButton: false // Menghilangkan tombol OK
+                    });
+                }
+            };
+            xhr.send("id=" + id);
+        } else {
+            // Jika pengguna membatalkan penghapusan
+            Swal.fire({
+                title: 'Penghapusan dibatalkan',
+                icon: 'info',
+                timer: 1500, // 1,5 detik
+                showConfirmButton: false // Menghilangkan tombol OK
+            });
+        }
+    });
+}
 
-    function loadTable() {
-        // Get current page and search query from URL
-        var currentPage = new URLSearchParams(window.location.search).get('page') || 1;
-        var searchQuery = new URLSearchParams(window.location.search).get('search') || '';
+function loadTable() {
+    // Get current page and search query from URL
+    var currentPage = new URLSearchParams(window.location.search).get('page') || 1;
+    var searchQuery = new URLSearchParams(window.location.search).get('search') || '';
 
-        var xhrTable = new XMLHttpRequest();
-        xhrTable.onreadystatechange = function() {
-            if (xhrTable.readyState == 4 && xhrTable.status == 200) {
-                document.getElementById('load_data').innerHTML = xhrTable.responseText;
-            }
-        };
+    var xhrTable = new XMLHttpRequest();
+    xhrTable.onreadystatechange = function() {
+        if (xhrTable.readyState == 4 && xhrTable.status == 200) {
+            document.getElementById('load_data').innerHTML = xhrTable.responseText;
+        }
+    };
 
-        // Send request with current page and search query
-        xhrTable.open('GET', 'proses/<?= $current_page ?>/load_data.php?page=' + currentPage + '&search=' +
-            encodeURIComponent(
-                searchQuery), true);
-        xhrTable.send();
-    }
+    // Send request with current page and search query
+    xhrTable.open('GET', 'proses/<?= $current_page ?>/load_data.php?page=' + currentPage + '&search=' +
+        encodeURIComponent(
+            searchQuery), true);
+    xhrTable.send();
+}
 </script>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -669,30 +799,30 @@
 <script src="../../assets/js/setting-demo.js?v=<?= time(); ?>"></script>
 <script src="../../assets/js/demo.js?v=<?= time(); ?>"></script>
 <script>
-    $("#lineChart").sparkline([102, 109, 120, 99, 110, 105, 115], {
-        type: "line",
-        height: "70",
-        width: "100%",
-        lineWidth: "2",
-        lineColor: "#177dff",
-        fillColor: "rgba(23, 125, 255, 0.14)",
-    });
+$("#lineChart").sparkline([102, 109, 120, 99, 110, 105, 115], {
+    type: "line",
+    height: "70",
+    width: "100%",
+    lineWidth: "2",
+    lineColor: "#177dff",
+    fillColor: "rgba(23, 125, 255, 0.14)",
+});
 
-    $("#lineChart2").sparkline([99, 125, 122, 105, 110, 124, 115], {
-        type: "line",
-        height: "70",
-        width: "100%",
-        lineWidth: "2",
-        lineColor: "#f3545d",
-        fillColor: "rgba(243, 84, 93, .14)",
-    });
+$("#lineChart2").sparkline([99, 125, 122, 105, 110, 124, 115], {
+    type: "line",
+    height: "70",
+    width: "100%",
+    lineWidth: "2",
+    lineColor: "#f3545d",
+    fillColor: "rgba(243, 84, 93, .14)",
+});
 
-    $("#lineChart3").sparkline([105, 103, 123, 100, 95, 105, 115], {
-        type: "line",
-        height: "70",
-        width: "100%",
-        lineWidth: "2",
-        lineColor: "#ffa534",
-        fillColor: "rgba(255, 165, 52, .14)",
-    });
+$("#lineChart3").sparkline([105, 103, 123, 100, 95, 105, 115], {
+    type: "line",
+    height: "70",
+    width: "100%",
+    lineWidth: "2",
+    lineColor: "#ffa534",
+    fillColor: "rgba(255, 165, 52, .14)",
+});
 </script>

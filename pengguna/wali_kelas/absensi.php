@@ -7,7 +7,7 @@
 
 <?php include 'fitur/nama_halaman.php'; ?>
 
-<body class="g-sidenav-show   bg-gray-100">
+<body translate="no" class="g-sidenav-show   bg-gray-100">
     <div class="min-height-300 bg-perfect position-absolute w-100"></div>
 
     <!-- sidebar -->
@@ -57,71 +57,102 @@
                 <?php
                 include '../../keamanan/koneksi.php';
 
-                $search = isset($_GET['search']) ? $_GET['search'] : '';
-                $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-                $limit = 100;
+                $search = $_GET['search'] ?? '';
+                $page   = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+                $limit  = 100;
                 $offset = ($page - 1) * $limit;
 
-                // Cek total data untuk pagination
+                $search_param = "%$search%";
+
+                /* =====================================================
+   HITUNG TOTAL DATA (BERDASARKAN SISWA_KELAS AKTIF)
+===================================================== */
                 $count_query = "
-                                SELECT COUNT(DISTINCT a.waktu) as total 
-                                FROM absensi a
-                                LEFT JOIN siswa s ON a.id_siswa = s.id_siswa
-                                WHERE a.id_guru = ? AND s.nama_lengkap LIKE ? AND a.id_kelas = ?
-                                ";
+SELECT COUNT(DISTINCT a.waktu) AS total
+FROM absensi a
+JOIN siswa s ON a.id_siswa = s.id_siswa
+JOIN siswa_kelas sk ON s.id_siswa = sk.id_siswa AND sk.status='aktif'
+JOIN kelas k ON sk.id_kelas = k.id_kelas
+WHERE 
+    a.id_guru = ?
+    AND k.id_kelas = ?
+    AND s.nama_lengkap LIKE ?
+";
+
                 $stmt_count = $koneksi->prepare($count_query);
-                $search_param = '%' . $search . '%';
-                $stmt_count->bind_param("isi", $id_guru, $search_param, $id_kelas);
+                $stmt_count->bind_param("iis", $id_guru, $id_kelas, $search_param);
                 $stmt_count->execute();
-                $count_result = $stmt_count->get_result()->fetch_assoc();
-                $total_records = $count_result['total'];
+                $total_data = $stmt_count->get_result()->fetch_assoc();
+                $total_records = $total_data['total'];
                 $total_pages = ceil($total_records / $limit);
 
-                // Ambil data absensi berdasarkan guru dan kelas
+                /* =====================================================
+   AMBIL DATA ABSENSI (KELAS DARI siswa_kelas)
+===================================================== */
                 $query = "
-                                SELECT 
-                                    a.id_absensi,
-                                    a.waktu,
-                                    a.waktu_berakhir_mengajar,
-                                    a.tahun_ajaran,
-                                    a.keterangan,
-                                    s.nis AS nis_siswa,
-                                    s.nama_lengkap AS nama_siswa,
-                                    g.nip AS nip_guru,
-                                    g.nama_lengkap AS nama_guru,
-                                    k.nama_kelas
-                                FROM absensi a
-                                LEFT JOIN siswa s ON a.id_siswa = s.id_siswa
-                                LEFT JOIN guru g ON a.id_guru = g.id_guru
-                                LEFT JOIN kelas k ON a.id_kelas = k.id_kelas
-                                WHERE a.id_guru = ? AND s.nama_lengkap LIKE ? AND a.id_kelas = ?
-                                ORDER BY a.waktu DESC
-                                LIMIT ?, ?
-                                ";
+SELECT 
+    a.id_absensi,
+    a.waktu,
+    a.waktu_berakhir_mengajar,
+    a.tahun_ajaran,
+    a.keterangan,
+
+    s.nis,
+    s.nama_lengkap,
+
+    g.nip,
+    g.nama_lengkap AS nama_guru,
+
+    k.nama_kelas
+
+FROM absensi a
+JOIN siswa s ON a.id_siswa = s.id_siswa
+JOIN siswa_kelas sk ON s.id_siswa = sk.id_siswa AND sk.status='aktif'
+JOIN kelas k ON sk.id_kelas = k.id_kelas
+JOIN guru g ON a.id_guru = g.id_guru
+
+WHERE 
+    a.id_guru = ?
+    AND k.id_kelas = ?
+    AND s.nama_lengkap LIKE ?
+
+ORDER BY a.waktu DESC
+LIMIT ?, ?
+";
 
                 $stmt = $koneksi->prepare($query);
-                $stmt->bind_param("isiii", $id_guru, $search_param, $id_kelas, $offset, $limit);
+                $stmt->bind_param(
+                    "iisii",
+                    $id_guru,
+                    $id_kelas,
+                    $search_param,
+                    $offset,
+                    $limit
+                );
                 $stmt->execute();
                 $result = $stmt->get_result();
 
-                // Grouping absensi
+                /* ================= GROUPING ABSENSI ================= */
                 $absensi_grouped = [];
+
                 while ($row = $result->fetch_assoc()) {
                     $key = $row['waktu'] . '|' . $row['waktu_berakhir_mengajar'];
+
                     if (!isset($absensi_grouped[$key])) {
                         $absensi_grouped[$key] = [
                             'info' => $row,
                             'siswa' => []
                         ];
                     }
+
                     $absensi_grouped[$key]['siswa'][] = [
-                        'nis' => $row['nis_siswa'],
-                        'nama' => $row['nama_siswa'],
+                        'nis' => $row['nis'],
+                        'nama' => $row['nama_lengkap'],
                         'keterangan' => $row['keterangan']
                     ];
                 }
 
-                // Hari dan bulan Indonesia
+                /* ================= KONVERSI HARI & BULAN ================= */
                 $hari = [
                     'Monday' => 'Senin',
                     'Tuesday' => 'Selasa',
@@ -131,6 +162,7 @@
                     'Saturday' => 'Sabtu',
                     'Sunday' => 'Minggu'
                 ];
+
                 $bulan = [
                     'January' => 'Januari',
                     'February' => 'Februari',
@@ -397,31 +429,66 @@
                                         </tr>
                                     </thead>
                                     <tbody>
+
                                         <?php
-                                        $siswa_result = $koneksi->query("SELECT id_siswa, nama_lengkap FROM siswa WHERE id_kelas = $id_kelas ORDER BY nama_lengkap ASC");
-                                        while ($siswa = $siswa_result->fetch_assoc()):
-                                            $id = $siswa['id_siswa'];
+                                        // ==========================================
+                                        // AMBIL SISWA YANG TERDAFTAR DI siswa_kelas
+                                        // ==========================================
+                                        $stmt = $koneksi->prepare("
+                SELECT 
+                    s.id_siswa,
+                    s.nama_lengkap
+                FROM siswa s
+                INNER JOIN siswa_kelas sk ON s.id_siswa = sk.id_siswa
+                WHERE sk.id_kelas = ?
+                AND sk.status = 'aktif'
+                ORDER BY s.nama_lengkap ASC
+            ");
+                                        $stmt->bind_param("i", $id_kelas);
+                                        $stmt->execute();
+                                        $siswa_result = $stmt->get_result();
+
+                                        // CEK JIKA TIDAK ADA SISWA
+                                        if ($siswa_result->num_rows == 0):
                                         ?>
                                             <tr>
-                                                <td>
-                                                    <?= htmlspecialchars($siswa['nama_lengkap']); ?>
-                                                    <input type="hidden" name="id_siswa[]" value="<?= $id ?>">
-                                                </td>
-                                                <td class="text-center">
-                                                    <input type="radio" name="keterangan[<?= $id ?>]" value="Hadir"
-                                                        required>
-                                                </td>
-                                                <td class="text-center">
-                                                    <input type="radio" name="keterangan[<?= $id ?>]" value="Izin">
-                                                </td>
-                                                <td class="text-center">
-                                                    <input type="radio" name="keterangan[<?= $id ?>]" value="Sakit">
-                                                </td>
-                                                <td class="text-center">
-                                                    <input type="radio" name="keterangan[<?= $id ?>]" value="Alpha">
+                                                <td colspan="5" class="text-center text-danger">
+                                                    ⚠️ Tidak ada siswa terdaftar pada kelas ini
                                                 </td>
                                             </tr>
-                                        <?php endwhile; ?>
+                                            <?php
+                                        else:
+                                            while ($siswa = $siswa_result->fetch_assoc()):
+                                                $id = $siswa['id_siswa'];
+                                            ?>
+                                                <tr>
+                                                    <td>
+                                                        <?= htmlspecialchars($siswa['nama_lengkap']); ?>
+                                                        <input type="hidden" name="id_siswa[]" value="<?= $id ?>">
+                                                    </td>
+
+                                                    <td class="text-center">
+                                                        <input type="radio" name="keterangan[<?= $id ?>]" value="Hadir"
+                                                            required>
+                                                    </td>
+
+                                                    <td class="text-center">
+                                                        <input type="radio" name="keterangan[<?= $id ?>]" value="Izin">
+                                                    </td>
+
+                                                    <td class="text-center">
+                                                        <input type="radio" name="keterangan[<?= $id ?>]" value="Sakit">
+                                                    </td>
+
+                                                    <td class="text-center">
+                                                        <input type="radio" name="keterangan[<?= $id ?>]" value="Alpha">
+                                                    </td>
+                                                </tr>
+                                        <?php
+                                            endwhile;
+                                        endif;
+                                        ?>
+
                                     </tbody>
                                 </table>
                             </div>

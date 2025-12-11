@@ -7,7 +7,7 @@
 
 <?php include 'fitur/nama_halaman.php'; ?>
 
-<body class="g-sidenav-show   bg-gray-100">
+<body translate="no" class="g-sidenav-show   bg-gray-100">
     <div class="min-height-300 bg-perfect position-absolute w-100"></div>
 
     <!-- sidebar -->
@@ -58,130 +58,223 @@
                     <?php
                     include '../../keamanan/koneksi.php';
 
-                    $search = isset($_GET['search']) ? $_GET['search'] : '';
-                    $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-                    $limit = 10;
-                    $offset = ($page - 1) * $limit;
+                    $search   = $_GET['search'] ?? '';
+                    $id_kelas = isset($_GET['id_kelas']) ? (int)$_GET['id_kelas'] : 0;
+                    $page     = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+                    $limit    = 100;
+                    $offset   = ($page - 1) * $limit;
 
-                    // Query untuk mendapatkan data siswa dengan nama kelas, nama lengkap, dan foto profil
+                    $search_param = "%$search%";
+
+                    /* ======================================================
+   QUERY SISWA + STATUS AKTIF
+   ====================================================== */
                     $query = "
-                                SELECT s.id_siswa, s.nis, s.username, s.password, s.nama_lengkap, s.fp, s.id_kelas, k.nama_kelas, 
-                                    s.tempat_lahir, s.tanggal_lahir, s.agama, s.jenis_kelamin, s.alamat_siswa 
-                                FROM siswa s
-                                JOIN kelas k ON s.id_kelas = k.id_kelas
-                                WHERE s.nis LIKE ? OR s.username LIKE ? OR s.nama_lengkap LIKE ? OR k.nama_kelas LIKE ?
-                                LIMIT ?, ?
-                            ";
+    SELECT 
+        s.id_siswa,
+        s.nis,
+        s.nama_lengkap,
+        s.username,
+        s.password,
+        s.tempat_lahir,
+        s.tanggal_lahir,
+        s.agama,
+        s.jenis_kelamin,
+        s.alamat_siswa,
+
+        sk.id_siswa_kelas,
+        sk.semester,
+        sk.tahun_ajaran,
+        sk.status,
+
+        k.id_kelas,
+        k.nama_kelas
+
+    FROM siswa s
+    LEFT JOIN siswa_kelas sk 
+        ON s.id_siswa = sk.id_siswa 
+        AND sk.status = 'aktif'
+    LEFT JOIN kelas k 
+        ON sk.id_kelas = k.id_kelas
+
+    WHERE 
+        (
+            ? = 0 
+            OR sk.id_kelas = ?
+        )
+        AND (
+            s.nis LIKE ? OR
+            s.username LIKE ? OR
+            s.nama_lengkap LIKE ? OR
+            IFNULL(k.nama_kelas,'') LIKE ?
+        )
+    LIMIT ?, ?
+";
+
                     $stmt = $koneksi->prepare($query);
-                    $search_param = '%' . $search . '%';
-                    $stmt->bind_param("ssssii", $search_param, $search_param, $search_param, $search_param, $offset, $limit);
+                    $stmt->bind_param(
+                        "iissssii",
+                        $id_kelas,
+                        $id_kelas,
+                        $search_param,
+                        $search_param,
+                        $search_param,
+                        $search_param,
+                        $offset,
+                        $limit
+                    );
                     $stmt->execute();
                     $result = $stmt->get_result();
 
-                    // Hitung total halaman
+
+                    /* ======================================================
+   TOTAL DATA
+   ====================================================== */
                     $total_query = "
-        SELECT COUNT(*) as total 
-        FROM siswa s
-        JOIN kelas k ON s.id_kelas = k.id_kelas
-        WHERE s.nis LIKE ? OR s.username LIKE ? OR s.nama_lengkap LIKE ? OR k.nama_kelas LIKE ?
-    ";
+    SELECT COUNT(*) AS total
+    FROM siswa s
+    LEFT JOIN siswa_kelas sk 
+        ON s.id_siswa = sk.id_siswa 
+        AND sk.status = 'aktif'
+    LEFT JOIN kelas k 
+        ON sk.id_kelas = k.id_kelas
+    WHERE 
+        (
+            ? = 0 
+            OR sk.id_kelas = ?
+        )
+        AND (
+            s.nis LIKE ? OR
+            s.username LIKE ? OR
+            s.nama_lengkap LIKE ? OR
+            IFNULL(k.nama_kelas,'') LIKE ?
+        )
+";
+
                     $stmt_total = $koneksi->prepare($total_query);
-                    $stmt_total->bind_param("ssss", $search_param, $search_param, $search_param, $search_param);
+                    $stmt_total->bind_param(
+                        "iissss",
+                        $id_kelas,
+                        $id_kelas,
+                        $search_param,
+                        $search_param,
+                        $search_param,
+                        $search_param
+                    );
                     $stmt_total->execute();
-                    $total_result = $stmt_total->get_result();
-                    $total_row = $total_result->fetch_assoc();
+                    $total_row  = $stmt_total->get_result()->fetch_assoc();
                     $total_pages = ceil($total_row['total'] / $limit);
                     ?>
 
                     <div class="card mb-4">
                         <div class="card-body px-0 pt-0 pb-2">
                             <div class="table-responsive p-0">
+
                                 <?php if ($result->num_rows > 0): ?>
-                                    <table class="table align-items-center mb-0">
-                                        <thead>
-                                            <tr>
-                                                <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                    Nomor</th>
-                                                <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                    NIS</th>
-                                                <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                    Nama Lengkap</th>
-                                                <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                    Kelas</th>
-                                                <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                    Tempat Lahir</th>
-                                                <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                    Tanggal Lahir</th>
-                                                <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                    Agama</th>
-                                                <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                    Jenis Kelamin</th>
-                                                <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                    Alamat</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <?php
+                                <table class="table align-items-center mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center">No</th>
+                                            <th class="text-center">NIS</th>
+                                            <th class="text-center">Nama</th>
+                                            <th class="text-center">Semester</th>
+                                            <th class="text-center">Username</th>
+                                            <th class="text-center">Password</th>
+                                            <th class="text-center">Kelas</th>
+                                            <th class="text-center">Status</th> <!-- DITAMBAHKAN -->
+                                            <th class="text-center">TTL</th>
+                                            <th class="text-center">Agama</th>
+                                            <th class="text-center">JK</th>
+                                            <th class="text-center">Alamat</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <?php
                                             $nomor = $offset + 1;
-                                            while ($row = $result->fetch_assoc()) :
+                                            while ($row = $result->fetch_assoc()):
                                             ?>
-                                                <tr>
-                                                    <td class="align-middle text-center">
-                                                        <span
-                                                            class="text-secondary text-xs font-weight-bold"><?php echo $nomor++; ?></span>
-                                                    </td>
-                                                    <td class="align-middle text-center">
-                                                        <span
-                                                            class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['nis']); ?></span>
-                                                    </td>
-                                                    <td class="align-middle text-center">
-                                                        <span
-                                                            class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['nama_lengkap']); ?></span>
-                                                    </td>
-                                                    <td class="align-middle text-center">
-                                                        <span
-                                                            class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['nama_kelas']); ?></span>
-                                                    </td>
-                                                    <td class="align-middle text-center">
-                                                        <span
-                                                            class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['tempat_lahir']); ?></span>
-                                                    </td>
-                                                    <td class="align-middle text-center">
-                                                        <span
-                                                            class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['tanggal_lahir']); ?></span>
-                                                    </td>
-                                                    <td class="align-middle text-center">
-                                                        <span
-                                                            class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['agama']); ?></span>
-                                                    </td>
-                                                    <td class="align-middle text-center">
-                                                        <span
-                                                            class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['jenis_kelamin']); ?></span>
-                                                    </td>
-                                                    <td class="align-middle text-center">
-                                                        <span
-                                                            class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['alamat_siswa']); ?></span>
-                                                    </td>
-                                                </tr>
-                                            <?php endwhile; ?>
-                                        </tbody>
-                                    </table>
+                                        <tr>
+                                            <td class="text-center"><?= $nomor++; ?></td>
+                                            <td class="text-center"><?= htmlspecialchars($row['nis']); ?></td>
+                                            <td class="text-center"><?= htmlspecialchars($row['nama_lengkap']); ?></td>
+
+                                            <td class="text-center">
+                                                <?= $row['semester'] ?? '-' ?>
+                                            </td>
+
+                                            <td class="text-center"><?= htmlspecialchars($row['username']); ?></td>
+
+                                            <td class="align-middle text-center text-xl font-weight-bold">
+                                                <span class="password-mask"
+                                                    id="password-<?php echo $row['id_siswa']; ?>">
+                                                    <?= str_repeat('•', strlen($row['password'])); ?>
+                                                </span>
+                                                <span class="real-password d-none"
+                                                    id="real-<?php echo $row['id_siswa']; ?>">
+                                                    <?= htmlspecialchars($row['password']); ?>
+                                                </span>
+                                                <button class="btn btn-link text-xl p-0"
+                                                    onclick="togglePassword('<?php echo $row['id_siswa']; ?>')">👁️</button>
+                                            </td>
+
+                                            <!-- KELAS -->
+                                            <td class="text-center">
+                                                <?php if ($row['id_siswa_kelas'] === null): ?>
+                                                <span class="badge bg-warning text-dark">Belum Ada Kelas</span>
+                                                <?php else: ?>
+                                                <?= htmlspecialchars($row['nama_kelas']); ?>
+                                                <?php endif; ?>
+                                            </td>
+
+                                            <!-- STATUS (❗ DITAMBAHKAN) -->
+                                            <td class="text-center">
+                                                <?php if ($row['id_siswa_kelas'] === null): ?>
+                                                <span class="badge bg-secondary">Tidak Aktif</span>
+                                                <?php else: ?>
+                                                <span class="badge bg-success">Aktif</span>
+                                                <?php endif; ?>
+                                            </td>
+
+                                            <td class="text-center">
+                                                <?= htmlspecialchars($row['tempat_lahir']); ?>,
+                                                <?= htmlspecialchars($row['tanggal_lahir']); ?>
+                                            </td>
+
+                                            <td class="text-center"><?= htmlspecialchars($row['agama']); ?></td>
+                                            <td class="text-center"><?= htmlspecialchars($row['jenis_kelamin']); ?></td>
+                                            <td class="text-center"><?= htmlspecialchars($row['alamat_siswa']); ?></td>
+
+                                        </tr>
+                                        <?php endwhile; ?>
+                                    </tbody>
+                                </table>
+
                                 <?php else: ?>
-                                    <p class="text-center mt-4">Data tidak ditemukan 🗂️.</p>
+                                <p class="text-center mt-4">Data tidak ditemukan 🗂️</p>
                                 <?php endif; ?>
+
                             </div>
                         </div>
                     </div>
+
                 </div>
+
+
+
+                <script>
+                function togglePassword(id) {
+                    const mask = document.getElementById('password-' + id);
+                    const real = document.getElementById('real-' + id);
+                    if (real.classList.contains('d-none')) {
+                        mask.classList.add('d-none');
+                        real.classList.remove('d-none');
+                    } else {
+                        mask.classList.remove('d-none');
+                        real.classList.add('d-none');
+                    }
+                }
+                </script>
 
 
                 <div class="col-12">
@@ -192,10 +285,10 @@
                             <nav>
                                 <ul class="pagination justify-content-center ">
                                     <?php for ($i = 1; $i <= $total_pages; $i++): ?>
-                                        <li class="page-item <?php echo ($i == $page) ? 'active' : ''; ?>">
-                                            <a class="page-link text-white"
-                                                href="?page=<?php echo $i; ?>&search=<?php echo $search; ?>"><?php echo $i; ?></a>
-                                        </li>
+                                    <li class="page-item <?php echo ($i == $page) ? 'active' : ''; ?>">
+                                        <a class="page-link text-white"
+                                            href="?page=<?php echo $i; ?>&search=<?php echo $search; ?>"><?php echo $i; ?></a>
+                                    </li>
                                     <?php endfor; ?>
                                 </ul>
                             </nav>
@@ -528,32 +621,32 @@
         </div>
 
         <script>
-            function openEditModal(id, nis, username, password, id_kelas, tempat_lahir, tanggal_lahir, agama, jenis_kelamin,
-                alamat_siswa, nama_lengkap, fp) {
-                let editModal = new bootstrap.Modal(document.getElementById('editModal'));
-                document.getElementById('edit_id').value = id;
-                document.getElementById('edit_nis').value = nis;
-                document.getElementById('edit_username').value = username;
-                document.getElementById('edit_password').value = password;
-                document.getElementById('edit_id_kelas').value = id_kelas;
-                document.getElementById('edit_tempat_lahir').value = tempat_lahir;
-                document.getElementById('edit_tanggal_lahir').value = tanggal_lahir;
-                document.getElementById('edit_agama').value = agama;
-                document.getElementById('edit_jenis_kelamin').value = jenis_kelamin;
-                document.getElementById('edit_alamat_siswa').value = alamat_siswa;
-                document.getElementById('edit_nama_lengkap').value = nama_lengkap;
+        function openEditModal(id, nis, username, password, id_kelas, tempat_lahir, tanggal_lahir, agama, jenis_kelamin,
+            alamat_siswa, nama_lengkap, fp) {
+            let editModal = new bootstrap.Modal(document.getElementById('editModal'));
+            document.getElementById('edit_id').value = id;
+            document.getElementById('edit_nis').value = nis;
+            document.getElementById('edit_username').value = username;
+            document.getElementById('edit_password').value = password;
+            document.getElementById('edit_id_kelas').value = id_kelas;
+            document.getElementById('edit_tempat_lahir').value = tempat_lahir;
+            document.getElementById('edit_tanggal_lahir').value = tanggal_lahir;
+            document.getElementById('edit_agama').value = agama;
+            document.getElementById('edit_jenis_kelamin').value = jenis_kelamin;
+            document.getElementById('edit_alamat_siswa').value = alamat_siswa;
+            document.getElementById('edit_nama_lengkap').value = nama_lengkap;
 
-                // Menampilkan foto lama saat modal edit dibuka
-                let preview = document.getElementById("edit_preview");
-                if (fp) {
-                    preview.src = '../../assets/img/fp/' + fp;
-                    preview.style.display = "block";
-                } else {
-                    preview.style.display = "none";
-                }
-
-                editModal.show();
+            // Menampilkan foto lama saat modal edit dibuka
+            let preview = document.getElementById("edit_preview");
+            if (fp) {
+                preview.src = '../../assets/img/fp/' + fp;
+                preview.style.display = "block";
+            } else {
+                preview.style.display = "none";
             }
+
+            editModal.show();
+        }
         </script>
 
 

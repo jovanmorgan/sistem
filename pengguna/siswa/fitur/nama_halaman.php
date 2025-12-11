@@ -32,7 +32,23 @@ switch ($current_page) {
         $page_title = 'Mata Pelajaran';
         $icon = 'ni ni-book-open';
         break;
+    case 'absensi':
+        $page_title = 'Absensi';
+        $icon = 'ni ni-calendar-grid-58';
+        break;
+    case 'jadwal_kbm':
+        $page_title = 'Jadwal';
+        $icon = 'ni ni-calendar-alternate';
+        break;
+    case 'pengumuman':
+        $page_title = 'Berita';
+        $icon = 'ni ni-bell-55';
+        break;
     case 'nilai':
+        $page_title = 'Nilai';
+        $icon = 'ni ni-chart-bar-32';
+        break;
+    case 'data_nilai':
         $page_title = 'Nilai';
         $icon = 'ni ni-chart-bar-32';
         break;

@@ -7,7 +7,7 @@
 
 <?php include 'fitur/nama_halaman.php'; ?>
 
-<body class="g-sidenav-show   bg-gray-100">
+<body translate="no" class="g-sidenav-show   bg-gray-100">
     <div class="min-height-300 bg-perfect position-absolute w-100"></div>
 
     <!-- sidebar -->
@@ -100,28 +100,28 @@
                                         <thead>
                                             <tr>
                                                 <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                                    class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                                     Nomor</th>
                                                 <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                                    class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                                     Nama Lengkap</th>
                                                 <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                                    class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                                     NIP</th>
                                                 <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                                    class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                                     Username</th>
                                                 <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                                    class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                                     Password</th>
                                                 <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                                    class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                                     Kelas</th>
                                                 <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                                    class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                                     Foto Profil</th>
                                                 <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                                    class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                                     Aksi</th>
                                             </tr>
                                         </thead>
@@ -131,29 +131,29 @@
                                             while ($row = $result->fetch_assoc()) :
                                             ?>
                                                 <tr>
-                                                    <td class="align-middle text-center text-xs font-weight-bold">
+                                                    <td class="align-middle text-center text-xl font-weight-bold">
                                                         <?php echo $nomor++; ?></td>
-                                                    <td class="align-middle text-center text-xs font-weight-bold">
+                                                    <td class="align-middle text-center text-xl font-weight-bold">
                                                         <?php echo htmlspecialchars($row['nama_lengkap']); ?></td>
-                                                    <td class="align-middle text-center text-xs font-weight-bold">
+                                                    <td class="align-middle text-center text-xl font-weight-bold">
                                                         <?php echo htmlspecialchars($row['nip']); ?></td>
-                                                    <td class="align-middle text-center text-xs font-weight-bold">
+                                                    <td class="align-middle text-center text-xl font-weight-bold">
                                                         <?php echo htmlspecialchars($row['username']); ?></td>
-                                                    <td class="align-middle text-center text-xs font-weight-bold">
+                                                    <td class="align-middle text-center text-xl font-weight-bold">
                                                         <?php echo htmlspecialchars($row['password']); ?></td>
-                                                    <td class="align-middle text-center text-xs font-weight-bold">
+                                                    <td class="align-middle text-center text-xl font-weight-bold">
                                                         <?php echo htmlspecialchars($row['nama_kelas']); ?></td>
-                                                    <td class="align-middle text-center text-xs font-weight-bold">
+                                                    <td class="align-middle text-center text-xl font-weight-bold">
                                                         <?php if (!empty($row['fp'])): ?>
                                                             <a href="../../assets/img/fp/<?php echo $row['fp']; ?>" target="_blank">
                                                                 <img src="../../assets/img/fp/<?php echo htmlspecialchars($row['fp']); ?>"
                                                                     alt="Foto Profil" width="50" height="50" class="rounded-circle">
                                                             </a>
                                                         <?php else: ?>
-                                                            <span class="text-secondary text-xs">Tidak ada foto</span>
+                                                            <span class="text-secondary text-xl">Tidak ada foto</span>
                                                         <?php endif; ?>
                                                     </td>
-                                                    <td class="align-middle text-center text-xs font-weight-bold">
+                                                    <td class="align-middle text-center text-xl font-weight-bold">
                                                         <button class="btn btn-primary btn-sm"
                                                             onclick="openEditModal('<?php echo $row['id_wali_kelas']; ?>', '<?php echo $row['nama_lengkap']; ?>', '<?php echo $row['nip']; ?>', '<?php echo $row['username']; ?>', '<?php echo $row['password']; ?>', '<?php echo $row['id_kelas']; ?>', '<?php echo $row['fp']; ?>')">Edit</button>
                                                         <button class="btn btn-danger btn-sm"

@@ -7,7 +7,7 @@
 
 <?php include 'fitur/nama_halaman.php'; ?>
 
-<body class="g-sidenav-show   bg-gray-100">
+<body translate="no" class="g-sidenav-show   bg-gray-100">
     <div class="min-height-300 bg-perfect position-absolute w-100"></div>
 
     <!-- sidebar -->
@@ -80,7 +80,7 @@
                                                                 Hay, <span
                                                                     class="font-weight-bold text-black"><?php echo $kepala_sekolah['nama_lengkap']; ?></span>
                                                             </h6>
-                                                            <p class="text-xs text-secondary mb-0">
+                                                            <p class="text-xl text-secondary mb-0">
                                                                 <i class="fa fa-circle text-success me-1"></i>
                                                                 Aktif sekarang..
                                                             </p>

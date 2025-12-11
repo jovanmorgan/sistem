@@ -1,37 +1,38 @@
 <?php
 include '../../../../keamanan/koneksi.php';
 
-// Terima data dari formulir HTML
-$id_siswa = $_POST['id_siswa'];
 $id_mapel = $_POST['id_mapel'];
-$nilai_harian = $_POST['nilai_harian'];
-$nilai_tugas = $_POST['nilai_tugas'];
-$nilai_uts = $_POST['nilai_uts'];
-$nilai_akhir = $_POST['nilai_akhir'];
-$nilai_rata_rata = $_POST['nilai_rata_rata'];
+$id_siswa = $_POST['id_siswa'];
+$harian = $_POST['harian'];
+$tugas = $_POST['tugas'];
+$uts = $_POST['uts'];
+$akhir = $_POST['akhir'];
+$rata = $_POST['rata'];
 $grade = $_POST['grade'];
 
-// Lakukan validasi data
-// if (
-//     empty($id_siswa) || empty($id_mapel) ||
-//     empty($nilai_harian) || empty($nilai_tugas) ||
-//     empty($nilai_uts) || empty($nilai_akhir) ||
-//     empty($nilai_rata_rata) || empty($grade)
-// ) {
-//     echo "data_tidak_lengkap";
-//     exit();
-// }
+for ($i = 0; $i < count($id_siswa); $i++) {
 
-// Buat query SQL untuk menambahkan data nilai ke dalam database
-$query = "INSERT INTO nilai (id_siswa, id_mapel, nilai_harian, nilai_tugas, nilai_uts, nilai_akhir, nilai_rata_rata, grade) 
-          VALUES ('$id_siswa', '$id_mapel', '$nilai_harian', '$nilai_tugas', '$nilai_uts', '$nilai_akhir', '$nilai_rata_rata', '$grade')";
+    // Lewati jika semua nilai kosong
+    if ($harian[$i] === "" && $tugas[$i] === "" && $uts[$i] === "" && $akhir[$i] === "") {
+        continue;
+    }
 
-// Jalankan query
-if (mysqli_query($koneksi, $query)) {
-    echo "success";
-} else {
-    echo "error: " . mysqli_error($koneksi);
+    $query = "
+        INSERT INTO nilai 
+        (id_siswa, id_mapel, nilai_harian, nilai_tugas, nilai_uts, nilai_akhir, nilai_rata_rata, grade)
+        VALUES (
+            '{$id_siswa[$i]}',
+            '$id_mapel',
+            '{$harian[$i]}',
+            '{$tugas[$i]}',
+            '{$uts[$i]}',
+            '{$akhir[$i]}',
+            '{$rata[$i]}',
+            '{$grade[$i]}'
+        )
+    ";
+    mysqli_query($koneksi, $query);
 }
 
-// Tutup koneksi ke database
-mysqli_close($koneksi);
+echo "success";
+exit;

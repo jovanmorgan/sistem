@@ -67,27 +67,27 @@
                     <table class="table align-items-center mb-0">
                         <thead>
                             <tr>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     No</th>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     Nama Siswa</th>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     NIS</th>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     Nama Mapel</th>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     Nilai Harian</th>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     Nilai Tugas</th>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     Nilai UTS</th>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     Nilai Akhir</th>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     Nilai Rata-rata</th>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     Grade</th>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     Aksi</th>
                             </tr>
                         </thead>
@@ -97,26 +97,26 @@
                             while ($row = $result->fetch_assoc()) :
                             ?>
                                 <tr>
-                                    <td class="align-middle text-center text-xs "><?php echo $nomor++; ?></td>
-                                    <td class="align-middle text-center text-xs ">
+                                    <td class="align-middle text-center text-xl "><?php echo $nomor++; ?></td>
+                                    <td class="align-middle text-center text-xl ">
                                         <?php echo htmlspecialchars($row['nama_lengkap']); ?></td>
-                                    <td class="align-middle text-center text-xs ">
+                                    <td class="align-middle text-center text-xl ">
                                         <?php echo htmlspecialchars($row['nis']); ?></td>
-                                    <td class="align-middle text-center text-xs ">
+                                    <td class="align-middle text-center text-xl ">
                                         <?php echo htmlspecialchars($row['nama_mapel']); ?></td>
-                                    <td class="align-middle text-center text-xs ">
+                                    <td class="align-middle text-center text-xl ">
                                         <?php echo $row['nilai_harian']; ?></td>
-                                    <td class="align-middle text-center text-xs ">
+                                    <td class="align-middle text-center text-xl ">
                                         <?php echo $row['nilai_tugas']; ?></td>
-                                    <td class="align-middle text-center text-xs ">
+                                    <td class="align-middle text-center text-xl ">
                                         <?php echo $row['nilai_uts']; ?></td>
-                                    <td class="align-middle text-center text-xs ">
+                                    <td class="align-middle text-center text-xl ">
                                         <?php echo $row['nilai_akhir']; ?></td>
-                                    <td class="align-middle text-center text-xs ">
+                                    <td class="align-middle text-center text-xl ">
                                         <?php echo $row['nilai_rata_rata']; ?></td>
-                                    <td class="align-middle text-center text-xs "><?php echo $row['grade']; ?>
+                                    <td class="align-middle text-center text-xl "><?php echo $row['grade']; ?>
                                     </td>
-                                    <td class="align-middle text-center text-xs ">
+                                    <td class="align-middle text-center text-xl ">
                                         <button class="btn btn-primary btn-sm"
                                             onclick="openEditModal('<?php echo $row['id_nilai']; ?>', '<?php echo $row['id_siswa']; ?>', '<?php echo $row['id_mapel']; ?>', '<?php echo $row['nilai_harian']; ?>', '<?php echo $row['nilai_tugas']; ?>', '<?php echo $row['nilai_uts']; ?>', '<?php echo $row['nilai_akhir']; ?>', '<?php echo $row['nilai_rata_rata']; ?>', '<?php echo $row['grade']; ?>')">Edit</button>
                                         <button class="btn btn-danger btn-sm"

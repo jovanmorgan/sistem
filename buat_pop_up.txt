@@ -1,0 +1,113 @@
+sekarang ganti seluru inputan pada pop up tambah dan edit ini, lalu modifikasi js nya agar hanya memunculkan data sesuai
+didalam tabel, pastikan agar struktur kodingannya tetap namun data didalamnnya yang berubah mengikuti tabel!, jika
+forenkey maka sambungkan dengan tabel tersebut dari sebuah tabel sabagai forenkey tersebut :
+
+ini sql yang akan di pakai datanya :
+
+
+CREATE TABLE `pengeluaran` (
+`id_pengeluaran` int(11) NOT NULL,
+`id_user` int(11) NOT NULL,
+`jumlah` decimal(12,2) NOT NULL,
+`tanggal` date NOT NULL,
+`keterangan` text DEFAULT NULL,
+`created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE `users` (
+`id_users` int(11) NOT NULL,
+`nama_lengkap` varchar(100) NOT NULL,
+`username` varchar(50) NOT NULL,
+`password` varchar(255) NOT NULL,
+`role` enum('admin','user') DEFAULT 'user',
+`created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+`fp` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+ini kodingan yang haris di ganti seluru datanya :
+<!-- Modal -->
+<div class="modal fade" id="tambahDataModal" tabindex="-1" aria-labelledby="tambahDataModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="tambahDataModalLabel">Tambah <?= $page_title ?></h5>
+                <button type="button" class="btn-close" id="closeTambahModal" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="tambahForm" method="POST" action="proses/<?= $current_page ?>/tambah.php"
+                    enctype="multipart/form-data">
+
+                    <div class="mb-3">
+                        <label for="nama_lengkap" class="form-label">Nama Lengkap</label>
+                        <input type="text" id="nama_lengkap" name="nama_lengkap" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" id="username" name="username" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="text" id="password" name="password" class="form-control" required>
+                    </div>
+
+                    <!-- Wrapper for the submit button to align it to the right -->
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Edit -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editDataModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editDataModalLabel">Edit <?= $page_title ?></h5>
+                <button type="button" class="btn-close" id="closeEditModal" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm" method="POST" action="proses/<?= $current_page ?>/edit.php"
+                    enctype="multipart/form-data">
+                    <input type="hidden" id="edit_id" name="id_ketua_kub">
+
+                    <div class="mb-3">
+                        <label for="edit_id_kub" class="form-label">KUB</label>
+                        <select id="edit_id_kub" name="idt" id="edit_nama_lengkap" name="nama_lengkap"
+                            class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="edit_username" class="form-label">Username</label>
+                        <input type="text" id="edit_username" name="username" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="edit_password" class="form-label">Password</label>
+                        <input type="text" id="edit_password" name="password" class="form-control" required>
+                    </div>
+
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function openEditModal(id, id_kub, nama_lengkap, username, password) {
+        let editModal = new bootstrap.Modal(document.getElementById('editModal'));
+        document.getElementById('edit_id').value = id;
+        document.getElementById('edit_id_kub').value = id_kub;
+        document.getElementById('edit_nama_lengkap').value = nama_lengkap;
+        document.getElementById('edit_username').value = username;
+        document.getElementById('edit_password').value = password;
+        editModal.show();
+    }
+</script>

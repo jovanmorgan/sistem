@@ -39,19 +39,19 @@
                     <table class="table align-items-center mb-0">
                         <thead>
                             <tr>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     Nomor</th>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     NIP</th>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     Nama Lengkap</th>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     Username</th>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     Password</th>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     Foto Profil</th>
-                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                     Aksi</th>
                             </tr>
                         </thead>
@@ -59,15 +59,15 @@
                             <?php $nomor = $offset + 1;
                             while ($row = $result->fetch_assoc()): ?>
                                 <tr>
-                                    <td class="align-middle text-center text-xs font-weight-bold">
+                                    <td class="align-middle text-center text-xl font-weight-bold">
                                         <?php echo $nomor++; ?></td>
-                                    <td class="align-middle text-center text-xs font-weight-bold">
+                                    <td class="align-middle text-center text-xl font-weight-bold">
                                         <?php echo htmlspecialchars($row['nip']); ?></td>
-                                    <td class="align-middle text-center text-xs font-weight-bold">
+                                    <td class="align-middle text-center text-xl font-weight-bold">
                                         <?php echo htmlspecialchars($row['nama_lengkap']); ?></td>
-                                    <td class="align-middle text-center text-xs font-weight-bold">
+                                    <td class="align-middle text-center text-xl font-weight-bold">
                                         <?php echo htmlspecialchars($row['username']); ?></td>
-                                    <td class="align-middle text-center text-xs font-weight-bold">
+                                    <td class="align-middle text-center text-xl font-weight-bold">
                                         <span class="password-mask" id="passmask-<?php echo $row['id_kepala_sekolah']; ?>">
                                             <?php echo str_repeat('•', strlen($row['password'])); ?>
                                         </span>
@@ -75,7 +75,7 @@
                                             id="passtext-<?php echo $row['id_kepala_sekolah']; ?>">
                                             <?php echo htmlspecialchars($row['password']); ?>
                                         </span>
-                                        <button class="btn btn-link text-xs p-0"
+                                        <button class="btn btn-link text-xl p-0"
                                             onclick="togglePassword('<?php echo $row['id_kepala_sekolah']; ?>')">👁️</button>
                                     </td>
                                     <td class="align-middle text-center">
@@ -85,7 +85,7 @@
                                                     alt="Foto Profil" width="50" height="50" class="rounded-circle">
                                             </a>
                                         <?php else: ?>
-                                            <span class="text-secondary text-xs">Tidak ada foto</span>
+                                            <span class="text-secondary text-xl">Tidak ada foto</span>
                                         <?php endif; ?>
                                     </td>
                                     <td class="align-middle text-center">

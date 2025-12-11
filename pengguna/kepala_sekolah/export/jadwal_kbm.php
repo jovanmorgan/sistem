@@ -34,12 +34,12 @@ $nama_kepala_sekolah = $data_kepala_sekolah['nama_lengkap'] ?? 'kepala_sekolah T
                 <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                     <thead>
                         <tr>
-                            <th class="text-center text-xxs font-weight-bolder opacity-7">No</th>
-                            <th class="text-center text-xxs font-weight-bolder opacity-7">ID Jadwal</th>
-                            <th class="text-center text-xxs font-weight-bolder opacity-7">Guru</th>
-                            <th class="text-center text-xxs font-weight-bolder opacity-7">Kelas</th>
-                            <th class="text-center text-xxs font-weight-bolder opacity-7">Mapel</th>
-                            <th class="text-center text-xxs font-weight-bolder opacity-7">Waktu</th>
+                            <th class="text-center text-xl font-weight-bolder opacity-7">No</th>
+                            <th class="text-center text-xl font-weight-bolder opacity-7">ID Jadwal</th>
+                            <th class="text-center text-xl font-weight-bolder opacity-7">Guru</th>
+                            <th class="text-center text-xl font-weight-bolder opacity-7">Kelas</th>
+                            <th class="text-center text-xl font-weight-bolder opacity-7">Mapel</th>
+                            <th class="text-center text-xl font-weight-bolder opacity-7">Waktu</th>
                         </tr>
                     </thead>
                     <tbody id="load_data">
@@ -102,18 +102,18 @@ OR m.nama_mapel    LIKE ?
                         while ($row = $result->fetch_assoc()) :
                         ?>
                             <tr>
-                                <td class="text-center"><span class="text-xs"><?= $nomor++; ?></span></td>
+                                <td class="text-center"><span class="text-xl"><?= $nomor++; ?></span></td>
                                 <td class="text-center"><span
-                                        class="text-xs"><?= htmlspecialchars($row['id_jadwal_kbm']); ?></span>
+                                        class="text-xl"><?= htmlspecialchars($row['id_jadwal_kbm']); ?></span>
                                 </td>
                                 <td class="text-center"><span
-                                        class="text-xs"><?= htmlspecialchars($row['nip_guru'] . ' - ' . $row['nama_guru']); ?></span>
+                                        class="text-xl"><?= htmlspecialchars($row['nip_guru'] . ' - ' . $row['nama_guru']); ?></span>
                                 </td>
                                 <td class="text-center"><span
-                                        class="text-xs"><?= htmlspecialchars($row['nama_kelas']); ?></span>
+                                        class="text-xl"><?= htmlspecialchars($row['nama_kelas']); ?></span>
                                 </td>
                                 <td class="text-center"><span
-                                        class="text-xs"><?= htmlspecialchars($row['nama_mapel']); ?></span>
+                                        class="text-xl"><?= htmlspecialchars($row['nama_mapel']); ?></span>
                                 </td>
                                 <?php
                                 $date = new DateTime($row['waktu']);

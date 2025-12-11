@@ -42,16 +42,16 @@
                          <thead>
                              <tr>
                                  <th
-                                     class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                     class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                      Nomor</th>
                                  <th
-                                     class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                     class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                      ID Kelas</th>
                                  <th
-                                     class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                     class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                      Nama Kelas</th>
                                  <th
-                                     class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                     class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                                      Aksi</th>
                              </tr>
                          </thead>
@@ -62,15 +62,15 @@
                                 ?>
                                  <tr>
                                      <td class="align-middle text-center">
-                                         <span class="text-secondary text-xs font-weight-bold"><?php echo $nomor++; ?></span>
+                                         <span class="text-secondary text-xl font-weight-bold"><?php echo $nomor++; ?></span>
                                      </td>
                                      <td class="align-middle text-center">
                                          <span
-                                             class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['id_kelas']); ?></span>
+                                             class="text-secondary text-xl font-weight-bold"><?php echo htmlspecialchars($row['id_kelas']); ?></span>
                                      </td>
                                      <td class="align-middle text-center">
                                          <span
-                                             class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['nama_kelas']); ?></span>
+                                             class="text-secondary text-xl font-weight-bold"><?php echo htmlspecialchars($row['nama_kelas']); ?></span>
                                      </td>
                                      <td class="align-middle text-center">
                                          <button class="btn btn-primary btn-sm mt-3"

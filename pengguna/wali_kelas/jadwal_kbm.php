@@ -7,7 +7,7 @@
 
 <?php include 'fitur/nama_halaman.php'; ?>
 
-<body class="g-sidenav-show   bg-gray-100">
+<body translate="no" class="g-sidenav-show   bg-gray-100">
     <div class="min-height-300 bg-perfect position-absolute w-100"></div>
 
     <!-- sidebar -->
@@ -48,8 +48,6 @@
                                         style="height: 50px;">Cari</button>
                                 </div>
                             </form>
-
-                            <?php include "fitur/tombol.php" ?>
                         </div>
                     </div>
                 </div>
@@ -58,54 +56,68 @@
                     <?php
                     include '../../keamanan/koneksi.php';
 
+                    // TAMBAHKAN INI → Memastikan data kelas wali digunakan
+                    // $id_kelas sudah diambil dari session di awal file
+
                     $search = isset($_GET['search']) ? $_GET['search'] : '';
                     $page   = isset($_GET['page']) ? (int)$_GET['page'] : 1;
                     $limit  = 10;
                     $offset = ($page - 1) * $limit;
 
-                    // Query ambil data jadwal_kbm + join relasi ke guru, kelas, mapel
+                    // ======================================================================
+                    //  QUERY JADWAL HANYA UNTUK KELAS WALIKELAS:  WHERE j.id_kelas = ?
+                    // ======================================================================
                     $query = "
         SELECT 
             j.id_jadwal_kbm,
             g.nip AS nip_guru,
             g.nama_lengkap AS nama_guru,
+            k.id_kelas,
             k.nama_kelas,
             m.nama_mapel,
             j.waktu,
-            j.id_jadwal_kbm,
             j.id_guru,
             j.id_kelas,
             j.id_mapel
         FROM jadwal_kbm j
-        LEFT JOIN guru g   ON j.id_guru   = g.id_guru
-        LEFT JOIN kelas k  ON j.id_kelas  = k.id_kelas
-        LEFT JOIN mapel m  ON j.id_mapel  = m.id_mapel
-        WHERE g.nama_lengkap   LIKE ?
-           OR k.nama_kelas      LIKE ?
-           OR m.nama_mapel      LIKE ?
+        LEFT JOIN guru g   ON j.id_guru = g.id_guru
+        LEFT JOIN kelas k  ON j.id_kelas = k.id_kelas
+        LEFT JOIN mapel m  ON j.id_mapel = m.id_mapel
+        WHERE j.id_kelas = ? 
+        AND (
+            g.nama_lengkap LIKE ?
+            OR k.nama_kelas LIKE ?
+            OR m.nama_mapel LIKE ?
+        )
         ORDER BY j.waktu DESC
         LIMIT ?, ?
     ";
+
                     $stmt = $koneksi->prepare($query);
                     $search_param = '%' . $search . '%';
-                    // tiga parameter search untuk guru, kelas, mapel
-                    $stmt->bind_param("sssii", $search_param, $search_param, $search_param, $offset, $limit);
+                    $stmt->bind_param("isssii", $id_kelas, $search_param, $search_param, $search_param, $offset, $limit);
                     $stmt->execute();
                     $result = $stmt->get_result();
 
-                    // Hitung total halaman
+                    // ============================
+                    // HITUNG TOTAL DATA
+                    // ============================
                     $total_query = "
-        SELECT COUNT(*) as total
+        SELECT COUNT(*) AS total
         FROM jadwal_kbm j
-        LEFT JOIN guru g   ON j.id_guru   = g.id_guru
-        LEFT JOIN kelas k  ON j.id_kelas  = k.id_kelas
-        LEFT JOIN mapel m  ON j.id_mapel  = m.id_mapel
-        WHERE g.nama_lengkap LIKE ?
-           OR k.nama_kelas    LIKE ?
-           OR m.nama_mapel    LIKE ?
+        LEFT JOIN guru g   ON j.id_guru = g.id_guru
+        LEFT JOIN kelas k  ON j.id_kelas = k.id_kelas
+        LEFT JOIN mapel m  ON j.id_mapel = m.id_mapel
+        WHERE j.id_kelas = ?
+        AND (
+            g.nama_lengkap LIKE ?
+            OR k.nama_kelas LIKE ?
+            OR m.nama_mapel LIKE ?
+        )
     ";
+
                     $stmt_total = $koneksi->prepare($total_query);
-                    $stmt_total->bind_param("sss", $search_param, $search_param, $search_param);
+                    $stmt_total->bind_param("isss", $id_kelas, $search_param, $search_param, $search_param);
                     $stmt_total->execute();
                     $total_result = $stmt_total->get_result();
                     $total_row = $total_result->fetch_assoc();
@@ -116,51 +128,190 @@
                         <div class="card-body px-0 pt-0 pb-2">
                             <div class="table-responsive p-0">
                                 <?php if ($result->num_rows > 0): ?>
-                                    <table class="table align-items-center mb-0">
-                                        <thead>
-                                            <tr>
-                                                <th class="text-center text-xxs font-weight-bolder opacity-7">No</th>
-                                                <th class="text-center text-xxs font-weight-bolder opacity-7">ID Jadwal</th>
-                                                <th class="text-center text-xxs font-weight-bolder opacity-7">Guru</th>
-                                                <th class="text-center text-xxs font-weight-bolder opacity-7">Kelas</th>
-                                                <th class="text-center text-xxs font-weight-bolder opacity-7">Mapel</th>
-                                                <th class="text-center text-xxs font-weight-bolder opacity-7">Waktu</th>
-                                                <th class="text-center text-xxs font-weight-bolder opacity-7">Keterangan
-                                                </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <?php
+                                <table class="table align-items-center mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center">No</th>
+                                            <th class="text-center">ID Jadwal</th>
+                                            <th class="text-center">Guru</th>
+                                            <th class="text-center">Kelas</th>
+                                            <th class="text-center">Mapel</th>
+                                            <th class="text-center">Waktu</th>
+                                            <th class="text-center">Rekap</th>
+                                            <th class="text-center">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php
                                             $nomor = $offset + 1;
-                                            while ($row = $result->fetch_assoc()) :
+                                            while ($row = $result->fetch_assoc()):
+                                                $id_jadwal = $row['id_jadwal_kbm'];
+                                                $nama_kelas = $row['nama_kelas'];
+
+                                                // Hitung siswa kelas ini
+                                                $q_siswa_count = $koneksi->prepare("
+                                SELECT COUNT(*) AS jumlah
+                                FROM siswa_kelas sk
+                                INNER JOIN siswa s ON s.id_siswa = sk.id_siswa
+                                WHERE sk.id_kelas = ? AND sk.status = 'aktif'
+                            ");
+                                                $q_siswa_count->bind_param("i", $id_kelas);
+                                                $q_siswa_count->execute();
+                                                $jumlah_siswa = $q_siswa_count->get_result()->fetch_assoc()['jumlah'];
+
+                                                // List siswa
+                                                $q_siswa_list = $koneksi->prepare("
+                                SELECT sk.tahun_ajaran, s.nama_lengkap
+                                FROM siswa_kelas sk
+                                INNER JOIN siswa s ON s.id_siswa = sk.id_siswa
+                                WHERE sk.id_kelas = ? AND sk.status = 'aktif'
+                                ORDER BY s.nama_lengkap ASC
+                            ");
+                                                $q_siswa_list->bind_param("i", $id_kelas);
+                                                $q_siswa_list->execute();
+                                                $res_siswa_list = $q_siswa_list->get_result();
+                                                $list_siswa = [];
+                                                while ($s = $res_siswa_list->fetch_assoc()) {
+                                                    $list_siswa[] = $s['nama_lengkap'] . " | Tahun Ajaran: (" . $s['tahun_ajaran'] . ")";
+                                                }
+
+                                                // List mapel terjadwal
+                                                $q_mapel = $koneksi->prepare("
+                                SELECT DISTINCT m.nama_mapel
+                                FROM jadwal_kbm j
+                                INNER JOIN mapel m ON j.id_mapel = m.id_mapel
+                                WHERE j.id_kelas = ?
+                                ORDER BY m.nama_mapel ASC
+                            ");
+                                                $q_mapel->bind_param("i", $id_kelas);
+                                                $q_mapel->execute();
+                                                $res_mapel = $q_mapel->get_result();
+                                                $list_mapel = [];
+                                                while ($mp = $res_mapel->fetch_assoc()) {
+                                                    $list_mapel[] = $mp['nama_mapel'];
+                                                }
+
+                                                // Format waktu
+                                                $date = new DateTime($row['waktu']);
+                                                $formatted = $date->format('d-m-Y H:i');
+
+                                                $rekap_id = "rekap_" . $id_jadwal;
                                             ?>
-                                                <tr>
-                                                    <td class="text-center"><span class="text-xs"><?= $nomor++; ?></span></td>
-                                                    <td class="text-center"><span
-                                                            class="text-xs"><?= htmlspecialchars($row['id_jadwal_kbm']); ?></span>
-                                                    </td>
-                                                    <td class="text-center"><span
-                                                            class="text-xs"><?= htmlspecialchars($row['nip_guru'] . ' - ' . $row['nama_guru']); ?></span>
-                                                    </td>
-                                                    <td class="text-center"><span
-                                                            class="text-xs"><?= htmlspecialchars($row['nama_kelas']); ?></span>
-                                                    </td>
-                                                    <td class="text-center"><span
-                                                            class="text-xs"><?= htmlspecialchars($row['nama_mapel']); ?></span>
-                                                    </td>
-                                                    <td class="text-center"><span
-                                                            class="text-xs"><?= htmlspecialchars($row['waktu']); ?></span></td>
-                                                </tr>
-                                            <?php endwhile; ?>
-                                        </tbody>
-                                    </table>
+                                        <tr>
+                                            <td class="text-center"><?= $nomor++; ?></td>
+                                            <td class="text-center"><?= $id_jadwal ?></td>
+                                            <td class="text-center"><?= $row['nip_guru'] . " - " . $row['nama_guru'] ?>
+                                            </td>
+                                            <td class="text-center"><?= $nama_kelas ?></td>
+                                            <td class="text-center"><?= $row['nama_mapel'] ?></td>
+                                            <td class="text-center"><?= $formatted ?> WIB</td>
+
+                                            <td class="text-center">
+                                                <div>
+                                                    <span class="badge bg-info text-dark">Siswa:
+                                                        <?= $jumlah_siswa ?></span>
+                                                    <span class="badge bg-primary">Mapel:
+                                                        <?= count($list_mapel) ?></span>
+                                                </div>
+                                                <div>
+                                                    <button class="btn btn-sm btn-outline-secondary mt-1"
+                                                        onclick="toggleRekap('<?= $rekap_id ?>')">
+                                                        Lihat Rekap
+                                                    </button>
+                                                </div>
+                                            </td>
+
+                                            <td class="text-center">
+                                                <button class="btn btn-sm btn-warning" onclick="openEditModal(
+                                        '<?= $id_jadwal ?>',
+                                        '<?= $row['id_guru'] ?>',
+                                        '<?= $row['id_kelas'] ?>',
+                                        '<?= $row['id_mapel'] ?>',
+                                        '<?= $row['waktu'] ?>'
+                                    )">
+                                                    Edit
+                                                </button>
+
+                                                <button onclick="hapus('<?= $id_jadwal ?>')"
+                                                    class="btn btn-sm btn-danger">Hapus</button>
+                                            </td>
+                                        </tr>
+
+                                        <!-- REKAP COLLAPSE -->
+                                        <tr id="<?= $rekap_id ?>" class="rekap-row"
+                                            style="display:none; background:#f8f9fb;">
+                                            <td colspan="8" class="p-3">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <h6>Daftar Siswa</h6>
+                                                        <?php if ($jumlah_siswa > 0): ?>
+                                                        <ol>
+                                                            <?php foreach ($list_siswa as $ls): ?>
+                                                            <li><?= htmlspecialchars($ls) ?></li>
+                                                            <?php endforeach; ?>
+                                                        </ol>
+                                                        <?php else: ?>
+                                                        <p class="text-muted">Belum ada siswa.</p>
+                                                        <?php endif; ?>
+                                                    </div>
+
+                                                    <div class="col-md-6">
+                                                        <h6>Daftar Mata Pelajaran</h6>
+                                                        <?php if (count($list_mapel) > 0): ?>
+                                                        <ul>
+                                                            <?php foreach ($list_mapel as $mp): ?>
+                                                            <li><?= htmlspecialchars($mp) ?></li>
+                                                            <?php endforeach; ?>
+                                                        </ul>
+                                                        <?php else: ?>
+                                                        <p class="text-muted">Belum ada mapel.</p>
+                                                        <?php endif; ?>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <?php endwhile; ?>
+                                    </tbody>
+                                </table>
                                 <?php else: ?>
-                                    <p class="text-center mt-4">Data tidak ditemukan.</p>
+                                <p class="text-center mt-4">Tidak ada jadwal untuk kelas Anda.</p>
                                 <?php endif; ?>
                             </div>
                         </div>
                     </div>
+
+                    <!-- PAGINATION -->
+                    <?php if ($total_pages > 1): ?>
+                    <nav>
+                        <ul class="pagination justify-content-center">
+                            <?php for ($i = 1; $i <= $total_pages; $i++): ?>
+                            <li class="page-item <?= ($i == $page) ? 'active' : '' ?>">
+                                <a class="page-link"
+                                    href="?page=<?= $i ?>&search=<?= urlencode($search) ?>"><?= $i ?></a>
+                            </li>
+                            <?php endfor; ?>
+                        </ul>
+                    </nav>
+                    <?php endif; ?>
+
+                    <!-- SCRIPT REKAP -->
+                    <script>
+                    function toggleRekap(id) {
+                        const row = document.getElementById(id);
+                        row.style.display = (row.style.display === 'none' || row.style.display === '') ?
+                            'table-row' :
+                            'none';
+                    }
+                    </script>
+
+                    <style>
+                    .rekap-row td {
+                        border-top: 1px dashed #dee2e6;
+                    }
+                    </style>
                 </div>
+
 
 
                 <div class="col-12">
@@ -172,10 +323,10 @@
                                 <nav>
                                     <ul class="pagination justify-content-center ">
                                         <?php for ($i = 1; $i <= $total_pages; $i++): ?>
-                                            <li class="page-item <?php echo ($i == $page) ? 'active' : ''; ?>">
-                                                <a class="page-link text-white"
-                                                    href="?page=<?php echo $i; ?>&search=<?php echo $search; ?>"><?php echo $i; ?></a>
-                                            </li>
+                                        <li class="page-item <?php echo ($i == $page) ? 'active' : ''; ?>">
+                                            <a class="page-link text-white"
+                                                href="?page=<?php echo $i; ?>&search=<?php echo $search; ?>"><?php echo $i; ?></a>
+                                        </li>
                                         <?php endfor; ?>
                                     </ul>
                                 </nav>
@@ -355,27 +506,27 @@
         </div>
 
         <script>
-            function openEditModal(id, id_guru, id_kelas, id_mapel, waktu, keterangan) {
-                // Inisialisasi modal
-                const modalEl = document.getElementById('editModal');
-                const modal = new bootstrap.Modal(modalEl);
+        function openEditModal(id, id_guru, id_kelas, id_mapel, waktu, keterangan) {
+            // Inisialisasi modal
+            const modalEl = document.getElementById('editModal');
+            const modal = new bootstrap.Modal(modalEl);
 
-                // Isi hidden ID
-                document.getElementById('edit_id').value = id;
+            // Isi hidden ID
+            document.getElementById('edit_id').value = id;
 
-                // Isi select/input
-                document.getElementById('edit_id_guru').value = id_guru;
-                document.getElementById('edit_id_kelas').value = id_kelas;
-                document.getElementById('edit_id_mapel').value = id_mapel;
+            // Isi select/input
+            document.getElementById('edit_id_guru').value = id_guru;
+            document.getElementById('edit_id_kelas').value = id_kelas;
+            document.getElementById('edit_id_mapel').value = id_mapel;
 
-                // Konversi waktu ke format datetime-local (YYYY-MM-DDTHH:MM)
-                document.getElementById('edit_waktu').value = waktu.replace(' ', 'T').slice(0, 16);
+            // Konversi waktu ke format datetime-local (YYYY-MM-DDTHH:MM)
+            document.getElementById('edit_waktu').value = waktu.replace(' ', 'T').slice(0, 16);
 
-                document.getElementById('edit_keterangan').value = keterangan;
+            document.getElementById('edit_keterangan').value = keterangan;
 
-                // Tampilkan modal
-                modal.show();
-            }
+            // Tampilkan modal
+            modal.show();
+        }
         </script>
 
 

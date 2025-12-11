@@ -1,19 +1,19 @@
 <!-- Tombol Tambah dan Ekspor -->
 <div class="d-flex justify-content-center mt-3">
     <?php if ($current_page !== 'siswa' && $current_page !== 'jadwal_kbm') : ?>
-        <button type="button" class="btn btn-primary mb-3 ml-3" data-bs-toggle="modal" data-bs-target="#tambahDataModal">
-            <i class="fas fa-plus"></i> Tambah Data
-        </button>
+    <button type="button" class="btn btn-primary mb-3 ml-3" data-bs-toggle="modal" data-bs-target="#tambahDataModal">
+        <i class="fas fa-plus"></i> Tambah Data
+    </button>
     <?php endif; ?>
 
     <?php if ($current_page !== 'kepala_sekolah' && $current_page !== 'guru' && $current_page !== 'wali_kelas' && $current_page !== 'kelas' && $current_page !== 'mapel' && $current_page !== 'jadwal_kbm') : ?>
-        <button type="button" class="btn btn-secondary mb-3 ml-3" data-bs-toggle="modal" data-bs-target="#FilterModal">
-            <i class="fas fa-file-export"></i> Export Data
-        </button>
+    <button type="button" class="btn btn-secondary mb-3 ml-3 mr-3" data-bs-toggle="modal" data-bs-target="#FilterModal">
+        <i class="fas fa-file-export"></i> Export Data
+    </button>
     <?php else : ?>
-        <a href="export/<?= htmlspecialchars($current_page) ?>" target="_blank" class="btn btn-secondary mb-3">
-            <i class="fas fa-file-export ml-3"></i> Export Data
-        </a>
+    <a href="export/<?= htmlspecialchars($current_page) ?>" target="_blank" class="btn btn-secondary ml-3 mr-2 mb-3">
+        <i class="fas fa-file-export ml-3"></i> Export Data
+    </a>
     <?php endif; ?>
 </div>
 

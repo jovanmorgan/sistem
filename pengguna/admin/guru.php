@@ -7,7 +7,7 @@
 
 <?php include 'fitur/nama_halaman.php'; ?>
 
-<body class="g-sidenav-show   bg-gray-100">
+<body translate="no" class="g-sidenav-show   bg-gray-100">
     <div class="min-height-300 bg-perfect position-absolute w-100"></div>
 
     <!-- sidebar -->
@@ -53,7 +53,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="col-12" id="load_data">
                     <?php
                     include '../../keamanan/koneksi.php';
@@ -103,6 +102,7 @@
                                                 <th class="text-center">Username</th>
                                                 <th class="text-center">Password</th>
                                                 <th class="text-center">Mata Pelajaran</th>
+                                                <th class="text-center">Kelas yang Diajar</th>
                                                 <th class="text-center">Foto Profil</th>
                                                 <th class="text-center">Aksi</th>
                                             </tr>
@@ -111,12 +111,16 @@
                                             <?php
                                             $nomor = $offset + 1;
                                             while ($row = $result->fetch_assoc()):
-                                                // Ambil semua mapel guru ini dari tabel relasi
+
+                                                // ===============================
+                                                // 🔥 Ambil daftar Mapel (guru_mapel)
+                                                // ===============================
                                                 $stmt_mapel = $koneksi->prepare("
-                            SELECT m.nama_mapel FROM mapel m 
-                            INNER JOIN guru_mapel gm ON m.id_mapel = gm.id_mapel 
-                            WHERE gm.id_guru = ?
-                        ");
+                                SELECT m.nama_mapel 
+                                FROM mapel m 
+                                INNER JOIN guru_mapel gm ON m.id_mapel = gm.id_mapel 
+                                WHERE gm.id_guru = ?
+                            ");
                                                 $stmt_mapel->bind_param("i", $row['id_guru']);
                                                 $stmt_mapel->execute();
                                                 $result_mapel = $stmt_mapel->get_result();
@@ -127,54 +131,85 @@
                                                 }
                                                 $mapel_display = implode(", ", $nama_mapel_list);
 
-                                                // Untuk keperluan edit: ambil ID mapel
+                                                // Ambil ID mapel untuk modal edit
                                                 $mapel_id = [];
                                                 $q = mysqli_query($koneksi, "SELECT id_mapel FROM guru_mapel WHERE id_guru = '{$row['id_guru']}'");
                                                 while ($r = mysqli_fetch_assoc($q)) {
                                                     $mapel_id[] = $r['id_mapel'];
                                                 }
+
+
+                                                // ===============================
+                                                // 🔥 Ambil daftar Kelas (guru_kelas)
+                                                // ===============================
+                                                $kelas_id = [];
+                                                $kelas_nama_list = [];
+
+                                                $stmt_kelas = $koneksi->prepare("
+                                SELECT k.id_kelas, k.nama_kelas
+                                FROM guru_kelas gk
+                                INNER JOIN kelas k ON gk.id_kelas = k.id_kelas
+                                WHERE gk.id_guru = ?
+                            ");
+                                                $stmt_kelas->bind_param("i", $row['id_guru']);
+                                                $stmt_kelas->execute();
+                                                $result_kelas = $stmt_kelas->get_result();
+
+                                                while ($k = $result_kelas->fetch_assoc()) {
+                                                    $kelas_id[] = $k['id_kelas'];
+                                                    $kelas_nama_list[] = $k['nama_kelas'];
+                                                }
+
+                                                $kelas_display = implode(", ", $kelas_nama_list);
                                             ?>
+
                                                 <tr>
                                                     <td class="text-center"><?= $nomor++; ?></td>
                                                     <td class="text-center"><?= htmlspecialchars($row['nama_lengkap']); ?></td>
                                                     <td class="text-center"><?= htmlspecialchars($row['nip']); ?></td>
                                                     <td class="text-center"><?= htmlspecialchars($row['username']); ?></td>
+
                                                     <td class="text-center">
                                                         <span class="password-mask" id="passmask-<?= $row['id_guru']; ?>">
                                                             <?= str_repeat('•', strlen($row['password'])); ?>
                                                         </span>
-                                                        <span class="real-password d-none"
-                                                            id="passtext-<?= $row['id_guru']; ?>">
+                                                        <span class="real-password d-none" id="passtext-<?= $row['id_guru']; ?>">
                                                             <?= htmlspecialchars($row['password']); ?>
                                                         </span>
-                                                        <button class="btn btn-link text-xs p-0"
-                                                            onclick="togglePassword('<?= $row['id_guru']; ?>')">👁️</button>
+                                                        <button class="btn btn-link text-xl p-0" onclick="togglePassword('<?= $row['id_guru']; ?>')">👁️</button>
                                                     </td>
+
                                                     <td class="text-center"><?= htmlspecialchars($mapel_display); ?></td>
+
+                                                    <!-- 🔥 Kolom Kelas diambil dari guru_kelas -->
+                                                    <td class="text-center"><?= htmlspecialchars($kelas_display); ?></td>
+
                                                     <td class="text-center">
                                                         <?php if (!empty($row['fp'])): ?>
                                                             <a href="../../assets/img/fp/<?= $row['fp']; ?>" target="_blank">
-                                                                <img src="../../assets/img/fp/<?= htmlspecialchars($row['fp']); ?>"
-                                                                    alt="Foto Profil" width="50" height="50" class="rounded-circle">
+                                                                <img src="../../assets/img/fp/<?= htmlspecialchars($row['fp']); ?>" alt="Foto Profil" width="50" height="50" class="rounded-circle">
                                                             </a>
                                                         <?php else: ?>
-                                                            <span class="text-secondary text-xs">Tidak ada foto</span>
+                                                            <span class="text-secondary text-xl">Tidak ada foto</span>
                                                         <?php endif; ?>
                                                     </td>
+
                                                     <td class="text-center">
                                                         <button class="btn btn-sm btn-warning" onclick='openEditModal(
-                                                    <?= json_encode($row['id_guru']) ?>,
-                                                    <?= json_encode($row['nama_lengkap']) ?>,
-                                                    <?= json_encode($row['nip']) ?>,
-                                                    <?= json_encode($row['username']) ?>,
-                                                    <?= json_encode($row['password']) ?>,
-                                                    <?= json_encode($mapel_id) ?>,
-                                                    <?= json_encode($row['fp']) ?>
-                                                )'>Edit</button>
-                                                        <button class="btn btn-danger btn-sm"
-                                                            onclick="hapus('<?= $row['id_guru']; ?>')">Hapus</button>
+                                    <?= json_encode($row["id_guru"]) ?>,
+                                    <?= json_encode($row["nama_lengkap"]) ?>,
+                                    <?= json_encode($row["nip"]) ?>,
+                                    <?= json_encode($row["username"]) ?>,
+                                    <?= json_encode($row["password"]) ?>,
+                                    <?= json_encode($mapel_id) ?>,
+                                    <?= json_encode($kelas_id) ?>,
+                                    <?= json_encode($row["fp"]) ?>
+                                )'>Edit</button>
+
+                                                        <button class="btn btn-danger btn-sm" onclick="hapus('<?= $row['id_guru']; ?>')">Hapus</button>
                                                     </td>
                                                 </tr>
+
                                             <?php endwhile; ?>
                                         </tbody>
                                     </table>
@@ -184,7 +219,10 @@
                             </div>
                         </div>
                     </div>
+
                 </div>
+
+
 
 
                 <!-- Toggle Password JavaScript -->
@@ -307,6 +345,25 @@
                                 </div>
                             </div>
 
+                            <div class="mb-3">
+                                <label for="id_kelas" class="form-label">Kelas Yang diajar <small>(bisa pilih lebih dari
+                                        satu)</small></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-book"></i></span>
+                                    <select id="id_kelas" name="id_kelas[]" class="form-select" multiple size="5"
+                                        required>
+                                        <?php
+                                        include '../../keamanan/koneksi.php';
+                                        $query_kelas = "SELECT id_kelas, nama_kelas FROM kelas ORDER BY nama_kelas ASC";
+                                        $result_kelas = $koneksi->query($query_kelas);
+                                        while ($kelas = $result_kelas->fetch_assoc()) {
+                                            echo "<option value='" . $kelas['id_kelas'] . "'>" . htmlspecialchars($kelas['nama_kelas']) . "</option>";
+                                        }
+                                        ?>
+                                    </select>
+                                </div>
+                            </div>
+
                             <!-- Input Foto -->
                             <div class="mb-3">
                                 <label for="fp" class="form-label">Foto Profil</label>
@@ -330,7 +387,6 @@
                 </div>
             </div>
         </div>
-
         <!-- Modal Edit -->
         <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editDataModalLabel" aria-hidden="true">
             <div class="modal-dialog">
@@ -338,56 +394,57 @@
                     <div class="modal-header">
                         <h5 class="modal-title" id="editDataModalLabel">Edit <?= $page_title ?></h5>
                         <button type="button" class="btn-close text-dark" id="closeEditModal" data-bs-dismiss="modal"
-                            aria-label="Close"> <i class="fas fa-times"></i></button>
+                            aria-label="Close">
+                            <i class="fas fa-times"></i>
+                        </button>
                     </div>
+
                     <div class="modal-body">
                         <form id="editForm" method="POST" action="proses/<?= $current_page ?>/edit.php"
                             enctype="multipart/form-data">
+
                             <input type="hidden" id="edit_id" name="id_guru">
 
                             <!-- Nama Lengkap -->
                             <div class="mb-3">
-                                <label for="nama_lengkap" class="form-label">Nama Lengkap</label>
+                                <label class="form-label">Nama Lengkap</label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="fas fa-user"></i></span>
                                     <input type="text" id="edit_nama_lengkap" name="nama_lengkap" class="form-control"
-                                        placeholder="Masukkan nama lengkap" required>
+                                        required>
                                 </div>
                             </div>
 
                             <!-- NIP -->
                             <div class="mb-3">
-                                <label for="nip" class="form-label">NIP</label>
+                                <label class="form-label">NIP</label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="fas fa-id-badge"></i></span>
-                                    <input type="number" id="edit_nip" name="nip" class="form-control"
-                                        placeholder="Masukkan NIP" required>
+                                    <input type="number" id="edit_nip" name="nip" class="form-control" required>
                                 </div>
                             </div>
 
                             <!-- Username -->
                             <div class="mb-3">
-                                <label for="username" class="form-label">Username</label>
+                                <label class="form-label">Username</label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="fas fa-user-circle"></i></span>
-                                    <input type="text" id="edit_username" name="username" class="form-control"
-                                        placeholder="Masukkan username" required>
+                                    <input type="text" id="edit_username" name="username" class="form-control" required>
                                 </div>
                             </div>
 
                             <!-- Password -->
                             <div class="mb-3">
-                                <label for="password" class="form-label">Password</label>
+                                <label class="form-label">Password</label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="fas fa-lock"></i></span>
-                                    <input type="text" id="edit_password" name="password" class="form-control"
-                                        placeholder="Masukkan password" required>
+                                    <input type="text" id="edit_password" name="password" class="form-control" required>
                                 </div>
                             </div>
-                            <!-- Mata Pelajaran (Multiple Select dari tabel mapel) -->
+
+                            <!-- Mapel -->
                             <div class="mb-3">
-                                <label for="id_mapel" class="form-label">Mata Pelajaran <small>(bisa pilih lebih dari
-                                        satu)</small></label>
+                                <label class="form-label">Mata Pelajaran <small>(bisa pilih lebih dari satu)</small></label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="fas fa-book"></i></span>
                                     <select id="edit_id_mapel" name="id_mapel[]" class="form-select" multiple size="5"
@@ -404,9 +461,28 @@
                                 </div>
                             </div>
 
-                            <!-- Foto Profile -->
+                            <!-- Kelas -->
                             <div class="mb-3">
-                                <label for="edit_foto_profile" class="form-label">Foto Profile</label>
+                                <label class="form-label">Kelas <small>(bisa pilih lebih dari satu)</small></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-school"></i></span>
+                                    <select id="edit_id_kelas" name="id_kelas[]" class="form-select" multiple size="5"
+                                        required>
+                                        <?php
+                                        include '../../keamanan/koneksi.php';
+                                        $query_kelas = "SELECT id_kelas, nama_kelas FROM kelas ORDER BY nama_kelas ASC";
+                                        $result_kelas = $koneksi->query($query_kelas);
+                                        while ($kelas = $result_kelas->fetch_assoc()) {
+                                            echo "<option value='" . $kelas['id_kelas'] . "'>" . htmlspecialchars($kelas['nama_kelas']) . "</option>";
+                                        }
+                                        ?>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Foto -->
+                            <div class="mb-3">
+                                <label class="form-label">Foto Profile</label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="fas fa-image"></i></span>
                                     <input type="file" id="edit_foto_profile" name="foto_profile" class="form-control"
@@ -416,10 +492,11 @@
                                     <img id="edit_preview" class="preview-img" src="" alt="Preview Foto">
                                 </div>
                             </div>
-                            <!-- Submit Button -->
+
                             <div class="text-end">
                                 <button type="submit" class="btn btn-primary">Simpan</button>
                             </div>
+
                         </form>
                     </div>
                 </div>
@@ -427,42 +504,56 @@
         </div>
 
         <script>
-            function openEditModal(id, nama_lengkap, nip, username, password, selectedMapel = [], fp = '') {
+            function openEditModal(
+                id,
+                nama_lengkap,
+                nip,
+                username,
+                password,
+                selectedMapel = [],
+                selectedKelas = [],
+                fp = ''
+            ) {
                 let editModal = new bootstrap.Modal(document.getElementById('editModal'));
 
+                // Set data ke input
                 document.getElementById('edit_id').value = id;
                 document.getElementById('edit_nama_lengkap').value = nama_lengkap;
                 document.getElementById('edit_nip').value = nip;
                 document.getElementById('edit_username').value = username;
                 document.getElementById('edit_password').value = password;
 
-                // Set semua option tidak terpilih dulu
+                // === SET MAPEL ===
                 const selectMapel = document.getElementById('edit_id_mapel');
-                for (let option of selectMapel.options) {
-                    option.selected = false;
-                }
+                for (let option of selectMapel.options) option.selected = false;
 
-                // Pilih mapel sesuai data guru (array selectedMapel)
                 selectedMapel.forEach(val => {
-                    for (let option of selectMapel.options) {
-                        if (option.value == val) {
-                            option.selected = true;
-                        }
-                    }
+                    [...selectMapel.options].forEach(opt => {
+                        if (opt.value == val) opt.selected = true;
+                    });
                 });
 
-                // Tampilkan preview foto
+                // === SET KELAS (PERBAIKAN BARU) ===
+                const selectKelas = document.getElementById('edit_id_kelas');
+                for (let option of selectKelas.options) option.selected = false;
+
+                selectedKelas.forEach(val => {
+                    [...selectKelas.options].forEach(opt => {
+                        if (opt.value == val) opt.selected = true;
+                    });
+                });
+
+                // === PREVIEW FOTO ===
                 let preview = document.getElementById("edit_preview");
                 if (fp) {
                     preview.src = '../../assets/img/fp/' + fp;
                     preview.style.display = "block";
-                } else {
-                    preview.style.display = "none";
-                }
+                } else preview.style.display = "none";
 
                 editModal.show();
             }
         </script>
+
 
 
 

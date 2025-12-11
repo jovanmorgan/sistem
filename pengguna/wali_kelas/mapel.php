@@ -7,7 +7,7 @@
 
 <?php include 'fitur/nama_halaman.php'; ?>
 
-<body class="g-sidenav-show   bg-gray-100">
+<body translate="no" class="g-sidenav-show   bg-gray-100">
     <div class="min-height-300 bg-perfect position-absolute w-100"></div>
 
     <!-- sidebar -->
@@ -63,7 +63,7 @@
                     $limit = 10;
                     $offset = ($page - 1) * $limit;
 
-                    // Query untuk mendapatkan data mapel dengan pencarian dan pagination
+                    // Query data mapel
                     $query = "
         SELECT id_mapel, nama_mapel 
         FROM mapel 
@@ -98,47 +98,68 @@
                                         <thead>
                                             <tr>
                                                 <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                    Nomor</th>
+                                                    class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
+                                                    Nomor
+                                                </th>
                                                 <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                    ID mapel</th>
+                                                    class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
+                                                    Kode Mapel
+                                                </th>
                                                 <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                    Nama mapel</th>
+                                                    class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
+                                                    Nama Mapel
+                                                </th>
                                                 <th
-                                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                    Aksi</th>
+                                                    class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
+                                                    Aksi
+                                                </th>
                                             </tr>
                                         </thead>
+
                                         <tbody>
                                             <?php
                                             $nomor = $offset + 1;
-                                            while ($row = $result->fetch_assoc()) :
+                                            while ($row = $result->fetch_assoc()):
+
+                                                // ============================
+                                                // BUAT KODE MAPEL
+                                                // Format: MP-{id_mapel}-{NAMA_TANPA_SPASI}
+                                                // ============================
+                                                $nama_clean = strtoupper(str_replace(' ', '', $row['nama_mapel']));
+                                                $kode_mapel = "MP-" . $row['id_mapel'] . "-" . $nama_clean;
+
                                             ?>
                                                 <tr>
                                                     <td class="align-middle text-center">
-                                                        <span
-                                                            class="text-secondary text-xs font-weight-bold"><?php echo $nomor++; ?></span>
+                                                        <span class="text-secondary text-xl font-weight-bold">
+                                                            <?= $nomor++; ?>
+                                                        </span>
                                                     </td>
+
                                                     <td class="align-middle text-center">
-                                                        <span
-                                                            class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['id_mapel']); ?></span>
+                                                        <span class="text-success text-xl font-weight-bold">
+                                                            <?= $kode_mapel; ?>
+                                                        </span>
                                                     </td>
+
                                                     <td class="align-middle text-center">
-                                                        <span
-                                                            class="text-secondary text-xs font-weight-bold"><?php echo htmlspecialchars($row['nama_mapel']); ?></span>
+                                                        <span class="text-secondary text-xl font-weight-bold">
+                                                            <?= htmlspecialchars($row['nama_mapel']); ?>
+                                                        </span>
                                                     </td>
+
                                                     <td class="align-middle text-center">
                                                         <button class="btn btn-primary btn-sm mt-3"
-                                                            onclick="openEditModal('<?php echo $row['id_mapel']; ?>', '<?php echo $row['nama_mapel']; ?>')">Edit</button>
+                                                            onclick="openEditModal('<?= $row['id_mapel']; ?>', '<?= $row['nama_mapel']; ?>')">Edit</button>
+
                                                         <button class="btn btn-danger btn-sm mt-3"
-                                                            onclick="hapus('<?php echo $row['id_mapel']; ?>')">Hapus</button>
+                                                            onclick="hapus('<?= $row['id_mapel']; ?>')">Hapus</button>
                                                     </td>
                                                 </tr>
                                             <?php endwhile; ?>
                                         </tbody>
                                     </table>
+
                                 <?php else: ?>
                                     <p class="text-center mt-4">Data tidak ditemukan 🗂️.</p>
                                 <?php endif; ?>
@@ -146,8 +167,6 @@
                         </div>
                     </div>
                 </div>
-
-
 
                 <div class="col-12">
                     <div class="card mb-4">

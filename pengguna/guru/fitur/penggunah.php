@@ -10,7 +10,20 @@ if (!isset($_SESSION['id_guru'])) {
 
 $id_guru = $_SESSION['id_guru'];
 
-// Query untuk mengambil seluruh id_mapel yang terkait dengan id_guru ini
+/* -------------------------------------------------------
+   AMBIL DATA GURU (nama_lengkap)
+---------------------------------------------------------*/
+$queryGuru = "SELECT nama_lengkap FROM guru WHERE id_guru = ?";
+$stmtGuru = $koneksi->prepare($queryGuru);
+$stmtGuru->bind_param("i", $id_guru);
+$stmtGuru->execute();
+$resultGuru = $stmtGuru->get_result();
+$dataGuru = $resultGuru->fetch_assoc();
+$nama_lengkap = $dataGuru['nama_lengkap'] ?? '';
+
+/* -------------------------------------------------------
+   AMBIL SELURUH id_mapel YANG DIMILIKI GURU
+---------------------------------------------------------*/
 $query = "SELECT id_mapel FROM guru_mapel WHERE id_guru = ?";
 $stmt = $koneksi->prepare($query);
 $stmt->bind_param("i", $id_guru);
@@ -23,16 +36,30 @@ while ($row = $result->fetch_assoc()) {
 }
 
 /* -------------------------------------------------------
-   SET ID_MAPEL PERTAMA KE DALAM $id_mapel JIKA KOSONG
+   SET id_mapel PERTAMA SEBAGAI DEFAULT
 ---------------------------------------------------------*/
 if (!empty($id_mapel_list)) {
-    // Jika URL TIDAK mengirimkan id_mapel → gunakan id_mapel pertama
     if (!isset($_GET['id_mapel']) || $_GET['id_mapel'] === '') {
         $id_mapel = $id_mapel_list[0];
     } else {
         $id_mapel = intval($_GET['id_mapel']);
     }
 } else {
-    // Jika guru tidak punya mapel sama sekali
     $id_mapel = 0;
 }
+
+/* -------------------------------------------------------
+   AMBIL nama_mapel BERDASARKAN $id_mapel
+---------------------------------------------------------*/
+$nama_mapel = "";
+if ($id_mapel > 0) {
+    $queryMapel = "SELECT nama_mapel FROM mapel WHERE id_mapel = ?";
+    $stmtMapel = $koneksi->prepare($queryMapel);
+    $stmtMapel->bind_param("i", $id_mapel);
+    $stmtMapel->execute();
+    $resultMapel = $stmtMapel->get_result();
+    $dataMapel = $resultMapel->fetch_assoc();
+
+    $nama_mapel = $dataMapel['nama_mapel'] ?? '';
+}
+?>

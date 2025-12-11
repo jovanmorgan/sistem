@@ -7,7 +7,7 @@
 
 <?php include 'fitur/nama_halaman.php'; ?>
 
-<body class="g-sidenav-show   bg-gray-100">
+<body translate="no" class="g-sidenav-show   bg-gray-100">
     <div class="min-height-300 bg-perfect position-absolute w-100"></div>
 
     <!-- sidebar -->
@@ -65,27 +65,27 @@
 
                     // Query ambil data jadwal_kbm + join relasi ke guru, kelas, mapel
                     $query = "
-    SELECT 
-        j.id_jadwal_kbm,
-        g.nip AS nip_guru,
-        g.nama_lengkap AS nama_guru,
-        k.id_kelas,
-        k.nama_kelas,
-        m.nama_mapel,
-        j.waktu,
-        j.id_guru,
-        j.id_kelas,
-        j.id_mapel
-    FROM jadwal_kbm j
-    LEFT JOIN guru g   ON j.id_guru   = g.id_guru
-    LEFT JOIN kelas k  ON j.id_kelas  = k.id_kelas
-    LEFT JOIN mapel m  ON j.id_mapel  = m.id_mapel
-    WHERE g.nama_lengkap   LIKE ?
-       OR k.nama_kelas      LIKE ?
-       OR m.nama_mapel      LIKE ?
-    ORDER BY j.waktu DESC
-    LIMIT ?, ?
-";
+                                                                                            SELECT 
+                                                                                                j.id_jadwal_kbm,
+                                                                                                g.nip AS nip_guru,
+                                                                                                g.nama_lengkap AS nama_guru,
+                                                                                                k.id_kelas,
+                                                                                                k.nama_kelas,
+                                                                                                m.nama_mapel,
+                                                                                                j.waktu,
+                                                                                                j.id_guru,
+                                                                                                j.id_kelas,
+                                                                                                j.id_mapel
+                                                                                            FROM jadwal_kbm j
+                                                                                            LEFT JOIN guru g   ON j.id_guru   = g.id_guru
+                                                                                            LEFT JOIN kelas k  ON j.id_kelas  = k.id_kelas
+                                                                                            LEFT JOIN mapel m  ON j.id_mapel  = m.id_mapel
+                                                                                            WHERE g.nama_lengkap   LIKE ?
+                                                                                            OR k.nama_kelas      LIKE ?
+                                                                                            OR m.nama_mapel      LIKE ?
+                                                                                            ORDER BY j.waktu DESC
+                                                                                            LIMIT ?, ?
+                                                                                        ";
                     $stmt = $koneksi->prepare($query);
                     $search_param = '%' . $search . '%';
                     $stmt->bind_param("sssii", $search_param, $search_param, $search_param, $offset, $limit);
@@ -94,15 +94,15 @@
 
                     // Hitung total halaman
                     $total_query = "
-    SELECT COUNT(*) as total
-    FROM jadwal_kbm j
-    LEFT JOIN guru g   ON j.id_guru   = g.id_guru
-    LEFT JOIN kelas k  ON j.id_kelas  = k.id_kelas
-    LEFT JOIN mapel m  ON j.id_mapel  = m.id_mapel
-    WHERE g.nama_lengkap LIKE ?
-       OR k.nama_kelas    LIKE ?
-       OR m.nama_mapel    LIKE ?
-";
+                                                                                            SELECT COUNT(*) as total
+                                                                                            FROM jadwal_kbm j
+                                                                                            LEFT JOIN guru g   ON j.id_guru   = g.id_guru
+                                                                                            LEFT JOIN kelas k  ON j.id_kelas  = k.id_kelas
+                                                                                            LEFT JOIN mapel m  ON j.id_mapel  = m.id_mapel
+                                                                                            WHERE g.nama_lengkap LIKE ?
+                                                                                            OR k.nama_kelas    LIKE ?
+                                                                                            OR m.nama_mapel    LIKE ?
+                                                                                        ";
                     $stmt_total = $koneksi->prepare($total_query);
                     $stmt_total->bind_param("sss", $search_param, $search_param, $search_param);
                     $stmt_total->execute();
@@ -118,14 +118,14 @@
                                 <table class="table align-items-center mb-0">
                                     <thead>
                                         <tr>
-                                            <th class="text-center text-xxs font-weight-bolder opacity-7">No</th>
-                                            <th class="text-center text-xxs font-weight-bolder opacity-7">ID Jadwal</th>
-                                            <th class="text-center text-xxs font-weight-bolder opacity-7">Guru</th>
-                                            <th class="text-center text-xxs font-weight-bolder opacity-7">Kelas</th>
-                                            <th class="text-center text-xxs font-weight-bolder opacity-7">Mapel</th>
-                                            <th class="text-center text-xxs font-weight-bolder opacity-7">Waktu</th>
-                                            <th class="text-center text-xxs font-weight-bolder opacity-7">Rekap</th>
-                                            <th class="text-center text-xxs font-weight-bolder opacity-7">Aksi</th>
+                                            <th class="text-center text-xl font-weight-bolder opacity-7">No</th>
+                                            <th class="text-center text-xl font-weight-bolder opacity-7">ID Jadwal</th>
+                                            <th class="text-center text-xl font-weight-bolder opacity-7">Guru</th>
+                                            <th class="text-center text-xl font-weight-bolder opacity-7">Kelas</th>
+                                            <th class="text-center text-xl font-weight-bolder opacity-7">Mapel</th>
+                                            <th class="text-center text-xl font-weight-bolder opacity-7">Waktu</th>
+                                            <th class="text-center text-xl font-weight-bolder opacity-7">Rekap</th>
+                                            <th class="text-center text-xl font-weight-bolder opacity-7">Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -137,20 +137,34 @@
                                                 $id_kelas = $row['id_kelas'];
                                                 $nama_kelas = $row['nama_kelas'];
 
-                                                // 1) Hitung dan ambil daftar siswa (pakai nama_lengkap)
-                                                $q_siswa_count = $koneksi->prepare("SELECT COUNT(*) as jumlah FROM siswa WHERE id_kelas = ?");
+                                                // 1) Hitung dan ambil daftar siswa dari tabel siswa_kelas (status aktif)
+                                                $q_siswa_count = $koneksi->prepare("
+                                                        SELECT COUNT(*) AS jumlah
+                                                        FROM siswa_kelas sk
+                                                        INNER JOIN siswa s ON s.id_siswa = sk.id_siswa
+                                                        WHERE sk.id_kelas = ? AND sk.status = 'aktif'
+                                                    ");
                                                 $q_siswa_count->bind_param("i", $id_kelas);
                                                 $q_siswa_count->execute();
                                                 $res_siswa_count = $q_siswa_count->get_result()->fetch_assoc();
-                                                $jumlah_siswa = (int) $res_siswa_count['jumlah'];
+                                                $jumlah_siswa = (int)$res_siswa_count['jumlah'];
 
-                                                $q_siswa_list = $koneksi->prepare("SELECT nama_lengkap FROM siswa WHERE id_kelas = ? ORDER BY nama_lengkap ASC");
+                                                // Ambil daftar siswa berdasarkan tabel siswa_kelas
+                                                $q_siswa_list = $koneksi->prepare("
+                                                            SELECT sk.tahun_ajaran, s.nama_lengkap
+                                                            FROM siswa_kelas sk
+                                                            INNER JOIN siswa s ON s.id_siswa = sk.id_siswa
+                                                            WHERE sk.id_kelas = ? 
+                                                            AND sk.status = 'aktif'
+                                                            ORDER BY s.nama_lengkap ASC
+                                                        ");
                                                 $q_siswa_list->bind_param("i", $id_kelas);
                                                 $q_siswa_list->execute();
                                                 $res_siswa_list = $q_siswa_list->get_result();
+
                                                 $list_siswa = [];
                                                 while ($s = $res_siswa_list->fetch_assoc()) {
-                                                    $list_siswa[] = $s['nama_lengkap'];
+                                                    $list_siswa[] = $s['nama_lengkap'] . ' | Tahun Ajaran : (' . $s['tahun_ajaran'] . ')';
                                                 }
 
                                                 // 2) Ambil daftar mata pelajaran yang terjadwal di kelas ini (distinct)
@@ -203,18 +217,18 @@
                                                 $rekap_id = 'rekap_' . $id_jadwal . '_' . $id_kelas;
                                             ?>
                                         <tr>
-                                            <td class="text-center"><span class="text-xs"><?= $nomor++; ?></span></td>
+                                            <td class="text-center"><span class="text-xl"><?= $nomor++; ?></span></td>
                                             <td class="text-center"><span
-                                                    class="text-xs"><?= htmlspecialchars($id_jadwal); ?></span></td>
+                                                    class="text-xl"><?= htmlspecialchars($id_jadwal); ?></span></td>
                                             <td class="text-center"><span
-                                                    class="text-xs"><?= htmlspecialchars($row['nip_guru'] . ' - ' . $row['nama_guru']); ?></span>
+                                                    class="text-xl"><?= htmlspecialchars($row['nip_guru'] . ' - ' . $row['nama_guru']); ?></span>
                                             </td>
                                             <td class="text-center"><span
-                                                    class="text-xs"><?= htmlspecialchars($nama_kelas); ?></span></td>
+                                                    class="text-xl"><?= htmlspecialchars($nama_kelas); ?></span></td>
                                             <td class="text-center"><span
-                                                    class="text-xs"><?= htmlspecialchars($row['nama_mapel']); ?></span>
+                                                    class="text-xl"><?= htmlspecialchars($row['nama_mapel']); ?></span>
                                             </td>
-                                            <td class="text-center"><span class="text-xs"><?= $formatted_waktu; ?>
+                                            <td class="text-center"><span class="text-xl"><?= $formatted_waktu; ?>
                                                     WIB</span></td>
 
                                             <!-- kolom rekap: jumlah siswa & mapel + tombol expand untuk daftar detail -->

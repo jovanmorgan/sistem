@@ -7,7 +7,7 @@
 
 <?php include 'fitur/nama_halaman.php'; ?>
 
-<body class="g-sidenav-show   bg-gray-100">
+<body translate="no" class="g-sidenav-show   bg-gray-100">
     <div class="min-height-300 bg-perfect position-absolute w-100"></div>
 
     <!-- sidebar -->
@@ -119,12 +119,12 @@
                                     <table class="table align-items-center mb-0">
                                         <thead>
                                             <tr>
-                                                <th class="text-center text-xxs font-weight-bolder opacity-7">No</th>
-                                                <th class="text-center text-xxs font-weight-bolder opacity-7">ID Jadwal</th>
-                                                <th class="text-center text-xxs font-weight-bolder opacity-7">Guru</th>
-                                                <th class="text-center text-xxs font-weight-bolder opacity-7">Kelas</th>
-                                                <th class="text-center text-xxs font-weight-bolder opacity-7">Mapel</th>
-                                                <th class="text-center text-xxs font-weight-bolder opacity-7">Waktu</th>
+                                                <th class="text-center text-xl font-weight-bolder opacity-7">No</th>
+                                                <th class="text-center text-xl font-weight-bolder opacity-7">ID Jadwal</th>
+                                                <th class="text-center text-xl font-weight-bolder opacity-7">Guru</th>
+                                                <th class="text-center text-xl font-weight-bolder opacity-7">Kelas</th>
+                                                <th class="text-center text-xl font-weight-bolder opacity-7">Mapel</th>
+                                                <th class="text-center text-xl font-weight-bolder opacity-7">Waktu</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -133,21 +133,21 @@
                                             while ($row = $result->fetch_assoc()) :
                                             ?>
                                                 <tr>
-                                                    <td class="text-center"><span class="text-xs"><?= $nomor++; ?></span></td>
+                                                    <td class="text-center"><span class="text-xl"><?= $nomor++; ?></span></td>
                                                     <td class="text-center"><span
-                                                            class="text-xs"><?= htmlspecialchars($row['id_jadwal_kbm']); ?></span>
+                                                            class="text-xl"><?= htmlspecialchars($row['id_jadwal_kbm']); ?></span>
                                                     </td>
                                                     <td class="text-center"><span
-                                                            class="text-xs"><?= htmlspecialchars($row['nip_guru'] . ' - ' . $row['nama_guru']); ?></span>
+                                                            class="text-xl"><?= htmlspecialchars($row['nip_guru'] . ' - ' . $row['nama_guru']); ?></span>
                                                     </td>
                                                     <td class="text-center"><span
-                                                            class="text-xs"><?= htmlspecialchars($row['nama_kelas']); ?></span>
+                                                            class="text-xl"><?= htmlspecialchars($row['nama_kelas']); ?></span>
                                                     </td>
                                                     <td class="text-center"><span
-                                                            class="text-xs"><?= htmlspecialchars($row['nama_mapel']); ?></span>
+                                                            class="text-xl"><?= htmlspecialchars($row['nama_mapel']); ?></span>
                                                     </td>
                                                     <td class="text-center"><span
-                                                            class="text-xs"><?= htmlspecialchars($row['waktu']); ?></span></td>
+                                                            class="text-xl"><?= htmlspecialchars($row['waktu']); ?></span></td>
                                                 </tr>
                                             <?php endwhile; ?>
                                         </tbody>

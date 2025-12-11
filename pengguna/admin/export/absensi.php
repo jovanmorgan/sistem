@@ -18,138 +18,138 @@ $nama_kepala = $data_kepala['nama_lengkap'] ?? 'Kepala Sekolah SDN Inpres Nunbau
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
-    body {
-        font-family: "Times New Roman", Times, serif;
-        margin: 40px;
-        background-color: #f8f9fa;
-    }
+        body {
+            font-family: "Times New Roman", Times, serif;
+            margin: 40px;
+            background-color: #f8f9fa;
+        }
 
-    .border-utama {
-        background: #fff;
-        border: 2px solid #000;
-        padding: 40px;
-        border-radius: 6px;
-        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
-    }
+        .border-utama {
+            background: #fff;
+            border: 2px solid #000;
+            padding: 40px;
+            border-radius: 6px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
 
-    /* HEADER / KOP SURAT */
-    .kop-surat {
-        display: flex;
-        align-items: center;
-        border-bottom: 3px double #000;
-        padding-bottom: 10px;
-        margin-bottom: 25px;
-    }
+        /* HEADER / KOP SURAT */
+        .kop-surat {
+            display: flex;
+            align-items: center;
+            border-bottom: 3px double #000;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
 
-    .kop-surat .logo {
-        width: 90px;
-        height: 90px;
-        margin-right: 15px;
-    }
+        .kop-surat .logo {
+            width: 90px;
+            height: 90px;
+            margin-right: 15px;
+        }
 
-    .kop-surat .kop-text {
-        flex: 1;
-        text-align: center;
-    }
+        .kop-surat .kop-text {
+            flex: 1;
+            text-align: center;
+        }
 
-    .kop-surat .kop-text h2 {
-        margin: 0;
-        font-size: 18pt;
-        font-weight: bold;
-        text-transform: uppercase;
-    }
+        .kop-surat .kop-text h2 {
+            margin: 0;
+            font-size: 18pt;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
 
-    .kop-surat .kop-text h3 {
-        margin: 2px 0;
-        font-size: 13pt;
-        font-weight: bold;
-    }
+        .kop-surat .kop-text h3 {
+            margin: 2px 0;
+            font-size: 13pt;
+            font-weight: bold;
+        }
 
-    .kop-surat .kop-text p {
-        margin: 0;
-        font-size: 10pt;
-        line-height: 1.4;
-    }
+        .kop-surat .kop-text p {
+            margin: 0;
+            font-size: 10pt;
+            line-height: 1.4;
+        }
 
-    /* JUDUL LAPORAN */
-    .judul-tabel {
-        text-align: center;
-        font-weight: bold;
-        font-size: 14pt;
-        margin: 15px 0 20px;
-        text-transform: uppercase;
-        color: #212529;
-        letter-spacing: 1px;
-    }
+        /* JUDUL LAPORAN */
+        .judul-tabel {
+            text-align: center;
+            font-weight: bold;
+            font-size: 14pt;
+            margin: 15px 0 20px;
+            text-transform: uppercase;
+            color: #212529;
+            letter-spacing: 1px;
+        }
 
-    /* TABEL DATA */
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 11pt;
-    }
+        /* TABEL DATA */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11pt;
+        }
 
-    th,
-    td {
-        border: 1px solid #000;
-        padding: 7px 6px;
-        vertical-align: middle;
-    }
+        th,
+        td {
+            border: 1px solid #000;
+            padding: 7px 6px;
+            vertical-align: middle;
+        }
 
-    th {
-        background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
-        font-weight: bold;
-    }
+        th {
+            background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
+            font-weight: bold;
+        }
 
-    tr:nth-child(even) td {
-        background-color: #f9f9f9;
-    }
+        tr:nth-child(even) td {
+            background-color: #f9f9f9;
+        }
 
-    tr:hover td {
-        background-color: #eaf3ff;
-        transition: 0.3s;
-    }
+        tr:hover td {
+            background-color: #eaf3ff;
+            transition: 0.3s;
+        }
 
-    /* TANDA TANGAN */
-    .ttd {
-        margin-top: 50px;
-        text-align: right;
-        font-size: 11pt;
-        line-height: 1.5;
-    }
+        /* TANDA TANGAN */
+        .ttd {
+            margin-top: 50px;
+            text-align: right;
+            font-size: 11pt;
+            line-height: 1.5;
+        }
 
-    .ttd p {
-        margin: 2px 0;
-    }
+        .ttd p {
+            margin: 2px 0;
+        }
 
-    .nama-kepala {
-        margin-top: 50px;
-        text-decoration: underline;
-        font-weight: bold;
-    }
+        .nama-kepala {
+            margin-top: 50px;
+            text-decoration: underline;
+            font-weight: bold;
+        }
 
-    /* Tombol Download */
-    .download-btn {
-        margin-top: 25px;
-        text-align: center;
-    }
+        /* Tombol Download */
+        .download-btn {
+            margin-top: 25px;
+            text-align: center;
+        }
 
-    .download-btn button {
-        background: #007bff;
-        color: #fff;
-        border: none;
-        padding: 10px 25px;
-        border-radius: 6px;
-        font-size: 13pt;
-        cursor: pointer;
-        transition: 0.3s;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    }
+        .download-btn button {
+            background: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-size: 13pt;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
 
-    .download-btn button:hover {
-        background: #0056b3;
-        transform: scale(1.05);
-    }
+        .download-btn button:hover {
+            background: #0056b3;
+            transform: scale(1.05);
+        }
     </style>
 </head>
 
@@ -174,23 +174,23 @@ $nama_kepala = $data_kepala['nama_lengkap'] ?? 'Kepala Sekolah SDN Inpres Nunbau
         <table>
             <thead>
                 <tr>
-                    <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                         No</th>
-                    <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                         NIS</th>
-                    <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                         Nama Siswa</th>
-                    <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                         Nama Guru</th>
-                    <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                         NIP</th>
-                    <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                         Kelas</th>
-                    <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                         Waktu</th>
-                    <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                         Tahun Ajaran</th>
-                    <th class="text-center text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-secondary text-xl font-weight-bolder opacity-7">
                         Keterangan</th>
                 </tr>
             </thead>
@@ -246,33 +246,33 @@ WHERE s.nama_lengkap LIKE ?
                 $nomor = $offset + 1;
                 while ($row = $result->fetch_assoc()) :
                 ?>
-                <tr>
-                    <td class="text-center"><span class="text-xs"><?php echo $nomor++; ?></span>
-                    </td>
-                    <td class="text-center"><span
-                            class="text-xs"><?php echo htmlspecialchars($row['nis_siswa']); ?></span>
-                    </td>
-                    <td class="text-center"><span
-                            class="text-xs"><?php echo htmlspecialchars($row['nama_siswa']); ?></span>
-                    </td>
-                    <td class="text-center"><span
-                            class="text-xs"><?php echo htmlspecialchars($row['nama_guru']); ?></span>
-                    </td>
-                    <td class="text-center"><span
-                            class="text-xs"><?php echo htmlspecialchars($row['nip_guru']); ?></span>
-                    </td>
-                    <td class="text-center"><span
-                            class="text-xs"><?php echo htmlspecialchars($row['nama_kelas']); ?></span>
-                    </td>
-                    <td class="text-center"><span class="text-xs"><?php echo htmlspecialchars($row['waktu']); ?></span>
-                    </td>
-                    <td class="text-center"><span
-                            class="text-xs"><?php echo htmlspecialchars($row['tahun_ajaran']); ?></span>
-                    </td>
-                    <td class="text-center"><span
-                            class="text-xs"><?php echo htmlspecialchars($row['keterangan']); ?></span>
-                    </td>
-                </tr>
+                    <tr>
+                        <td class="text-center"><span class="text-xl"><?php echo $nomor++; ?></span>
+                        </td>
+                        <td class="text-center"><span
+                                class="text-xl"><?php echo htmlspecialchars($row['nis_siswa']); ?></span>
+                        </td>
+                        <td class="text-center"><span
+                                class="text-xl"><?php echo htmlspecialchars($row['nama_siswa']); ?></span>
+                        </td>
+                        <td class="text-center"><span
+                                class="text-xl"><?php echo htmlspecialchars($row['nama_guru']); ?></span>
+                        </td>
+                        <td class="text-center"><span
+                                class="text-xl"><?php echo htmlspecialchars($row['nip_guru']); ?></span>
+                        </td>
+                        <td class="text-center"><span
+                                class="text-xl"><?php echo htmlspecialchars($row['nama_kelas']); ?></span>
+                        </td>
+                        <td class="text-center"><span class="text-xl"><?php echo htmlspecialchars($row['waktu']); ?></span>
+                        </td>
+                        <td class="text-center"><span
+                                class="text-xl"><?php echo htmlspecialchars($row['tahun_ajaran']); ?></span>
+                        </td>
+                        <td class="text-center"><span
+                                class="text-xl"><?php echo htmlspecialchars($row['keterangan']); ?></span>
+                        </td>
+                    </tr>
                 <?php endwhile; ?>
             </tbody>
         </table>

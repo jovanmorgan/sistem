@@ -7,7 +7,7 @@
 
 <?php include 'fitur/nama_halaman.php'; ?>
 
-<body class="g-sidenav-show   bg-gray-100">
+<body translate="no" class="g-sidenav-show   bg-gray-100">
     <div class="min-height-300 bg-perfect position-absolute w-100"></div>
 
     <!-- sidebar -->
@@ -58,135 +58,196 @@
                     <?php
                     include '../../keamanan/koneksi.php';
 
-                    // Ambil id_kelas dan id_mapel dari URL
-                    // $id_kelas = isset($_GET['id_kelas']) ? intval($_GET['id_kelas']) : 0;
-                    // $id_mapel = isset($_GET['id_mapel']) ? intval($_GET['id_mapel']) : 0;
+                    // -----------------------------
+                    // Ambil filter dari URL
+                    // -----------------------------
+                    $search         = isset($_GET['search']) ? $_GET['search'] : '';
+                    $tahun_filter   = isset($_GET['tahun']) ? $_GET['tahun'] : '';
+                    $status_filter  = isset($_GET['status']) ? $_GET['status'] : ''; // aktif / selesai
 
-                    $search = isset($_GET['search']) ? $_GET['search'] : '';
-                    $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-                    $limit = 10;
+                    $page   = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+                    $limit  = 10;
                     $offset = ($page - 1) * $limit;
 
-                    // Ambil data nilai dengan filter kelas dan mapel
+                    // -----------------------------
+                    // Ambil daftar tahun ajaran untuk filter
+                    // -----------------------------
+                    $tahun_query = $koneksi->query("SELECT DISTINCT tahun_ajaran FROM siswa_kelas ORDER BY tahun_ajaran DESC");
+
+                    // -----------------------------
+                    // QUERY UTAMA
+                    // -----------------------------
                     $query = "
-    SELECT n.id_nilai, s.id_siswa, s.nama_lengkap, s.nis, k.nama_kelas,
-        m.id_mapel, m.nama_mapel, 
-        n.nilai_harian, n.nilai_tugas, n.nilai_uts, n.nilai_akhir, n.nilai_rata_rata, n.grade
+    SELECT 
+        n.id_nilai,
+        s.id_siswa,
+        s.nama_lengkap,
+        s.nis,
+        k.nama_kelas,
+        sk.tahun_ajaran,
+        sk.semester,
+        sk.status,
+        m.nama_mapel,
+        n.nilai_harian,
+        n.nilai_tugas,
+        n.nilai_uts,
+        n.nilai_akhir,
+        n.nilai_rata_rata,
+        n.grade
     FROM nilai n
     JOIN siswa s ON n.id_siswa = s.id_siswa
-    JOIN kelas k ON s.id_kelas = k.id_kelas
+    JOIN siswa_kelas sk ON sk.id_siswa = s.id_siswa
+    JOIN kelas k ON sk.id_kelas = k.id_kelas
     JOIN mapel m ON n.id_mapel = m.id_mapel
-    WHERE s.id_kelas = ? AND n.id_mapel = ? 
-        AND (s.nama_lengkap LIKE ? OR s.nis LIKE ? OR m.nama_mapel LIKE ?)
-    LIMIT ?, ?
+    WHERE sk.id_kelas = ?
+      AND (s.nama_lengkap LIKE ? OR s.nis LIKE ? OR m.nama_mapel LIKE ?)
 ";
+
+                    // Tambahkan filter tahun jika ada
+                    if ($tahun_filter !== "") {
+                        $query .= " AND sk.tahun_ajaran = '" . $koneksi->real_escape_string($tahun_filter) . "' ";
+                    }
+
+                    // Tambahkan filter status jika ada
+                    if ($status_filter !== "") {
+                        $query .= " AND sk.status = '" . $koneksi->real_escape_string($status_filter) . "' ";
+                    }
+
+                    $query .= " ORDER BY sk.tahun_ajaran DESC, sk.semester ASC LIMIT ?, ?";
 
                     $stmt = $koneksi->prepare($query);
                     $search_param = '%' . $search . '%';
-                    $stmt->bind_param("iisssii", $id_kelas, $id_mapel, $search_param, $search_param, $search_param, $offset, $limit);
+                    $stmt->bind_param("isssii", $id_kelas, $search_param, $search_param, $search_param, $offset, $limit);
                     $stmt->execute();
                     $result = $stmt->get_result();
 
-                    // Hitung total data untuk pagination
+                    // -----------------------------
+                    // HITUNG TOTAL DATA
+                    // -----------------------------
                     $total_query = "
-    SELECT COUNT(*) as total 
+    SELECT COUNT(*) AS total
     FROM nilai n
     JOIN siswa s ON n.id_siswa = s.id_siswa
+    JOIN siswa_kelas sk ON sk.id_siswa = s.id_siswa
     JOIN mapel m ON n.id_mapel = m.id_mapel
-    WHERE s.id_kelas = ? AND n.id_mapel = ? 
-        AND (s.nama_lengkap LIKE ? OR s.nis LIKE ? OR m.nama_mapel LIKE ?)
+    WHERE sk.id_kelas = ?
+      AND (s.nama_lengkap LIKE ? OR s.nis LIKE ? OR m.nama_mapel LIKE ?)
 ";
 
+                    if ($tahun_filter !== "") {
+                        $total_query .= " AND sk.tahun_ajaran = '" . $koneksi->real_escape_string($tahun_filter) . "' ";
+                    }
+
+                    if ($status_filter !== "") {
+                        $total_query .= " AND sk.status = '" . $koneksi->real_escape_string($status_filter) . "' ";
+                    }
+
                     $stmt_total = $koneksi->prepare($total_query);
-                    $stmt_total->bind_param("iisss", $id_kelas, $id_mapel, $search_param, $search_param, $search_param);
+                    $stmt_total->bind_param("isss", $id_kelas, $search_param, $search_param, $search_param);
                     $stmt_total->execute();
                     $total_result = $stmt_total->get_result();
-                    $total_row = $total_result->fetch_assoc();
+
+                    $total_row   = $total_result->fetch_assoc();
                     $total_pages = ceil($total_row['total'] / $limit);
                     ?>
 
+                    <!-- ================================
+     FILTER TAHUN AJARAN + STATUS
+==================================== -->
+                    <form method="GET" class="mb-3 px-2">
+                        <input type="hidden" name="id_kelas" value="<?= $id_kelas ?>">
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label>Tahun Ajaran</label>
+                                <select name="tahun" class="form-control">
+                                    <option value="">-- Semua Tahun --</option>
+                                    <?php while ($t = $tahun_query->fetch_assoc()): ?>
+                                        <option value="<?= $t['tahun_ajaran'] ?>"
+                                            <?= $tahun_filter == $t['tahun_ajaran'] ? 'selected' : '' ?>>
+                                            <?= $t['tahun_ajaran'] ?>
+                                        </option>
+                                    <?php endwhile; ?>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label>Status</label>
+                                <select name="status" class="form-control">
+                                    <option value="">-- Semua Status --</option>
+                                    <option value="aktif" <?= $status_filter == "aktif" ? "selected" : "" ?>>Aktif
+                                    </option>
+                                    <option value="selesai" <?= $status_filter == "selesai" ? "selected" : "" ?>>Selesai
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label>&nbsp;</label>
+                                <button type="submit" class="btn btn-primary w-100">Filter</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- ================================
+            TABEL NILAI
+==================================== -->
                     <div class="card mb-4">
                         <div class="card-body px-0 pt-0 pb-2">
                             <div class="table-responsive p-0">
+
                                 <?php if ($result->num_rows > 0): ?>
-                                <table class="table align-items-center mb-0">
-                                    <thead>
-                                        <tr>
-                                            <th
-                                                class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                No</th>
-                                            <th
-                                                class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                Nama Siswa</th>
-                                            <th
-                                                class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                NIS</th>
-                                            <th
-                                                class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                Nama Mapel</th>
-                                            <th
-                                                class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                Nilai Harian</th>
-                                            <th
-                                                class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                Nilai Tugas</th>
-                                            <th
-                                                class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                Nilai UTS</th>
-                                            <th
-                                                class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                Nilai Akhir</th>
-                                            <th
-                                                class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                Nilai Rata-rata</th>
-                                            <th
-                                                class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                Grade</th>
-                                            <th
-                                                class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
-                                                Aksi</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <?php
+                                    <table class="table align-items-center mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center">No</th>
+                                                <th class="text-center">Nama Siswa</th>
+                                                <th class="text-center">NIS</th>
+                                                <th class="text-center">Nama Mapel</th>
+                                                <th class="text-center">Tahun Ajaran</th>
+                                                <th class="text-center">Semester</th>
+                                                <th class="text-center">Status</th>
+                                                <th class="text-center">Nilai Harian</th>
+                                                <th class="text-center">Nilai Tugas</th>
+                                                <th class="text-center">Nilai UTS</th>
+                                                <th class="text-center">Nilai Akhir</th>
+                                                <th class="text-center">Rata-rata</th>
+                                                <th class="text-center">Grade</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            <?php
                                             $nomor = $offset + 1;
-                                            while ($row = $result->fetch_assoc()) :
+                                            while ($row = $result->fetch_assoc()):
                                             ?>
-                                        <tr>
-                                            <td class="align-middle text-center text-xs "><?php echo $nomor++; ?></td>
-                                            <td class="align-middle text-center text-xs ">
-                                                <?php echo htmlspecialchars($row['nama_lengkap']); ?></td>
-                                            <td class="align-middle text-center text-xs ">
-                                                <?php echo htmlspecialchars($row['nis']); ?></td>
-                                            <td class="align-middle text-center text-xs ">
-                                                <?php echo htmlspecialchars($row['nama_mapel']); ?></td>
-                                            <td class="align-middle text-center text-xs ">
-                                                <?php echo $row['nilai_harian']; ?>
-                                            </td>
-                                            <td class="align-middle text-center text-xs ">
-                                                <?php echo $row['nilai_tugas']; ?></td>
-                                            <td class="align-middle text-center text-xs ">
-                                                <?php echo $row['nilai_uts']; ?></td>
-                                            <td class="align-middle text-center text-xs ">
-                                                <?php echo $row['nilai_akhir']; ?></td>
-                                            <td class="align-middle text-center text-xs ">
-                                                <?php echo $row['nilai_rata_rata']; ?>
-                                            </td>
-                                            <td class="align-middle text-center text-xs "><?php echo $row['grade']; ?>
-                                            </td>
-                                            <td class="align-middle text-center text-xs ">
-                                                <button class="btn btn-primary btn-sm"
-                                                    onclick="openEditModal('<?php echo $row['id_nilai']; ?>', '<?php echo $row['id_siswa']; ?>', '<?php echo $row['id_mapel']; ?>', '<?php echo $row['nilai_harian']; ?>', '<?php echo $row['nilai_tugas']; ?>', '<?php echo $row['nilai_uts']; ?>', '<?php echo $row['nilai_akhir']; ?>', '<?php echo $row['nilai_rata_rata']; ?>', '<?php echo $row['grade']; ?>')">Edit</button>
-                                                <button class="btn btn-danger btn-sm"
-                                                    onclick="hapus('<?php echo $row['id_nilai']; ?>')">Hapus</button>
-                                            </td>
-                                        </tr>
-                                        <?php endwhile; ?>
-                                    </tbody>
-                                </table>
+                                                <tr>
+                                                    <td class="text-center"><?= $nomor++; ?></td>
+                                                    <td class="text-center"><?= htmlspecialchars($row['nama_lengkap']); ?></td>
+                                                    <td class="text-center"><?= htmlspecialchars($row['nis']); ?></td>
+                                                    <td class="text-center"><?= htmlspecialchars($row['nama_mapel']); ?></td>
+                                                    <td class="text-center"><?= $row['tahun_ajaran']; ?></td>
+                                                    <td class="text-center"><?= $row['semester']; ?></td>
+                                                    <td class="text-center">
+                                                        <span
+                                                            class="badge bg-<?= $row['status'] == "aktif" ? "success" : "secondary"; ?>">
+                                                            <?= $row['status']; ?>
+                                                        </span>
+                                                    </td>
+                                                    <td class="text-center"><?= $row['nilai_harian']; ?></td>
+                                                    <td class="text-center"><?= $row['nilai_tugas']; ?></td>
+                                                    <td class="text-center"><?= $row['nilai_uts']; ?></td>
+                                                    <td class="text-center"><?= $row['nilai_akhir']; ?></td>
+                                                    <td class="text-center"><?= $row['nilai_rata_rata']; ?></td>
+                                                    <td class="text-center"><?= $row['grade']; ?></td>
+                                                </tr>
+                                            <?php endwhile; ?>
+                                        </tbody>
+                                    </table>
                                 <?php else: ?>
-                                <p class="text-center mt-4">Data tidak ditemukan 🗂️.</p>
+                                    <p class="text-center mt-4">Data tidak ditemukan 🗂️.</p>
                                 <?php endif; ?>
+
                             </div>
                         </div>
                     </div>
@@ -202,10 +263,10 @@
                                 <nav>
                                     <ul class="pagination justify-content-center ">
                                         <?php for ($i = 1; $i <= $total_pages; $i++): ?>
-                                        <li class="page-item <?php echo ($i == $page) ? 'active' : ''; ?>">
-                                            <a class="page-link text-white"
-                                                href="?page=<?php echo $i; ?>&search=<?php echo $search; ?>"><?php echo $i; ?></a>
-                                        </li>
+                                            <li class="page-item <?php echo ($i == $page) ? 'active' : ''; ?>">
+                                                <a class="page-link text-white"
+                                                    href="?page=<?php echo $i; ?>&search=<?php echo $search; ?>"><?php echo $i; ?></a>
+                                            </li>
                                         <?php endfor; ?>
                                     </ul>
                                 </nav>
@@ -319,38 +380,38 @@
         </div>
 
         <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            // Fungsi untuk menghitung rata-rata dan menentukan grade
-            function hitungRataRata() {
-                let nilaiHarian = parseFloat(document.getElementById("nilai_harian").value) || 0;
-                let nilaiTugas = parseFloat(document.getElementById("nilai_tugas").value) || 0;
-                let nilaiUTS = parseFloat(document.getElementById("nilai_uts").value) || 0;
-                let nilaiAkhir = parseFloat(document.getElementById("nilai_akhir").value) || 0;
+            document.addEventListener("DOMContentLoaded", function() {
+                // Fungsi untuk menghitung rata-rata dan menentukan grade
+                function hitungRataRata() {
+                    let nilaiHarian = parseFloat(document.getElementById("nilai_harian").value) || 0;
+                    let nilaiTugas = parseFloat(document.getElementById("nilai_tugas").value) || 0;
+                    let nilaiUTS = parseFloat(document.getElementById("nilai_uts").value) || 0;
+                    let nilaiAkhir = parseFloat(document.getElementById("nilai_akhir").value) || 0;
 
-                let rataRata = (nilaiHarian + nilaiTugas + nilaiUTS + nilaiAkhir) / 4;
-                document.getElementById("nilai_rata_rata").value = rataRata.toFixed(2);
+                    let rataRata = (nilaiHarian + nilaiTugas + nilaiUTS + nilaiAkhir) / 4;
+                    document.getElementById("nilai_rata_rata").value = rataRata.toFixed(2);
 
-                let grade = "";
-                if (rataRata >= 90) {
-                    grade = "A";
-                } else if (rataRata >= 80) {
-                    grade = "B";
-                } else if (rataRata >= 70) {
-                    grade = "C";
-                } else if (rataRata >= 60) {
-                    grade = "D";
-                } else {
-                    grade = "E";
+                    let grade = "";
+                    if (rataRata >= 90) {
+                        grade = "A";
+                    } else if (rataRata >= 80) {
+                        grade = "B";
+                    } else if (rataRata >= 70) {
+                        grade = "C";
+                    } else if (rataRata >= 60) {
+                        grade = "D";
+                    } else {
+                        grade = "E";
+                    }
+                    document.getElementById("grade").value = grade;
                 }
-                document.getElementById("grade").value = grade;
-            }
 
-            // Tambahkan event listener ke setiap input nilai
-            let inputNilai = document.querySelectorAll(".nilai-input");
-            inputNilai.forEach(input => {
-                input.addEventListener("input", hitungRataRata);
+                // Tambahkan event listener ke setiap input nilai
+                let inputNilai = document.querySelectorAll(".nilai-input");
+                inputNilai.forEach(input => {
+                    input.addEventListener("input", hitungRataRata);
+                });
             });
-        });
         </script>
 
         <!-- Modal Edit -->
@@ -447,55 +508,55 @@
         </div>
 
         <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            // Fungsi untuk menghitung rata-rata dan menentukan grade
-            function hitungRataRataEdit() {
-                let nilaiHarian = parseFloat(document.getElementById("edit_nilai_harian").value) || 0;
-                let nilaiTugas = parseFloat(document.getElementById("edit_nilai_tugas").value) || 0;
-                let nilaiUTS = parseFloat(document.getElementById("edit_nilai_uts").value) || 0;
-                let nilaiAkhir = parseFloat(document.getElementById("edit_nilai_akhir").value) || 0;
+            document.addEventListener("DOMContentLoaded", function() {
+                // Fungsi untuk menghitung rata-rata dan menentukan grade
+                function hitungRataRataEdit() {
+                    let nilaiHarian = parseFloat(document.getElementById("edit_nilai_harian").value) || 0;
+                    let nilaiTugas = parseFloat(document.getElementById("edit_nilai_tugas").value) || 0;
+                    let nilaiUTS = parseFloat(document.getElementById("edit_nilai_uts").value) || 0;
+                    let nilaiAkhir = parseFloat(document.getElementById("edit_nilai_akhir").value) || 0;
 
-                let rataRata = (nilaiHarian + nilaiTugas + nilaiUTS + nilaiAkhir) / 4;
-                document.getElementById("edit_nilai_rata_rata").value = rataRata.toFixed(2);
+                    let rataRata = (nilaiHarian + nilaiTugas + nilaiUTS + nilaiAkhir) / 4;
+                    document.getElementById("edit_nilai_rata_rata").value = rataRata.toFixed(2);
 
-                let grade = "";
-                if (rataRata >= 90) {
-                    grade = "A";
-                } else if (rataRata >= 80) {
-                    grade = "B";
-                } else if (rataRata >= 70) {
-                    grade = "C";
-                } else if (rataRata >= 60) {
-                    grade = "D";
-                } else {
-                    grade = "E";
+                    let grade = "";
+                    if (rataRata >= 90) {
+                        grade = "A";
+                    } else if (rataRata >= 80) {
+                        grade = "B";
+                    } else if (rataRata >= 70) {
+                        grade = "C";
+                    } else if (rataRata >= 60) {
+                        grade = "D";
+                    } else {
+                        grade = "E";
+                    }
+                    document.getElementById("edit_grade").value = grade;
                 }
-                document.getElementById("edit_grade").value = grade;
-            }
 
-            // Tambahkan event listener ke setiap input nilai di form edit
-            let inputNilaiEdit = document.querySelectorAll("#editModal .edit_nilai-input");
-            inputNilaiEdit.forEach(input => {
-                input.addEventListener("input", hitungRataRataEdit);
+                // Tambahkan event listener ke setiap input nilai di form edit
+                let inputNilaiEdit = document.querySelectorAll("#editModal .edit_nilai-input");
+                inputNilaiEdit.forEach(input => {
+                    input.addEventListener("input", hitungRataRataEdit);
+                });
             });
-        });
 
-        // Fungsi untuk membuka modal edit dan mengisi data
-        function openEditModal(id_nilai, id_siswa, id_mapel, nilai_harian, nilai_tugas, nilai_uts, nilai_akhir,
-            nilai_rata_rata, grade) {
-            document.getElementById("edit_id_nilai").value = id_nilai;
-            document.getElementById("edit_id_siswa").value = id_siswa;
-            document.getElementById("edit_id_mapel").value = id_mapel;
-            document.getElementById("edit_nilai_harian").value = nilai_harian;
-            document.getElementById("edit_nilai_tugas").value = nilai_tugas;
-            document.getElementById("edit_nilai_uts").value = nilai_uts;
-            document.getElementById("edit_nilai_akhir").value = nilai_akhir;
-            document.getElementById("edit_nilai_rata_rata").value = nilai_rata_rata;
-            document.getElementById("edit_grade").value = grade;
+            // Fungsi untuk membuka modal edit dan mengisi data
+            function openEditModal(id_nilai, id_siswa, id_mapel, nilai_harian, nilai_tugas, nilai_uts, nilai_akhir,
+                nilai_rata_rata, grade) {
+                document.getElementById("edit_id_nilai").value = id_nilai;
+                document.getElementById("edit_id_siswa").value = id_siswa;
+                document.getElementById("edit_id_mapel").value = id_mapel;
+                document.getElementById("edit_nilai_harian").value = nilai_harian;
+                document.getElementById("edit_nilai_tugas").value = nilai_tugas;
+                document.getElementById("edit_nilai_uts").value = nilai_uts;
+                document.getElementById("edit_nilai_akhir").value = nilai_akhir;
+                document.getElementById("edit_nilai_rata_rata").value = nilai_rata_rata;
+                document.getElementById("edit_grade").value = grade;
 
-            let editModal = new bootstrap.Modal(document.getElementById("editModal"));
-            editModal.show();
-        }
+                let editModal = new bootstrap.Modal(document.getElementById("editModal"));
+                editModal.show();
+            }
         </script>
 
     </div>

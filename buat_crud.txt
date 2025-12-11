@@ -1,0 +1,136 @@
+nah tolong modifikasi kodingan saya ini agar persis seperti data dalam tabel saya ini, pastikan agar struktur
+kodingannya tetap namun data didalamnnya yang berubah mengikuti tabel!:
+
+ini sql yang akan di pakai datanya :
+
+CREATE TABLE `pengeluaran` (
+  `id_pengeluaran` int(11) NOT NULL,
+  `id_user` int(11) NOT NULL,
+  `jumlah` decimal(12,2) NOT NULL,
+  `tanggal` date NOT NULL,
+  `keterangan` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+logika tambahnya :
+<?php
+include '../../../../keamanan/koneksi.php';
+
+// Terima data dari formulir HTML
+$id_produk = $_POST['id_produk'];
+$id_user = $_POST['id_user'];
+$jumlah = $_POST['jumlah'];
+$total_harga = $_POST['total_harga'];
+$tanggal_penjualan = $_POST['tanggal_penjualan'];
+
+// Validasi data wajib
+if (
+    empty($id_produk) ||
+    empty($id_user) ||
+    empty($jumlah) ||
+    empty($total_harga) ||
+    empty($tanggal_penjualan)
+) {
+    echo "data_tidak_lengkap";
+    exit();
+}
+
+// Validasi nilai numerik
+if ($jumlah <= 0 || $total_harga <= 0) {
+    echo "data_tidak_valid";
+    exit();
+}
+
+// Query INSERT ke tabel penjualan
+$query = "INSERT INTO penjualan 
+    (id_produk, id_user, jumlah, total_harga, tanggal_penjualan)
+    VALUES 
+    ('$id_produk', '$id_user', '$jumlah', '$total_harga', '$tanggal_penjualan')";
+
+// Eksekusi query
+if (mysqli_query($koneksi, $query)) {
+    echo "success";
+} else {
+    echo "error";
+}
+
+// Tutup koneksi
+mysqli_close($koneksi);
+?>
+
+
+logika editnya :
+<?php
+include '../../../../keamanan/koneksi.php';
+
+// Terima data dari formulir HTML
+$id_penjualan = $_POST['id_penjualan'];
+$id_produk = $_POST['id_produk'];
+$id_user = $_POST['id_user'];
+$jumlah = $_POST['jumlah'];
+$total_harga = $_POST['total_harga'];
+$tanggal_penjualan = $_POST['tanggal_penjualan'];
+
+// Validasi data
+if (
+    empty($id_penjualan) ||
+    empty($id_produk) ||
+    empty($id_user) ||
+    empty($jumlah) ||
+    empty($total_harga) ||
+    empty($tanggal_penjualan)
+) {
+    echo "data_tidak_lengkap";
+    exit();
+}
+
+// Validasi nilai
+if ($jumlah <= 0 || $total_harga <= 0) {
+    echo "data_tidak_valid";
+    exit();
+}
+
+// Query UPDATE penjualan
+$query = "UPDATE penjualan SET
+            id_produk = '$id_produk',
+            id_user = '$id_user',
+            jumlah = '$jumlah',
+            total_harga = '$total_harga',
+            tanggal_penjualan = '$tanggal_penjualan'
+          WHERE id_penjualan = '$id_penjualan'";
+
+// Eksekusi query
+if (mysqli_query($koneksi, $query)) {
+    echo "success";
+} else {
+    echo "error";
+}
+
+// Tutup koneksi
+mysqli_close($koneksi);
+
+logika hapusnya :
+<?php
+include '../../../../keamanan/koneksi.php';
+
+// Terima ID penjualan yang akan dihapus
+$id_penjualan = $_POST['id'];
+
+// Validasi
+if (empty($id_penjualan)) {
+    echo "data_tidak_lengkap";
+    exit();
+}
+
+// Query DELETE
+$query_delete = "DELETE FROM penjualan WHERE id_penjualan = '$id_penjualan'";
+
+// Eksekusi query
+if (mysqli_query($koneksi, $query_delete)) {
+    echo "success";
+} else {
+    echo "error";
+}
+
+// Tutup koneksi
+mysqli_close($koneksi);

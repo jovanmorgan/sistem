@@ -1,10 +1,10 @@
 <?php
 include '../../../../keamanan/koneksi.php';
 
-// Terima ID kepala sekolah yang akan dihapus dari formulir HTML
+// Terima ID siswa yang akan dihapus dari formulir HTML
 $id_siswa = $_POST['id']; // Ubah menjadi $_GET jika menggunakan metode GET
 
-// Lakukan validasi data
+// Validasi data
 if (empty($id_siswa)) {
     echo "data_tidak_lengkap";
     exit();
@@ -23,10 +23,13 @@ if (!empty($foto_lama) && file_exists($upload_dir . $foto_lama)) {
     unlink($upload_dir . $foto_lama);
 }
 
-// Buat query SQL untuk menghapus data kepala sekolah berdasarkan ID
+// Hapus record di tabel siswa_kelas yang terkait
+$query_delete_siswa_kelas = "DELETE FROM siswa_kelas WHERE id_siswa = '$id_siswa'";
+mysqli_query($koneksi, $query_delete_siswa_kelas);
+
+// Hapus record siswa
 $query_delete_siswa = "DELETE FROM siswa WHERE id_siswa = '$id_siswa'";
 
-// Jalankan query untuk menghapus data
 if (mysqli_query($koneksi, $query_delete_siswa)) {
     echo "success";
 } else {

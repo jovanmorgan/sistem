@@ -77,7 +77,7 @@
     </style>
 </head>
 
-<body translate="no">
+<body translate="no" translate="no">
     <a href="dashboard">
         <div class="container">
             <div class="row">

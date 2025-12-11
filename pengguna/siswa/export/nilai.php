@@ -174,25 +174,25 @@ $nama_kepala = $data_kepala['nama_lengkap'] ?? 'Kepala Sekolah SDN Inpres Nunbau
         <table>
             <thead>
                 <tr>
-                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                         No</th>
-                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                         Nama Siswa</th>
-                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                         NIS</th>
-                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                         Nama Mapel</th>
-                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                         Nilai Harian</th>
-                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                         Nilai Tugas</th>
-                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                         Nilai UTS</th>
-                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                         Nilai Akhir</th>
-                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                         Nilai Rata-rata</th>
-                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                    <th class="text-center text-uppercase text-dark text-xl font-weight-bolder opacity-7">
                         Grade</th>
                 </tr>
             </thead>
